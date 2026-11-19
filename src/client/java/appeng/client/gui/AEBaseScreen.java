@@ -84,6 +84,7 @@ import appeng.client.Point;
 import appeng.client.gui.layout.SlotGridLayout;
 import appeng.client.gui.style.BackgroundGenerator;
 import appeng.client.gui.style.Blitter;
+import appeng.client.gui.style.PaletteColor;
 import appeng.client.gui.style.ScreenStyle;
 import appeng.client.gui.style.SlotPosition;
 import appeng.client.gui.style.Text;
@@ -984,7 +985,7 @@ public abstract class AEBaseScreen<T extends AEBaseMenu> extends AbstractContain
 
         // Draw a red background for slots that are in an invalid state
         if (!s.isValid()) {
-            guiGraphics.fill(s.x, s.y, 16 + s.x, 16 + s.y, 0x66ff6666);
+            guiGraphics.fill(s.x, s.y, 16 + s.x, 16 + s.y, style.getColor(PaletteColor.SLOT_INVALID_OVERLAY).toARGB());
         }
 
         slotWidget.extractDefault(guiGraphics);
