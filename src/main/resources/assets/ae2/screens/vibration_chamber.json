@@ -12,7 +12,7 @@
   "sprites": {
     "burnProgress": {
       "sprite": "ae2:background/vibration_chamber_burn_empty",
-      "left": 80,
+      "left": 81,
       "top": 21
     },
     "generationRateBar": {

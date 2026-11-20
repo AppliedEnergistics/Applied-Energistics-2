@@ -21,6 +21,7 @@ package appeng.client.gui.implementations;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 
 import appeng.client.gui.style.ScreenStyle;
@@ -37,7 +38,7 @@ public class VibrationChamberScreen extends UpgradeableScreen<VibrationChamberMe
     // Burn indicator similar to the "flame" in a vanilla furnace
     private static final Identifier BURN_PROGRESS = AppEng.makeId("vibration_chamber_burn");
     private static final int BURN_PROGRESS_WIDTH = 14;
-    private static final int BURN_PROGRESS_HEIGHT = 13;
+    private static final int BURN_PROGRESS_HEIGHT = 14;
 
     // "Progress-bar" that indicates the energy generation rate
     private final ProgressBar generationRateBar;
@@ -67,11 +68,11 @@ public class VibrationChamberScreen extends UpgradeableScreen<VibrationChamberMe
             int mouseY) {
         // Show the flame "burning down" as we burn through an item of fuel
         if (this.menu.getRemainingBurnTime() > 0) {
-            int f = this.menu.getRemainingBurnTime() * BURN_PROGRESS_HEIGHT / 100;
-            // Aligned with the empty flame in the background (ae2:background/vibration_chamber_burn_empty)
+            // Same as the lit progress of the vanilla furnace (see AbstractFurnaceScreen)
+            int f = Mth.ceil(this.menu.getRemainingBurnTime() / 100f * (BURN_PROGRESS_HEIGHT - 1)) + 1;
             SpriteRenderer.of(guiGraphics).blitRegion(BURN_PROGRESS,
                     0, BURN_PROGRESS_HEIGHT - f, BURN_PROGRESS_WIDTH, f,
-                    80, 21 + BURN_PROGRESS_HEIGHT - f, BURN_PROGRESS_WIDTH, f,
+                    81, 20 + BURN_PROGRESS_HEIGHT - f, BURN_PROGRESS_WIDTH, f,
                     false, -1);
         }
     }
