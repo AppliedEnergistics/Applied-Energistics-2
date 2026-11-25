@@ -119,9 +119,11 @@ public class CraftingCpuHelper {
                 list.add(template.key(), extracted * template.amount());
 
                 // Container items!
-                var containerItem = inputs[x].getRemainingKey(template.key());
-                if (containerItem != null) {
-                    expectedContainerItems.add(containerItem, extracted);
+                if (extracted > 0) {
+                    var containerItem = inputs[x].getRemainingKey(template.key());
+                    if (containerItem != null) {
+                        expectedContainerItems.add(containerItem, extracted);
+                    }
                 }
 
                 remainingMultiplier -= extracted;
