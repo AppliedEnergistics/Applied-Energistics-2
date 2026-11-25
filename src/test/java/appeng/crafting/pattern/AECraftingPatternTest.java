@@ -7,8 +7,10 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
+import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.concurrent.atomic.AtomicReference;
 
@@ -25,7 +27,9 @@ import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.advancements.criterion.ImpossibleTrigger;
+import net.minecraft.core.NonNullList;
 import net.minecraft.core.RegistryAccess;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.RecipeCategory;
@@ -37,18 +41,25 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipDisplay;
+import net.minecraft.world.item.crafting.CraftingBookCategory;
+import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.CraftingRecipe;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeManager;
+import net.minecraft.world.item.crafting.RecipeMap;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.ShapedRecipe;
+import net.minecraft.world.item.crafting.ShapedRecipePattern;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.common.conditions.ICondition;
 
+import appeng.api.crafting.IPatternDetails;
 import appeng.api.crafting.PatternDetailsHelper;
 import appeng.api.stacks.AEItemKey;
 import appeng.core.AppEng;
@@ -161,6 +172,120 @@ class AECraftingPatternTest {
                 new ItemStack(Items.STICK),
                 true,
                 true);
+    }
+
+    /**
+     * Remainders only depend on the item in a slot for recipes that don't override how remainders are computed, which
+     * allows caching them.
+     */
+    @Test
+    void testRemaindersAreCachedForDefaultRemainderLogic() {
+        var recipe = Mockito.spy(createMilkRecipe());
+        var pattern = decodeMilkPattern(recipe);
+        Mockito.clearInvocations(recipe);
+
+        var milkInput = getInput(pattern, Items.MILK_BUCKET);
+        var wheatInput = getInput(pattern, Items.WHEAT);
+        for (int i = 0; i < 3; i++) {
+            assertEquals(AEItemKey.of(Items.BUCKET), milkInput.getRemainingKey(AEItemKey.of(Items.MILK_BUCKET)));
+            assertNull(wheatInput.getRemainingKey(AEItemKey.of(Items.WHEAT)));
+        }
+
+        // Once for each input
+        Mockito.verify(recipe, Mockito.times(2)).getRemainingItems(Mockito.any());
+    }
+
+    /**
+     * The remainder of items with components can depend on the components.
+     */
+    @Test
+    void testRemaindersOfItemsWithComponentsAreNotCached() {
+        var recipe = Mockito.spy(createMilkRecipe());
+        var pattern = decodeMilkPattern(recipe);
+        Mockito.clearInvocations(recipe);
+
+        var namedMilk = new ItemStack(Items.MILK_BUCKET);
+        namedMilk.set(DataComponents.CUSTOM_NAME, Component.literal("Named milk"));
+        var milkInput = getInput(pattern, Items.MILK_BUCKET);
+        for (int i = 0; i < 3; i++) {
+            assertEquals(AEItemKey.of(Items.BUCKET), milkInput.getRemainingKey(AEItemKey.of(namedMilk)));
+        }
+
+        Mockito.verify(recipe, Mockito.times(3)).getRemainingItems(Mockito.any());
+    }
+
+    /**
+     * Recipes that compute remainders themselves may return different remainders every time.
+     */
+    @Test
+    void testRemaindersAreNotCachedForCustomRemainderLogic() {
+        var remainders = new ArrayDeque<>(List.of(Items.BOWL, Items.STICK, Items.GLASS_BOTTLE));
+        var recipe = new ShapedRecipe(new Recipe.CommonInfo(true),
+                new CraftingRecipe.CraftingBookInfo(CraftingBookCategory.MISC, ""), createMilkRecipePattern(),
+                new ItemStackTemplate(Items.CAKE)) {
+            @Override
+            public NonNullList<ItemStack> getRemainingItems(CraftingInput input) {
+                var result = NonNullList.withSize(input.size(), ItemStack.EMPTY);
+                result.set(0, new ItemStack(remainders.removeFirst()));
+                return result;
+            }
+        };
+        var pattern = decodeMilkPattern(recipe);
+        remainders.clear();
+        remainders.addAll(List.of(Items.BOWL, Items.STICK, Items.GLASS_BOTTLE));
+
+        var milkInput = getInput(pattern, Items.MILK_BUCKET);
+        var milk = AEItemKey.of(Items.MILK_BUCKET);
+        assertEquals(AEItemKey.of(Items.BOWL), milkInput.getRemainingKey(milk));
+        assertEquals(AEItemKey.of(Items.STICK), milkInput.getRemainingKey(milk));
+        assertEquals(AEItemKey.of(Items.GLASS_BOTTLE), milkInput.getRemainingKey(milk));
+    }
+
+    private static ShapedRecipePattern createMilkRecipePattern() {
+        return ShapedRecipePattern.of(
+                Map.of('x', Ingredient.of(Items.MILK_BUCKET), 'y', Ingredient.of(Items.WHEAT)),
+                "xy");
+    }
+
+    private static ShapedRecipe createMilkRecipe() {
+        return new ShapedRecipe(new Recipe.CommonInfo(true),
+                new CraftingRecipe.CraftingBookInfo(CraftingBookCategory.MISC, ""), createMilkRecipePattern(),
+                new ItemStackTemplate(Items.CAKE));
+    }
+
+    private AECraftingPattern decodeMilkPattern(CraftingRecipe recipe) {
+        var holder = new RecipeHolder<>(TEST_RECIPE_ID, recipe);
+        var recipeMap = RecipeMap.create(List.<RecipeHolder<?>>of(holder));
+        when(AppEng.instance().getRecipeMapForType(Mockito.any(), Mockito.eq(RecipeType.CRAFTING)))
+                .thenReturn(recipeMap);
+
+        var encoded = PatternDetailsHelper.encodeCraftingPattern(
+                holder,
+                new ItemStack[] {
+                        new ItemStack(Items.MILK_BUCKET),
+                        new ItemStack(Items.WHEAT),
+                        ItemStack.EMPTY,
+                        ItemStack.EMPTY,
+                        ItemStack.EMPTY,
+                        ItemStack.EMPTY,
+                        ItemStack.EMPTY,
+                        ItemStack.EMPTY,
+                        ItemStack.EMPTY,
+                },
+                new ItemStack(Items.CAKE),
+                false,
+                false);
+        var details = PatternDetailsHelper.decodePattern(AEItemKey.of(encoded), mock(ServerLevel.class));
+        return assertInstanceOf(AECraftingPattern.class, details);
+    }
+
+    private static IPatternDetails.IInput getInput(AECraftingPattern pattern, Item item) {
+        for (var input : pattern.getInputs()) {
+            if (input.getPossibleInputs()[0].what().equals(AEItemKey.of(item))) {
+                return input;
+            }
+        }
+        throw new AssertionError("Pattern has no input for " + item);
     }
 
     private AECraftingPattern decode(CompoundTag tag) {
