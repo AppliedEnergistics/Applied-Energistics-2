@@ -614,7 +614,7 @@ public class AECraftingPattern implements IPatternDetails, IMolecularAssemblerSu
         return tooltip;
     }
 
-    private class Input implements IInput {
+    private class Input implements AEPatternInput {
         private final int slot;
         private final GenericStack[] possibleInputs;
         private final long multiplier;
@@ -653,6 +653,12 @@ public class AECraftingPattern implements IPatternDetails, IMolecularAssemblerSu
         @Override
         public GenericStack[] getPossibleInputs() {
             return possibleInputs;
+        }
+
+        @Override
+        public boolean acceptsOnlyPrimaryInput() {
+            // See isValid, and the constructor for possibleInputs
+            return !canSubstitute;
         }
 
         @Override

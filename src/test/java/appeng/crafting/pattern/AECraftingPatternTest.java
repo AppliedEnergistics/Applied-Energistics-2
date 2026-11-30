@@ -59,11 +59,15 @@ import net.minecraft.world.item.crafting.ShapedRecipePattern;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.common.conditions.ICondition;
 
+import appeng.api.config.Actionable;
 import appeng.api.crafting.IPatternDetails;
 import appeng.api.crafting.PatternDetailsHelper;
 import appeng.api.stacks.AEItemKey;
 import appeng.core.AppEng;
 import appeng.core.definitions.AEItems;
+import appeng.crafting.execution.CraftingCpuHelper;
+import appeng.crafting.execution.InputTemplate;
+import appeng.crafting.inv.ListCraftingInventory;
 import appeng.util.BootstrapMinecraft;
 import appeng.util.LoadTranslations;
 import appeng.util.RecursiveTagReplace;
@@ -253,7 +257,62 @@ class AECraftingPatternTest {
                 new ItemStackTemplate(Items.CAKE));
     }
 
+    /**
+     * Without substitutions, an input only accepts exactly the item it was encoded with.
+     */
+    @Test
+    void testValidTemplatesWithoutSubstitutions() {
+        var pattern = decodeMilkPattern(createMilkRecipe(), false);
+        var milkInput = getInput(pattern, Items.MILK_BUCKET);
+        var level = mock(ServerLevel.class);
+        var milk = AEItemKey.of(Items.MILK_BUCKET);
+
+        var inventory = new ListCraftingInventory(what -> {
+        });
+        inventory.insert(createNamedMilk(), 5, Actionable.MODULATE);
+        inventory.insert(AEItemKey.of(Items.WHEAT), 5, Actionable.MODULATE);
+        assertThat(CraftingCpuHelper.getValidItemTemplates(inventory, milkInput, level)).isEmpty();
+
+        inventory.insert(milk, 3, Actionable.MODULATE);
+        assertThat(CraftingCpuHelper.getValidItemTemplates(inventory, milkInput, level))
+                .containsExactly(new InputTemplate(milk, 1));
+    }
+
+    /**
+     * With substitutions, an input accepts other items that the recipe accepts as well.
+     */
+    @Test
+    void testValidTemplatesWithSubstitutions() {
+        var pattern = decodeMilkPattern(createMilkRecipe(), true);
+        var milkInput = getInput(pattern, Items.MILK_BUCKET);
+        var level = mock(ServerLevel.class);
+        var milk = AEItemKey.of(Items.MILK_BUCKET);
+        var namedMilk = createNamedMilk();
+
+        var inventory = new ListCraftingInventory(what -> {
+        });
+        inventory.insert(namedMilk, 5, Actionable.MODULATE);
+        inventory.insert(AEItemKey.of(Items.WHEAT), 5, Actionable.MODULATE);
+        // The encoded item is also one of the items the recipe accepts, so the same template can be returned twice
+        assertThat(CraftingCpuHelper.getValidItemTemplates(inventory, milkInput, level))
+                .containsOnly(new InputTemplate(namedMilk, 1));
+
+        inventory.insert(milk, 3, Actionable.MODULATE);
+        assertThat(CraftingCpuHelper.getValidItemTemplates(inventory, milkInput, level))
+                .containsOnly(new InputTemplate(milk, 1), new InputTemplate(namedMilk, 1));
+    }
+
+    private static AEItemKey createNamedMilk() {
+        var namedMilk = new ItemStack(Items.MILK_BUCKET);
+        namedMilk.set(DataComponents.CUSTOM_NAME, Component.literal("Named milk"));
+        return AEItemKey.of(namedMilk);
+    }
+
     private AECraftingPattern decodeMilkPattern(CraftingRecipe recipe) {
+        return decodeMilkPattern(recipe, false);
+    }
+
+    private AECraftingPattern decodeMilkPattern(CraftingRecipe recipe, boolean substitutions) {
         var holder = new RecipeHolder<>(TEST_RECIPE_ID, recipe);
         var recipeMap = RecipeMap.create(List.<RecipeHolder<?>>of(holder));
         when(AppEng.instance().getRecipeMapForType(Mockito.any(), Mockito.eq(RecipeType.CRAFTING)))
@@ -273,7 +332,7 @@ class AECraftingPatternTest {
                         ItemStack.EMPTY,
                 },
                 new ItemStack(Items.CAKE),
-                false,
+                substitutions,
                 false);
         var details = PatternDetailsHelper.decodePattern(AEItemKey.of(encoded), mock(ServerLevel.class));
         return assertInstanceOf(AECraftingPattern.class, details);

@@ -19,6 +19,7 @@
 package appeng.crafting.execution;
 
 import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 import com.google.common.collect.Iterables;
@@ -38,6 +39,7 @@ import appeng.api.stacks.GenericStack;
 import appeng.api.stacks.KeyCounter;
 import appeng.crafting.inv.ICraftingInventory;
 import appeng.crafting.inv.ListCraftingInventory;
+import appeng.crafting.pattern.AEPatternInput;
 
 /**
  * Helper functions used by the CPU.
@@ -171,6 +173,17 @@ public class CraftingCpuHelper {
     public static Iterable<InputTemplate> getValidItemTemplates(ICraftingInventory inv,
             IPatternDetails.IInput input, Level level) {
         var possibleInputs = input.getPossibleInputs();
+
+        // An input that only accepts the key it was encoded with doesn't need a fuzzy search of the inventory: the only
+        // valid template is that key, and a crafting CPU's inventory can tell directly whether it has any of it.
+        if (inv instanceof ListCraftingInventory listInventory
+                && input instanceof AEPatternInput patternInput && patternInput.acceptsOnlyPrimaryInput()) {
+            var primaryInput = possibleInputs[0];
+            if (listInventory.list.get(primaryInput.what()) > 0) {
+                return List.of(new InputTemplate(primaryInput.what(), primaryInput.amount()));
+            }
+            return List.of();
+        }
 
         var substitutes = new ArrayList<InputTemplate>(possibleInputs.length);
 
