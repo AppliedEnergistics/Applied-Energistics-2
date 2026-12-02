@@ -376,7 +376,7 @@ public class EnergyService implements IEnergyService, IGridServiceProvider {
                 final IAEPowerStorage node = it.next();
                 amt = node.injectAEPower(amt, mode);
 
-                if (amt > 0 && mode == Actionable.MODULATE) {
+                if (amt >= StoredEnergyAmount.MIN_AMOUNT && mode == Actionable.MODULATE) {
                     it.remove();
                 }
             }
