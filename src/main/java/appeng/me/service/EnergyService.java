@@ -372,12 +372,11 @@ public class EnergyService implements IEnergyService, IGridServiceProvider {
 
         ongoingInjectOperation = true;
         try {
-            while (amt > 0 && it.hasNext()) {
+            while (amt >= StoredEnergyAmount.MIN_AMOUNT && it.hasNext()) {
                 final IAEPowerStorage node = it.next();
                 amt = node.injectAEPower(amt, mode);
 
-                if (amt > 0 && mode == Actionable.MODULATE
-                        && node.getAEMaxPower() - node.getAECurrentPower() < StoredEnergyAmount.MIN_AMOUNT) {
+                if (amt > 0 && mode == Actionable.MODULATE) {
                     it.remove();
                 }
             }
