@@ -65,6 +65,7 @@ import appeng.me.energy.EnergyThreshold;
 import appeng.me.energy.EnergyWatcher;
 import appeng.me.energy.GridEnergyStorage;
 import appeng.me.energy.IEnergyOverlayGridConnection;
+import appeng.me.energy.StoredEnergyAmount;
 
 public class EnergyService implements IEnergyService, IGridServiceProvider {
     private static final String TAG_STORED_ENERGY = "e";
@@ -375,7 +376,8 @@ public class EnergyService implements IEnergyService, IGridServiceProvider {
                 final IAEPowerStorage node = it.next();
                 amt = node.injectAEPower(amt, mode);
 
-                if (amt > 0 && mode == Actionable.MODULATE) {
+                if (amt > 0 && mode == Actionable.MODULATE
+                    && node.getAEMaxPower() - node.getAECurrentPower() < StoredEnergyAmount.MIN_AMOUNT) {
                     it.remove();
                 }
             }
