@@ -26,7 +26,6 @@ import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 import appeng.api.config.Actionable;
 import appeng.api.config.PowerUnit;
 import appeng.blockentity.powersink.IExternalPowerSink;
-import appeng.me.energy.StoredEnergyAmount;
 
 /**
  * Adapts an {@link IExternalPowerSink} to {@link EnergyHandler}, for accepting FE.
@@ -52,25 +51,23 @@ public class ForgeEnergyAdapter extends SnapshotJournal<Double> implements Energ
 
     @Override
     protected void onRootCommit(Double originalState) {
-        buffer = sink.injectExternalPower(PowerUnit.FE, buffer, Actionable.MODULATE);
-        if (buffer < StoredEnergyAmount.MIN_AMOUNT) {
-            // Prevent a small leftover amount from blocking further energy insertions.
-            buffer = 0;
-        }
+        sink.injectExternalPower(PowerUnit.FE, buffer, Actionable.MODULATE);
+        buffer = 0;
     }
 
     @Override
     public int insert(int maxAmount, TransactionContext tx) {
         TransferPreconditions.checkNonNegative(maxAmount);
-        // Always schedule a push into the network at outer commit.
-        updateSnapshots(tx);
+        if (maxAmount == 0) {
+            return 0;
+        }
 
-        if (buffer == 0) {
-            // Cap at the remaining capacity...
-            maxAmount = (int) Math
-                    .floor(Math.min(maxAmount, this.sink.getExternalPowerDemand(PowerUnit.FE, maxAmount)));
-            buffer = maxAmount;
-            return maxAmount;
+        double demand = this.sink.getExternalPowerDemand(PowerUnit.FE, maxAmount + buffer);
+        int toInsert = (int) Math.floor(Math.min(maxAmount, Math.max(0, demand - buffer)));
+        if (toInsert > 0) {
+            updateSnapshots(tx);
+            buffer += toInsert;
+            return toInsert;
         }
 
         return 0;
