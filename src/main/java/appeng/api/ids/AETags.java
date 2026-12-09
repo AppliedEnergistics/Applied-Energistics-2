@@ -85,6 +85,18 @@ public final class AETags {
     public static final TagKey<Block> GROWTH_ACCELERATABLE = blockTag("ae2:growth_acceleratable");
 
     /**
+     * Pattern containers whose terminal group icon is in this tag accept patterns that the molecular assembler can
+     * craft (crafting, smithing table and stonecutting patterns). Shift-clicking such a pattern into the pattern access
+     * terminal moves it into one of these containers, and never moves processing patterns into them.
+     * <p/>
+     * Contains the molecular assembler by default. Add-ons with their own crafting machines can add the item they use
+     * as the icon of their {@link appeng.api.implementations.blockentities.PatternContainerGroup}. Only the group icon
+     * is checked: a pattern provider that was renamed, or that is next to machines with different icons, shows its own
+     * icon and doesn't count.
+     */
+    public static final TagKey<Item> CRAFTING_PATTERN_CONTAINERS = itemTag("ae2:crafting_pattern_containers");
+
+    /**
      * A level 1 trade for the AE2 villager.
      */
     public static final TagKey<VillagerTrade> VILLAGER_TRADE_LEVEL_1 = villagerTrade("ae2:fluix_researcher/level_1");
