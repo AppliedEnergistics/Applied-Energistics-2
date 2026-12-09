@@ -49,6 +49,8 @@ import appeng.api.implementations.items.MemoryCardMessages;
 import appeng.block.networking.CableBusBlock;
 import appeng.blockentity.AEBaseBlockEntity;
 import appeng.blockentity.AEBaseInvBlockEntity;
+import appeng.core.definitions.AEBlocks;
+import appeng.core.definitions.AEParts;
 import appeng.items.tools.MemoryCardItem;
 import appeng.util.InteractionUtil;
 import appeng.util.SettingsFrom;
@@ -194,7 +196,17 @@ public abstract class AEBaseEntityBlock<T extends AEBaseBlockEntity> extends AEB
             } else {
                 var savedName = heldItem.get(AEComponents.EXPORTED_SETTINGS_SOURCE);
 
-                if (this.getName().equals(savedName)) {
+                // Blocks and cable-mounted parts share the same soul, but export under different
+                // item names (e.g. pattern providers), so accept the cable form's name as well.
+                boolean sourceMatches = this.getName().equals(savedName)
+                        || (this == AEBlocks.PATTERN_PROVIDER.block()
+                                && AEParts.PATTERN_PROVIDER.asItem().getDefaultInstance().getItemName()
+                                        .equals(savedName))
+                        || (this == AEBlocks.INTERFACE.block()
+                                && AEParts.INTERFACE.asItem().getDefaultInstance().getItemName()
+                                        .equals(savedName));
+
+                if (sourceMatches) {
                     blockEntity.importSettings(SettingsFrom.MEMORY_CARD, heldItem.getComponents(), player);
                     memoryCard.notifyUser(player, MemoryCardMessages.SETTINGS_LOADED);
                 } else {

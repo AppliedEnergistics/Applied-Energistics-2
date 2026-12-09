@@ -341,6 +341,9 @@ public abstract class AEBasePart
         }
 
         Item partItem = getPartItem().asItem();
+        // Cable-mounted parts export settings under their own item name, which differs from the
+        // block form's name for interchangeable parts (e.g. pattern providers).
+        var partItemName = partItem.getDefaultInstance().getItemName();
 
         // Blocks and parts share the same soul!
         if (AEParts.INTERFACE.asItem() == partItem) {
@@ -360,7 +363,7 @@ public abstract class AEBasePart
             }
         } else {
             var storedName = memCardIS.get(AEComponents.EXPORTED_SETTINGS_SOURCE);
-            if (name.equals(storedName)) {
+            if (name.equals(storedName) || partItemName.equals(storedName)) {
                 importSettings(SettingsFrom.MEMORY_CARD, memCardIS.getComponents(), player);
                 memoryCard.notifyUser(player, MemoryCardMessages.SETTINGS_LOADED);
             } else {
