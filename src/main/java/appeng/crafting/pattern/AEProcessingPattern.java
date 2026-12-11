@@ -18,6 +18,7 @@
 
 package appeng.crafting.pattern;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
@@ -60,10 +61,17 @@ public class AEProcessingPattern implements IPatternDetails {
 
         this.sparseInputs = encodedPattern.sparseInputs();
         this.sparseOutputs = encodedPattern.sparseOutputs();
-        var condensedInputs = AEPatternHelper.condenseStacks(sparseInputs);
-        this.inputs = new Input[condensedInputs.size()];
+        // Keep one entry per sparse input slot instead of merging duplicates: merging would lose
+        // the order the items must be pushed in (e.g. Fluix, Blazing, Fluix becomes Fluix x2, Blazing).
+        var inputList = new ArrayList<GenericStack>(sparseInputs.size());
+        for (var stack : sparseInputs) {
+            if (stack != null) {
+                inputList.add(stack);
+            }
+        }
+        this.inputs = new Input[inputList.size()];
         for (int i = 0; i < inputs.length; ++i) {
-            inputs[i] = new Input(condensedInputs.get(i));
+            inputs[i] = new Input(inputList.get(i));
         }
 
         // Ordering is preserved by condenseStacks
