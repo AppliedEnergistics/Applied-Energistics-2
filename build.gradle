@@ -491,6 +491,11 @@ def jmhForkAgentJar = tasks.register('jmhForkAgentJar', Jar) {
     }
 }
 
+// Compile the benchmarks with the build, so that changes breaking them are noticed
+tasks.named('check') {
+    dependsOn sourceSets.jmh.classesTaskName, sourceSets.jmhForkAgent.classesTaskName
+}
+
 tasks.named('jmh', RunJmh) {
     javaLauncher.set(javaToolchains.launcherFor(java.toolchain))
 
