@@ -51,6 +51,9 @@ import appeng.menu.me.items.PatternEncodingTermMenu;
 import appeng.parts.encoding.EncodingMode;
 
 public class PatternEncodingTermScreen<C extends PatternEncodingTermMenu> extends MEStorageScreen<C> {
+    private double lastMouseX;
+    private double lastMouseY;
+
     private final Map<EncodingMode, EncodingModePanel> modePanels = new EnumMap<>(EncodingMode.class);
     private final Map<EncodingMode, TabButton> modeTabButtons = new EnumMap<>(EncodingMode.class);
 
@@ -98,25 +101,53 @@ public class PatternEncodingTermScreen<C extends PatternEncodingTermMenu> extend
         // handler for middle mouse button crafting in survival mode
         if (this.minecraft.options.keyPickItem.matchesMouse(btn)) {
             var slot = this.findSlot(xCoord, yCoord);
-            if (menu.canModifyAmountForSlot(slot)) {
-                var currentStack = GenericStack.fromItemStack(slot.getItem());
-                if (currentStack != null) {
-                    var screen = new SetProcessingPatternAmountScreen<>(
-                            this,
-                            currentStack,
-                            newStack -> {
-                                ServerboundPacket message = new InventoryActionPacket(
-                                        InventoryAction.SET_FILTER, slot.index,
-                                        GenericStack.wrapInItemStack(newStack));
-                                PacketDistributor.sendToServer(message);
-                            });
-                    switchToScreen(screen);
-                    return true;
-                }
+            if (slot != null && this.menu.canModifyAmountForSlot(slot)) {
+                this.openAmountMenu(slot);
+                return true;
             }
         }
 
         return super.mouseClicked(xCoord, yCoord, btn);
+    }
+
+    @Override
+    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+        // The amount dialog is opened with the pick-item key, so it must also work when that key is rebound to a
+        // keyboard key
+        if (this.minecraft.options.keyPickItem.matches(keyCode, scanCode)) {
+            var slot = this.findSlot(this.lastMouseX, this.lastMouseY);
+            if (slot != null && this.menu.canModifyAmountForSlot(slot)) {
+                this.openAmountMenu(slot);
+                return true;
+            }
+        }
+
+        return super.keyPressed(keyCode, scanCode, modifiers);
+    }
+
+    @Override
+    public void mouseMoved(double mouseX, double mouseY) {
+        super.mouseMoved(mouseX, mouseY);
+
+        this.lastMouseX = mouseX;
+        this.lastMouseY = mouseY;
+    }
+
+    private void openAmountMenu(Slot slot) {
+        var currentStack = GenericStack.fromItemStack(slot.getItem());
+        if (currentStack == null)
+            return;
+
+        var screen = new SetProcessingPatternAmountScreen<>(
+                this,
+                currentStack,
+                newStack -> {
+                    ServerboundPacket message = new InventoryActionPacket(
+                            InventoryAction.SET_FILTER, slot.index,
+                            GenericStack.wrapInItemStack(newStack));
+                    PacketDistributor.sendToServer(message);
+                });
+        switchToScreen(screen);
     }
 
     /**
