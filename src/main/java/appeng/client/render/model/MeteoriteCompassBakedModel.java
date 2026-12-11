@@ -239,7 +239,7 @@ public class MeteoriteCompassBakedModel implements IDynamicBakedModel {
         var ourChunkPos = new ChunkPos(BlockPos.containing(pos));
         var closestMeteorite = CompassManager.INSTANCE.getClosestMeteorite(ourChunkPos, true);
         if (closestMeteorite == null) {
-            return needle.update(nanos, caseAngle, null, FAST_SPIN_SPEED) + caseAngle;
+            return needle.update(nanos, caseAngle, null, SLOW_SPIN_SPEED) + caseAngle;
         }
 
         var x = closestMeteorite.getX();
@@ -247,7 +247,7 @@ public class MeteoriteCompassBakedModel implements IDynamicBakedModel {
         var dx = pos.x - x;
         var dz = pos.z - z;
         if (dx * dx + dz * dz <= 6 * 6) {
-            return needle.update(nanos, caseAngle, null, SLOW_SPIN_SPEED) + caseAngle;
+            return needle.update(nanos, caseAngle, null, FAST_SPIN_SPEED) + caseAngle;
         }
         return needle.update(nanos, caseAngle, (float) rad(pos.x(), pos.z(), x, z), 0) + caseAngle;
     }
@@ -262,21 +262,20 @@ public class MeteoriteCompassBakedModel implements IDynamicBakedModel {
             var ourChunkPos = new ChunkPos(BlockPos.containing(pos));
             var closestMeteorite = CompassManager.INSTANCE.getClosestMeteorite(ourChunkPos, prefetch);
 
-            // No close meteorite was found -> spin slowly
-            if (closestMeteorite == null) {
-                long timeMillis = System.currentTimeMillis();
-                // .5 seconds per full rotation
-                timeMillis %= 500;
-                return timeMillis / 500.f * (float) Math.PI * 2;
-            } else {
+            if (closestMeteorite != null) {
                 var dx = pos.x - closestMeteorite.getX();
                 var dz = pos.z - closestMeteorite.getZ();
                 var distanceSq = dx * dx + dz * dz;
-                if (distanceSq > 6 * 6) {
-                    var x = closestMeteorite.getX();
-                    var z = closestMeteorite.getZ();
-                    return (float) rad(pos.x(), pos.z(), x, z) + playerRotation;
+                if (distanceSq <= 6 * 6) {
+                    long timeMillis = System.currentTimeMillis();
+                    // .5 seconds per full rotation
+                    timeMillis %= 500;
+                    return timeMillis / 500.f * (float) Math.PI * 2;
                 }
+
+                var x = closestMeteorite.getX();
+                var z = closestMeteorite.getZ();
+                return (float) rad(pos.x(), pos.z(), x, z) + playerRotation;
             }
         }
 
