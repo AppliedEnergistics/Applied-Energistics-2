@@ -1,5 +1,6 @@
 package appeng.client.gui.me.search;
 
+import java.util.Locale;
 import java.util.Objects;
 import java.util.function.Predicate;
 
@@ -17,6 +18,11 @@ final class NameSearchPredicate implements Predicate<GridInventoryEntry> {
     public boolean test(GridInventoryEntry gridInventoryEntry) {
         AEKey entryInfo = Objects.requireNonNull(gridInventoryEntry.getWhat());
         String displayName = entryInfo.getDisplayName().getString();
-        return displayName.toLowerCase().contains(term);
+
+        if (displayName.toLowerCase(Locale.ROOT).contains(term))
+            return true;
+
+        // External search providers (REI/EMI) match on ID as well as name, so the terminal must too
+        return entryInfo.getId().toString().toLowerCase(Locale.ROOT).contains(term);
     }
 }
