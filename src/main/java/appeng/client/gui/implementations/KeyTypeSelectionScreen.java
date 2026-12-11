@@ -24,6 +24,9 @@ import appeng.menu.interfaces.KeyTypeSelectionMenu;
 
 public class KeyTypeSelectionScreen<C extends AEBaseMenu & KeyTypeSelectionMenu, P extends AEBaseScreen<C>>
         extends AESubScreen<C, P> {
+    private static final int PADDING = 6;
+    private static final int KEY_TYPE_SPACING = AECheckbox.SIZE + PADDING;
+
     private final KeyTypeCheckboxes keyTypesWidget = new KeyTypeCheckboxes();
 
     public KeyTypeSelectionScreen(P parent, ISubMenuHost subMenuHost, Component dialogTitle) {
@@ -34,6 +37,25 @@ public class KeyTypeSelectionScreen<C extends AEBaseMenu & KeyTypeSelectionMenu,
         widgets.add("keytypes", keyTypesWidget);
 
         setTextContent("dialog_title", dialogTitle);
+
+        // The generated background has no fixed height in the style, so it starts at 0. Vanilla centers the screen
+        // using imageHeight in Screen.init(), which happens after this constructor. Size the background now so the
+        // first open is centered correctly instead of being shifted down when populateScreen() grows it later.
+        sizeKeyTypesBackground();
+    }
+
+    private void sizeKeyTypesBackground() {
+        var generatedBackground = style.getGeneratedBackground();
+        if (generatedBackground == null) {
+            return;
+        }
+
+        int top = style.getWidget("keytypes").getTop();
+        int count = getMenu().getClientKeyTypeSelection().keyTypes().size();
+        int height = top + count * KEY_TYPE_SPACING + PADDING;
+
+        generatedBackground.setHeight(height);
+        this.imageHeight = height;
     }
 
     private void addBackButton(ISubMenuHost subMenuHost) {
@@ -73,9 +95,6 @@ public class KeyTypeSelectionScreen<C extends AEBaseMenu & KeyTypeSelectionMenu,
     }
 
     private class KeyTypeCheckboxes implements ICompositeWidget {
-        private static final int PADDING = 6;
-        private static final int KEY_TYPE_SPACING = AECheckbox.SIZE + PADDING;
-
         private Rect2i bounds = new Rect2i(0, 0, 0, 0);
         private final Map<AEKeyType, AECheckbox> checkboxes = new LinkedHashMap<>();
 
