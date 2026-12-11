@@ -234,7 +234,10 @@ public class BasicCellInventory implements StorageCell {
     private void loadCellItems() {
         var stacks = getStoredStacks();
         for (var stack : stacks) {
-            storedAmounts.put(stack.what(), stack.amount());
+            // Two entries can share a key after an update removes the data component that used to
+            // distinguish them (e.g. an item component dropped by another mod). Sum them instead of
+            // letting the second entry overwrite the first, which would drop the stack's contents.
+            storedAmounts.put(stack.what(), storedAmounts.getLong(stack.what()) + stack.amount());
         }
     }
 
