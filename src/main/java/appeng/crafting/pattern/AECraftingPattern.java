@@ -26,6 +26,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Stream;
 
 import com.google.common.base.Preconditions;
@@ -81,6 +82,27 @@ public class AECraftingPattern implements IPatternDetails, IMolecularAssemblerSu
      */
     @SuppressWarnings("unchecked")
     private final Map<Item, Boolean>[] isValidCache = new Map[9];
+    /**
+     * Whether the remainder of an item in a slot only depends on the item itself, and can therefore be cached for items
+     * without components. See {@link #USES_DEFAULT_REMAINDERS}.
+     */
+    private final boolean canCacheRemainders;
+
+    /**
+     * Whether a recipe class uses the default implementation of {@link CraftingRecipe#getRemainingItems}, which
+     * computes the remainder of every slot from the item in that slot alone.
+     */
+    private static final ClassValue<Boolean> USES_DEFAULT_REMAINDERS = new ClassValue<>() {
+        @Override
+        protected Boolean computeValue(Class<?> type) {
+            try {
+                return type.getMethod("getRemainingItems", CraftingInput.class)
+                        .getDeclaringClass() == CraftingRecipe.class;
+            } catch (NoSuchMethodException e) {
+                return false;
+            }
+        }
+    };
 
     public AECraftingPattern(AEItemKey definition, Level level) {
         this.definition = definition;
@@ -101,6 +123,7 @@ public class AECraftingPattern implements IPatternDetails, IMolecularAssemblerSu
             throw new IllegalArgumentException("Pattern references unknown recipe " + encodedPattern.recipeId());
         }
         this.recipe = (CraftingRecipe) recipeHolder.value();
+        this.canCacheRemainders = USES_DEFAULT_REMAINDERS.get(recipe.getClass());
 
         // Build frame and find output
         this.positionedPattern = makeCraftingInput();
@@ -291,7 +314,7 @@ public class AECraftingPattern implements IPatternDetails, IMolecularAssemblerSu
 
     private ItemStack getRecipeRemainder(int slot, AEItemKey key) {
         // Note: no need to call assemble again since we can assume that the item is valid!
-        // Consider making this more efficient in the future? (e.g. cache the produced remainders)
+        // The inputs cache the result where possible, see Input#getRemainingKey.
 
         // Fill frame
         var positioned = makeCraftingInputWithReplacedSlot(slot, key);
@@ -591,10 +614,15 @@ public class AECraftingPattern implements IPatternDetails, IMolecularAssemblerSu
         return tooltip;
     }
 
-    private class Input implements IInput {
+    private class Input implements AEPatternInput {
         private final int slot;
         private final GenericStack[] possibleInputs;
         private final long multiplier;
+        /**
+         * Remainders of items without components, if the recipe allows caching them. This is also used by crafting
+         * calculations, which don't run on the server thread.
+         */
+        private final Map<Item, Optional<AEItemKey>> remainderCache = new ConcurrentHashMap<>();
 
         private Input(int slot, GenericStack condensedInput) {
             this.slot = slot;
@@ -628,6 +656,12 @@ public class AECraftingPattern implements IPatternDetails, IMolecularAssemblerSu
         }
 
         @Override
+        public boolean acceptsOnlyPrimaryInput() {
+            // See isValid, and the constructor for possibleInputs
+            return !canSubstitute;
+        }
+
+        @Override
         public long getMultiplier() {
             return multiplier;
         }
@@ -646,10 +680,19 @@ public class AECraftingPattern implements IPatternDetails, IMolecularAssemblerSu
         @Nullable
         @Override
         public AEKey getRemainingKey(AEKey template) {
-            if (template instanceof AEItemKey itemKey) {
+            if (!(template instanceof AEItemKey itemKey)) {
+                return null;
+            }
+            if (!canCacheRemainders || itemKey.hasComponents()) {
                 return AEItemKey.of(getRecipeRemainder(slot, itemKey));
             }
-            return null;
+
+            var remainder = remainderCache.get(itemKey.getItem());
+            if (remainder == null) {
+                remainder = Optional.ofNullable(AEItemKey.of(getRecipeRemainder(slot, itemKey)));
+                remainderCache.putIfAbsent(itemKey.getItem(), remainder);
+            }
+            return remainder.orElse(null);
         }
     }
 
