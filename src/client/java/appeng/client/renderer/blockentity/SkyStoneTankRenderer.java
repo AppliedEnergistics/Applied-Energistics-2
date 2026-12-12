@@ -75,7 +75,7 @@ public final class SkyStoneTankRenderer
         } else {
             state.color = -1;
         }
-        state.lighterThanAir = resource.getFluid().builtInRegistryHolder().is(Tags.Fluids.GASEOUS);
+        state.lighterThanAir = resource.getFluid().builtInRegistryHolder().is(Tags.Fluids.LIGHTER_THAN_AIR);
     }
 
     @Override
