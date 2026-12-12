@@ -25,12 +25,13 @@ jobs:
       - uses: AppliedEnergistics/Applied-Energistics-2/.github/actions/gradle-setup@main
       # Xvfb offers no sRGB-capable GLX visual, which the OpenGL backend requires. The game then falls back to Vulkan,
       # for which we install Mesa's software implementation (lavapipe).
+      # Minecraft ignores software Vulkan devices unless told otherwise, which -PallowSoftwareVulkan does.
       - name: Install software Vulkan driver
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends mesa-vulkan-drivers libvulkan1
       - name: Export Guide
         # Fatal errors during startup open a dialog that never gets closed and blocks the game from exiting
         timeout-minutes: 10
-        run: DRI_PRIME=0 xvfb-run ./gradlew runGuideexport
+        run: DRI_PRIME=0 xvfb-run ./gradlew runGuideexport -PallowSoftwareVulkan
       - name: Optimize PNG compression
         run: |
           mkdir oxipng
