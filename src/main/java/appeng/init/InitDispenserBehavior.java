@@ -18,27 +18,47 @@
 
 package appeng.init;
 
-import net.minecraft.world.level.block.DispenserBlock;
+import java.util.List;
 
-import appeng.core.definitions.AEBlocks;
-import appeng.core.definitions.AEItems;
+import com.mojang.serialization.MapCodec;
+
+import net.minecraft.core.Registry;
+import net.minecraft.core.dispenser.DispenseBehavior;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.data.worldgen.BootstrapContext;
+import net.minecraft.resources.ResourceKey;
+
+import appeng.core.AppEng;
 import appeng.hooks.BlockToolDispenseItemBehavior;
 import appeng.hooks.MatterCannonDispenseItemBehavior;
 import appeng.hooks.TinyTNTDispenseItemBehavior;
 
 /**
- * Registers custom {@link DispenserBlock} behaviors for our items.
+ * Registers custom dispenser behaviors for our items. Since 26.4, the behaviors are data-driven: the behavior types are
+ * registered as codecs, the behavior lists are datapack registry entries, and items reference them via
+ * {@link net.minecraft.world.item.Item.Properties#dispensed}.
  */
 public final class InitDispenserBehavior {
+    public static final ResourceKey<List<DispenseBehavior>> TINY_TNT = key("tiny_tnt");
+    public static final ResourceKey<List<DispenseBehavior>> BLOCK_TOOL = key("block_tool");
+    public static final ResourceKey<List<DispenseBehavior>> MATTER_CANNON = key("matter_cannon");
 
     private InitDispenserBehavior() {
     }
 
-    public static void init() {
-        DispenserBlock.registerBehavior(AEBlocks.TINY_TNT, new TinyTNTDispenseItemBehavior());
-        DispenserBlock.registerBehavior(AEItems.ENTROPY_MANIPULATOR, new BlockToolDispenseItemBehavior());
-        DispenserBlock.registerBehavior(AEItems.MATTER_CANNON, new MatterCannonDispenseItemBehavior());
-        DispenserBlock.registerBehavior(AEItems.COLOR_APPLICATOR, new BlockToolDispenseItemBehavior());
+    public static void initTypes(Registry<MapCodec<? extends DispenseBehavior>> registry) {
+        Registry.register(registry, AppEng.makeId("tiny_tnt"), TinyTNTDispenseItemBehavior.MAP_CODEC);
+        Registry.register(registry, AppEng.makeId("block_tool"), BlockToolDispenseItemBehavior.MAP_CODEC);
+        Registry.register(registry, AppEng.makeId("matter_cannon"), MatterCannonDispenseItemBehavior.MAP_CODEC);
     }
 
+    public static void bootstrap(BootstrapContext<List<DispenseBehavior>> context) {
+        context.register(TINY_TNT, List.of(TinyTNTDispenseItemBehavior.INSTANCE));
+        context.register(BLOCK_TOOL, List.of(BlockToolDispenseItemBehavior.INSTANCE));
+        context.register(MATTER_CANNON, List.of(MatterCannonDispenseItemBehavior.INSTANCE));
+    }
+
+    private static ResourceKey<List<DispenseBehavior>> key(String id) {
+        return ResourceKey.create(Registries.DISPENSE_BEHAVIOR, AppEng.makeId(id));
+    }
 }

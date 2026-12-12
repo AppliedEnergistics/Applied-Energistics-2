@@ -160,6 +160,8 @@ public abstract class AppEngBase implements AppEng {
                 InitAdvancementTriggers.init(event.getRegistry(Registries.TRIGGER_TYPE));
             } else if (event.getRegistryKey() == Registries.PARTICLE_TYPE) {
                 InitParticleTypes.init(event.getRegistry(Registries.PARTICLE_TYPE));
+            } else if (event.getRegistryKey() == Registries.DISPENSE_BEHAVIOR_TYPE) {
+                InitDispenserBehavior.initTypes(event.getRegistry(Registries.DISPENSE_BEHAVIOR_TYPE));
             } else if (event.getRegistryKey() == Registries.MENU) {
                 InitMenuTypes.init(event.getRegistry(Registries.MENU));
             } else if (event.getRegistryKey() == Registries.CHUNK_GENERATOR) {
@@ -233,7 +235,6 @@ public abstract class AppEngBase implements AppEng {
         InitP2PAttunements.init();
 
         InitCauldronInteraction.init();
-        InitDispenserBehavior.init();
 
         InitUpgrades.init();
     }

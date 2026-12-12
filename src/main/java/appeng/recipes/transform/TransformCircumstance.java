@@ -162,7 +162,7 @@ public class TransformCircumstance {
 
         @Override
         public boolean isFluid(Fluid fluid) {
-            return fluid.is(fluidTag);
+            return fluid.builtInRegistryHolder().is(fluidTag);
         }
 
         @Override

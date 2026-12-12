@@ -29,7 +29,7 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
@@ -53,7 +53,7 @@ public class PaintSplotchesBlock extends AEBaseEntityBlock<PaintSplotchesBlockEn
     public static final IntegerProperty LIGHT_LEVEL = IntegerProperty.create("light_level", 0, 2);
 
     public PaintSplotchesBlock(Properties p) {
-        super(defaultProps(p, MapColor.NONE, SoundType.WET_GRASS).noOcclusion().air().lightLevel(state -> {
+        super(defaultProps(p, MapColor.NONE, BlockSoundSets.WET_GRASS).noOcclusion().air().lightLevel(state -> {
             var lightLevel = state.getValue(LIGHT_LEVEL);
             return switch (lightLevel) {
                 default -> 0;

@@ -64,7 +64,10 @@ public class TabButton extends Button implements ITooltip {
     }
 
     @Override
-    public void extractContents(GuiGraphicsExtractor guiGraphics, int x, int y, float partial) {
+    public void extractContents(GuiGraphicsExtractor guiGraphics) {
+        int x = guiGraphics.mouseX();
+        int y = guiGraphics.mouseY();
+        float partial = guiGraphics.partialTicks();
         if (this.visible) {
             // Selects the button border from the sprite-sheet, where each type occupies a
             // 2x2 slot

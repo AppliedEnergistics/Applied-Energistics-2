@@ -91,7 +91,7 @@ public class MeteoriteStructure extends Structure {
         final float meteoriteRadius = random.nextFloat() * 6.0f + 2;
         final int yOffset = (int) Math.ceil(meteoriteRadius) + 1;
 
-        var t2 = context.biomeResolver().getBiomesWithin(centerX, generator.getSeaLevel(), centerZ, 0);
+        var t2 = context.noiseBiomeResolver().getBiomesWithin(centerX, generator.getSeaLevel(), centerZ, 0);
         var spawnBiome = t2.stream().findFirst().orElseThrow();
 
         final boolean isOcean = spawnBiome.is(ConventionTags.METEORITE_OCEAN);
@@ -103,7 +103,7 @@ public class MeteoriteStructure extends Structure {
         int scanRadius = (int) Math.max(1, meteoriteRadius * 2);
         for (int x = -scanRadius; x <= scanRadius; x++) {
             for (int z = -scanRadius; z <= scanRadius; z++) {
-                int h = generator.getBaseHeight(centerX + x, centerZ + z, heightmapType, heightAccessor,
+                int h = generator.getFirstFreeHeight(centerX + x, centerZ + z, heightmapType, heightAccessor,
                         context.randomState());
                 stats.add(h);
             }
@@ -160,7 +160,8 @@ public class MeteoriteStructure extends Structure {
                 final double distanceFrom = dx * dx + dz * dz;
 
                 if (maxY > h + distanceFrom * 0.0175 && maxY < h + distanceFrom * 0.02) {
-                    int heigth = generator.getBaseHeight(blockPos.getX(), blockPos.getZ(), Heightmap.Types.OCEAN_FLOOR,
+                    int heigth = generator.getFirstFreeHeight(blockPos.getX(), blockPos.getZ(),
+                            Heightmap.Types.OCEAN_FLOOR,
                             heightAccessor, context.randomState());
                     if (heigth < seaLevel) {
                         return true;

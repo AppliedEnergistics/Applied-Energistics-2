@@ -21,7 +21,6 @@ package appeng.me.service.helpers;
 import java.util.LongSummaryStatistics;
 
 import net.minecraft.CrashReportCategory;
-import net.minecraft.util.Mth;
 
 import appeng.api.networking.IGridNode;
 import appeng.api.networking.ticking.IGridTickable;
@@ -78,7 +77,7 @@ public class TickTracker implements Comparable<TickTracker> {
     }
 
     public void setCurrentRate(int currentRate) {
-        this.currentRate = Mth.clamp(currentRate, request.minTickRate(), request.maxTickRate());
+        this.currentRate = Math.clamp(currentRate, request.minTickRate(), request.maxTickRate());
     }
 
     public void setTickOnNextTick() {

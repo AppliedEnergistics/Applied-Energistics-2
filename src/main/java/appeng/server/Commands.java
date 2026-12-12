@@ -33,16 +33,18 @@ import appeng.server.subcommands.TickMonitoring;
 
 public enum Commands {
     // Admin
-    CHUNK_LOGGER(net.minecraft.commands.Commands.LEVEL_OWNERS, "chunklogger", new ChunkLogger()),
-    SPATIAL(net.minecraft.commands.Commands.LEVEL_OWNERS, "spatial", new SpatialStorageCommand()),
-    CHANNEL_MODE(net.minecraft.commands.Commands.LEVEL_OWNERS, "channelmode", new ChannelModeCommand()),
-    TICK_MONITORING(net.minecraft.commands.Commands.LEVEL_OWNERS, "tickmonitor", new TickMonitoring()),
-    GRIDS(net.minecraft.commands.Commands.LEVEL_OWNERS, "grids", new GridsCommand()),
+    CHUNK_LOGGER(net.minecraft.commands.CommandPermissionLevels.LEVEL_OWNERS, "chunklogger", new ChunkLogger()),
+    SPATIAL(net.minecraft.commands.CommandPermissionLevels.LEVEL_OWNERS, "spatial", new SpatialStorageCommand()),
+    CHANNEL_MODE(net.minecraft.commands.CommandPermissionLevels.LEVEL_OWNERS, "channelmode", new ChannelModeCommand()),
+    TICK_MONITORING(net.minecraft.commands.CommandPermissionLevels.LEVEL_OWNERS, "tickmonitor", new TickMonitoring()),
+    GRIDS(net.minecraft.commands.CommandPermissionLevels.LEVEL_OWNERS, "grids", new GridsCommand()),
 
     // Testing
-    COMPASS(net.minecraft.commands.Commands.LEVEL_OWNERS, "compass", new TestCompassCommand(), true),
-    TEST_METEORITES(net.minecraft.commands.Commands.LEVEL_OWNERS, "testmeteorites", new TestMeteoritesCommand(), true),
-    SETUP_TEST_WORLD(net.minecraft.commands.Commands.LEVEL_OWNERS, "setuptestworld", new SetupTestWorldCommand(), true);
+    COMPASS(net.minecraft.commands.CommandPermissionLevels.LEVEL_OWNERS, "compass", new TestCompassCommand(), true),
+    TEST_METEORITES(net.minecraft.commands.CommandPermissionLevels.LEVEL_OWNERS, "testmeteorites",
+            new TestMeteoritesCommand(), true),
+    SETUP_TEST_WORLD(net.minecraft.commands.CommandPermissionLevels.LEVEL_OWNERS, "setuptestworld",
+            new SetupTestWorldCommand(), true);
 
     public final PermissionCheck requiredPermission;
     public final ISubCommand command;

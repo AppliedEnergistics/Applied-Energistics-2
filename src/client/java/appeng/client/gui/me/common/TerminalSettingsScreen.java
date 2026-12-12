@@ -107,11 +107,11 @@ public class TerminalSettingsScreen<C extends MEStorageMenu> extends AESubScreen
         syncWithExternalCheckbox.setSelected(config.isSyncWithExternalSearch());
         clearExternalCheckbox.setSelected(config.isClearExternalSearchOnOpen());
 
-        rememberCheckbox.visible = useInternalSearchRadio.isSelected();
-        autoFocusCheckbox.visible = useInternalSearchRadio.isSelected();
-        syncWithExternalCheckbox.visible = useInternalSearchRadio.isSelected();
+        rememberCheckbox.setVisible(useInternalSearchRadio.isSelected());
+        autoFocusCheckbox.setVisible(useInternalSearchRadio.isSelected());
+        syncWithExternalCheckbox.setVisible(useInternalSearchRadio.isSelected());
 
-        clearExternalCheckbox.visible = useExternalSearchRadio.isSelected();
+        clearExternalCheckbox.setVisible(useExternalSearchRadio.isSelected());
     }
 
     private void save() {

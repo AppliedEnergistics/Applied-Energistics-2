@@ -100,12 +100,12 @@ public final class ConventionTags {
     public static final TagKey<Item> SKY_STONE_DUST = tag("c:dusts/sky_stone");
 
     public static final TagKey<Item> WOOD_STICK = Tags.Items.RODS_WOODEN;
-    public static final TagKey<Item> CHEST = Tags.Items.CHESTS_WOODEN;
+    public static final TagKey<Item> CHEST = Tags.BlockItems.CHESTS_WOODEN.item();
 
-    public static final TagKey<Item> STONE = Tags.Items.STONES;
-    public static final TagKey<Item> GLASS = Tags.Items.GLASS_BLOCKS;
-    public static final TagKey<Item> GLASS_CHEAP = Tags.Items.GLASS_BLOCKS_CHEAP;
-    public static final TagKey<Block> GLASS_BLOCK = Tags.Blocks.GLASS_BLOCKS;
+    public static final TagKey<Item> STONE = Tags.BlockItems.STONES.item();
+    public static final TagKey<Item> GLASS = Tags.BlockItems.GLASS_BLOCKS.item();
+    public static final TagKey<Item> GLASS_CHEAP = Tags.BlockItems.GLASS_BLOCKS_CHEAP.item();
+    public static final TagKey<Block> GLASS_BLOCK = Tags.BlockItems.GLASS_BLOCKS.block();
 
     public static final TagKey<Item> GLASS_CABLE = tag("ae2:glass_cable");
     public static final TagKey<Item> SMART_CABLE = tag("ae2:smart_cable");
@@ -131,12 +131,12 @@ public final class ConventionTags {
     public static final TagKey<Item> CAN_REMOVE_COLOR = tag("ae2:can_remove_color");
 
     // Budding stuff
-    public static final TagKey<Item> BUDDING_BLOCKS = Tags.Items.BUDDING_BLOCKS;
-    public static final TagKey<Item> BUDS = Tags.Items.BUDS;
-    public static final TagKey<Item> CLUSTERS = Tags.Items.CLUSTERS;
-    public static final TagKey<Block> BUDDING_BLOCKS_BLOCKS = Tags.Blocks.BUDDING_BLOCKS;
-    public static final TagKey<Block> BUDS_BLOCKS = Tags.Blocks.BUDS;
-    public static final TagKey<Block> CLUSTERS_BLOCKS = Tags.Blocks.CLUSTERS;
+    public static final TagKey<Item> BUDDING_BLOCKS = Tags.BlockItems.BUDDING_BLOCKS.item();
+    public static final TagKey<Item> BUDS = Tags.BlockItems.BUDS.item();
+    public static final TagKey<Item> CLUSTERS = Tags.BlockItems.CLUSTERS.item();
+    public static final TagKey<Block> BUDDING_BLOCKS_BLOCKS = Tags.BlockItems.BUDDING_BLOCKS.block();
+    public static final TagKey<Block> BUDS_BLOCKS = Tags.BlockItems.BUDS.block();
+    public static final TagKey<Block> CLUSTERS_BLOCKS = Tags.BlockItems.CLUSTERS.block();
 
     // For Growth Accelerator
     public static final TagKey<Block> CROPS = BlockTags.CROPS;

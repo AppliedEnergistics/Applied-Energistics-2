@@ -76,7 +76,7 @@ public class InterfaceScreen<C extends InterfaceMenu> extends UpgradeableScreen<
         for (int i = 0; i < amountButtons.size(); i++) {
             var button = amountButtons.get(i);
             var item = configSlots.get(i).getItem();
-            button.visible = !item.isEmpty();
+            button.setVisible(!item.isEmpty());
         }
     }
 
@@ -87,7 +87,7 @@ public class InterfaceScreen<C extends InterfaceMenu> extends UpgradeableScreen<
 
         @Override
         protected Icon getIcon() {
-            return isHoveredOrFocused() ? Icon.COG : Icon.COG_DISABLED;
+            return isHovered() || isFocused() ? Icon.COG : Icon.COG_DISABLED;
         }
     }
 }

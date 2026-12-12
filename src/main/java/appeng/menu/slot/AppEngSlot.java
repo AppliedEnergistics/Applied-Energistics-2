@@ -62,7 +62,7 @@ public class AppEngSlot extends Slot {
     private Boolean validState = null;
 
     public AppEngSlot(InternalInventory inv, int invSlot) {
-        super(EMPTY_INVENTORY, invSlot, 0, 0);
+        super(EMPTY_INVENTORY, invSlot, 0, 0, Section.CONTAINER);
         this.inventory = inv;
         this.invSlot = invSlot;
     }

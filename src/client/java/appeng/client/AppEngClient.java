@@ -31,9 +31,19 @@ import org.slf4j.LoggerFactory;
 
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.core.registries.ClientRegistries;
 import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.particle.ParticleProvider;
+import net.minecraft.client.particle.ParticleResources;
+import net.minecraft.client.renderer.RenderPassLayouts;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.core.particles.ParticleType;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.InteractionHand;
@@ -42,6 +52,8 @@ import net.minecraft.world.item.crafting.RecipeMap;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.phys.HitResult;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.EventPriority;
@@ -59,26 +71,23 @@ import net.neoforged.neoforge.client.event.InitializeClientRegistriesEvent;
 import net.neoforged.neoforge.client.event.InputEvent;
 import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.event.RecipesReceivedEvent;
-import net.neoforged.neoforge.client.event.RegisterBlockStateModels;
 import net.neoforged.neoforge.client.event.RegisterClientCommandsEvent;
 import net.neoforged.neoforge.client.event.RegisterClientTooltipComponentFactoriesEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
-import net.neoforged.neoforge.client.event.RegisterCustomEnvironmentEffectRendererEvent;
-import net.neoforged.neoforge.client.event.RegisterItemModelsEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.event.RegisterParticleGroupsEvent;
-import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 import net.neoforged.neoforge.client.event.RegisterPictureInPictureRenderersEvent;
-import net.neoforged.neoforge.client.event.RegisterRangeSelectItemModelPropertyEvent;
 import net.neoforged.neoforge.client.event.RegisterRenderPipelinesEvent;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.client.model.standalone.SimpleUnbakedStandaloneModel;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
+import net.neoforged.neoforge.client.registries.NeoForgeClientRegistries;
 import net.neoforged.neoforge.client.resources.VanillaClientListeners;
 import net.neoforged.neoforge.client.settings.KeyConflictContext;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.registries.RegisterEvent;
 
 import guideme.Guide;
 import guideme.compiler.TagCompiler;
@@ -176,6 +185,7 @@ import appeng.core.network.ServerboundPacket;
 import appeng.core.network.serverbound.MouseWheelPacket;
 import appeng.core.network.serverbound.UpdateHoldingCtrlPacket;
 import appeng.core.particles.ParticleTypes;
+import appeng.entity.TinyTNTPrimedEntity;
 import appeng.helpers.IMouseWheelItem;
 import appeng.items.storage.StorageCellTooltipComponent;
 import appeng.parts.reporting.ConversionMonitorPart;
@@ -252,7 +262,7 @@ public class AppEngClient extends AppEngBase {
 
         modEventBus.addListener(this::registerClientTooltipComponents);
         modEventBus.addListener(this::registerHotkeys);
-        modEventBus.addListener(InitScreens::init);
+        modEventBus.addListener(InitScreens::registerScreens);
         modEventBus.addListener(this::registerReloadListeners);
 
         BlockAttackHook.install();
@@ -278,19 +288,13 @@ public class AppEngClient extends AppEngBase {
                 (mc, parent) -> new ConfigurationScreen(container, parent));
 
         modEventBus.addListener(new AEClientboundPacketHandler()::register);
-        modEventBus.addListener(this::registerEntityRenderers);
+        modEventBus.addListener(this::registerClientRegistryEntries);
         modEventBus.addListener(this::registerEntityLayerDefinitions);
         modEventBus.addListener(this::registerClientExtensions);
         modEventBus.addListener(this::enqueueImcMessages);
-        modEventBus.addListener(this::registerParticleFactories);
         modEventBus.addListener(this::registerParticleGroups);
-        modEventBus.addListener(this::registerBlockStateModels);
         modEventBus.addListener(this::registerStandaloneModels);
         modEventBus.addListener(this::registerRenderPipelines);
-        modEventBus.addListener(this::registerItemModelProperties);
-        modEventBus.addListener(this::registerItemModels);
-        modEventBus.addListener(this::registerEnvironmentalEffectRenderers);
-        modEventBus.addListener(this::registerItemTintSources);
         modEventBus.addListener(this::registerBlockTintSources);
         modEventBus.addListener(this::registerPipRenderers);
 
@@ -552,56 +556,115 @@ public class AppEngClient extends AppEngBase {
     }
 
     private void registerRenderPipelines(RegisterRenderPipelinesEvent event) {
-        event.registerPipeline(AERenderPipelines.LINES_BEHIND_BLOCK);
-        event.registerPipeline(AERenderPipelines.LIGHTNING_FX);
-        event.registerPipeline(AERenderPipelines.STORAGE_CELL_LEDS);
-        event.registerOitPipelineSet(AERenderPipelines.OIT_LIGHTNING_FX);
-        event.registerOitPipelineSet(AERenderPipelines.OIT_AREA_OVERLAY_FACE);
-        event.registerOitPipelineSet(AERenderPipelines.OIT_AREA_OVERLAY_LINE);
-        event.registerOitPipelineSet(AERenderPipelines.OIT_LINES_OCCLUDED);
-    }
-
-    private void registerBlockStateModels(RegisterBlockStateModels event) {
-        event.registerModel(SingleSpinnableVariant.Unbaked.ID, SingleSpinnableVariant.Unbaked.MAP_CODEC);
-        event.registerModel(CableBusModel.Unbaked.ID, CableBusModel.Unbaked.MAP_CODEC);
-        event.registerModel(QuartzGlassModel.Unbaked.ID, QuartzGlassModel.Unbaked.MAP_CODEC);
-        event.registerModel(AppEng.makeId("drive"), DriveModel.Unbaked.MAP_CODEC);
-        event.registerModel(AppEng.makeId("spatial_pylon"), SpatialPylonModel.Unbaked.MAP_CODEC);
-        event.registerModel(AppEng.makeId("paint"), PaintSplotchesModel.Unbaked.MAP_CODEC);
-        event.registerModel(AppEng.makeId("qnb_formed"), QnbFormedModel.Unbaked.MAP_CODEC);
-        event.registerModel(CraftingCubeModel.Unbaked.ID, CraftingCubeModel.Unbaked.MAP_CODEC);
+        event.registerStaticPipeline(AERenderPipelines.STORAGE_CELL_LEDS, RenderPassLayouts.COLOR_DEPTH);
+        // The sky pass layout depends on whether improved fog is enabled
+        event.registerStaticPipeline(AERenderPipelines.SPATIAL_SKYBOX, RenderPassLayouts.COLOR_ONLY,
+                RenderPassLayouts.COLOR_DEPTH);
+        event.registerStaticPipeline(AERenderPipelines.SPATIAL_SKYBOX_SPARKLES, RenderPassLayouts.COLOR_ONLY,
+                RenderPassLayouts.COLOR_DEPTH);
+        event.registerDynamicPipelines((registrar, context) -> {
+            for (var pipeline : AERenderPipelines.OIT_AWARE_PIPELINES) {
+                registrar.register(pipeline.apply(null), RenderPassLayouts.COLOR_DEPTH);
+                registrar.registerOit(pipeline);
+            }
+        });
     }
 
     private void registerClientExtensions(RegisterClientExtensionsEvent event) {
         event.registerBlock(new CableBusBlockClientExtensions(AEBlocks.CABLE_BUS.block()), AEBlocks.CABLE_BUS.block());
     }
 
-    private void registerEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
-        event.registerEntityRenderer(AEEntities.TINY_TNT_PRIMED.get(), TinyTNTPrimedRenderer::new);
+    /**
+     * Registers our entries into the client-side registries, which replaced the various registration events.
+     */
+    private void registerClientRegistryEntries(RegisterEvent event) {
+        event.register(NeoForgeClientRegistries.Keys.BLOCK_STATE_MODEL_TYPE, helper -> {
+            helper.register(SingleSpinnableVariant.Unbaked.ID, SingleSpinnableVariant.Unbaked.MAP_CODEC);
+            helper.register(CableBusModel.Unbaked.ID, CableBusModel.Unbaked.MAP_CODEC);
+            helper.register(QuartzGlassModel.Unbaked.ID, QuartzGlassModel.Unbaked.MAP_CODEC);
+            helper.register(AppEng.makeId("drive"), DriveModel.Unbaked.MAP_CODEC);
+            helper.register(AppEng.makeId("spatial_pylon"), SpatialPylonModel.Unbaked.MAP_CODEC);
+            helper.register(AppEng.makeId("paint"), PaintSplotchesModel.Unbaked.MAP_CODEC);
+            helper.register(AppEng.makeId("qnb_formed"), QnbFormedModel.Unbaked.MAP_CODEC);
+            helper.register(CraftingCubeModel.Unbaked.ID, CraftingCubeModel.Unbaked.MAP_CODEC);
+        });
 
-        event.registerBlockEntityRenderer(AEBlockEntities.CRANK.get(), CrankRenderer::new);
-        event.registerBlockEntityRenderer(AEBlockEntities.INSCRIBER.get(), InscriberRenderer::new);
-        event.registerBlockEntityRenderer(AEBlockEntities.SKY_CHEST.get(), SkyStoneChestRenderer::new);
-        event.registerBlockEntityRenderer(AEBlockEntities.CHARGER.get(), ChargerRenderer::new);
-        event.registerBlockEntityRenderer(AEBlockEntities.DRIVE.get(), DriveRenderer::new);
-        event.registerBlockEntityRenderer(AEBlockEntities.ME_CHEST.get(), MEChestRenderer::new);
-        event.registerBlockEntityRenderer(AEBlockEntities.CRAFTING_MONITOR.get(), CraftingMonitorRenderer::new);
-        event.registerBlockEntityRenderer(AEBlockEntities.MOLECULAR_ASSEMBLER.get(), MolecularAssemblerRenderer::new);
-        event.registerBlockEntityRenderer(AEBlockEntities.CABLE_BUS.get(), CableBusRenderer::new);
-        event.registerBlockEntityRenderer(AEBlockEntities.SKY_STONE_TANK.get(), SkyStoneTankRenderer::new);
+        event.register(ClientRegistries.ENTITY_RENDERER, helper -> {
+            helper.register(AEEntities.TINY_TNT_PRIMED.getId(),
+                    (EntityRendererProvider<TinyTNTPrimedEntity>) TinyTNTPrimedRenderer::new);
+        });
+
+        event.register(ClientRegistries.BLOCK_ENTITY_RENDERER, helper -> {
+            registerBlockEntityRenderer(helper, AEBlockEntities.CRANK.get(), CrankRenderer::new);
+            registerBlockEntityRenderer(helper, AEBlockEntities.INSCRIBER.get(), InscriberRenderer::new);
+            registerBlockEntityRenderer(helper, AEBlockEntities.SKY_CHEST.get(), SkyStoneChestRenderer::new);
+            registerBlockEntityRenderer(helper, AEBlockEntities.CHARGER.get(), ChargerRenderer::new);
+            registerBlockEntityRenderer(helper, AEBlockEntities.DRIVE.get(), DriveRenderer::new);
+            registerBlockEntityRenderer(helper, AEBlockEntities.ME_CHEST.get(), MEChestRenderer::new);
+            registerBlockEntityRenderer(helper, AEBlockEntities.CRAFTING_MONITOR.get(), CraftingMonitorRenderer::new);
+            registerBlockEntityRenderer(helper, AEBlockEntities.MOLECULAR_ASSEMBLER.get(),
+                    MolecularAssemblerRenderer::new);
+            registerBlockEntityRenderer(helper, AEBlockEntities.CABLE_BUS.get(), CableBusRenderer::new);
+            registerBlockEntityRenderer(helper, AEBlockEntities.SKY_STONE_TANK.get(), SkyStoneTankRenderer::new);
+        });
+
+        event.register(ClientRegistries.PARTICLE_PROVIDER, helper -> {
+            registerSpriteSet(helper, ParticleTypes.CRAFTING, CraftingParticle.Factory::new);
+            registerSpriteSet(helper, ParticleTypes.ENERGY, EnergyFx.Factory::new);
+            registerSpriteSet(helper, ParticleTypes.LIGHTNING_ARC, LightningArcFX.Factory::new);
+            registerSpriteSet(helper, ParticleTypes.LIGHTNING, LightningFX.Factory::new);
+            registerSpriteSet(helper, ParticleTypes.MATTER_CANNON, MatterCannonFX.Factory::new);
+            registerSpriteSet(helper, ParticleTypes.VIBRANT, VibrantFX.Factory::new);
+        });
+
+        event.register(ClientRegistries.RANGE_SELECT_ITEM_MODEL_PROPERTY_TYPE, helper -> {
+            helper.register(EnergyFillLevelProperty.ID, EnergyFillLevelProperty.CODEC);
+        });
+
+        event.register(ClientRegistries.ITEM_MODEL_TYPE, helper -> {
+            helper.register(ColorApplicatorItemModel.Unbaked.ID, ColorApplicatorItemModel.Unbaked.MAP_CODEC);
+            helper.register(MemoryCardItemModel.Unbaked.ID, MemoryCardItemModel.Unbaked.MAP_CODEC);
+            helper.register(FacadeItemModel.Unbaked.ID, FacadeItemModel.Unbaked.MAP_CODEC);
+            helper.register(MeteoriteCompassModel.Unbaked.ID, MeteoriteCompassModel.Unbaked.MAP_CODEC);
+        });
+
+        event.register(ClientRegistries.ITEM_TINT_SOURCE_TYPE, helper -> {
+            helper.register(PortableCellColorTintSource.ID, PortableCellColorTintSource.MAP_CODEC);
+            helper.register(StorageCellStateTintSource.ID, StorageCellStateTintSource.MAP_CODEC);
+            helper.register(AEColorItemTintSource.ID, AEColorItemTintSource.MAP_CODEC);
+        });
+
+        event.register(NeoForgeClientRegistries.Keys.CUSTOM_CLOUDS_RENDERER, helper -> {
+            helper.register(SpatialStorageDimensionIds.CUSTOM_RENDERER_ID, new SpatialStorageCloudsRenderer());
+        });
+        event.register(NeoForgeClientRegistries.Keys.CUSTOM_SKYBOX_RENDERER, helper -> {
+            if (spatialStorageSkyRenderer == null) {
+                spatialStorageSkyRenderer = new SpatialStorageSkyRenderer();
+            }
+            helper.register(SpatialStorageDimensionIds.CUSTOM_RENDERER_ID, spatialStorageSkyRenderer);
+        });
+        event.register(NeoForgeClientRegistries.Keys.CUSTOM_WEATHER_EFFECT_RENDERER, helper -> {
+            helper.register(SpatialStorageDimensionIds.CUSTOM_RENDERER_ID, new SpatialStorageWeatherEffectsRenderer());
+        });
+    }
+
+    private static <T extends BlockEntity, S extends BlockEntityRenderState> void registerBlockEntityRenderer(
+            RegisterEvent.RegisterHelper<BlockEntityRendererProvider<?, ?>> helper,
+            BlockEntityType<? extends T> type,
+            BlockEntityRendererProvider<T, S> provider) {
+        helper.register(BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(type), provider);
+    }
+
+    private static <T extends ParticleOptions> void registerSpriteSet(
+            RegisterEvent.RegisterHelper<ParticleProvider<?>> helper,
+            ParticleType<T> type,
+            ParticleResources.SpriteParticleRegistration<T> registration) {
+        helper.register(BuiltInRegistries.PARTICLE_TYPE.getKey(type),
+                ParticleResources.instantiateSpriteParticleRegistration(type, registration));
     }
 
     private void registerEntityLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(SkyStoneChestRenderer.MODEL_LAYER, SkyStoneChestModel::createSingleBodyLayer);
-    }
-
-    public void registerParticleFactories(RegisterParticleProvidersEvent event) {
-        event.registerSpriteSet(ParticleTypes.CRAFTING, CraftingParticle.Factory::new);
-        event.registerSpriteSet(ParticleTypes.ENERGY, EnergyFx.Factory::new);
-        event.registerSpriteSet(ParticleTypes.LIGHTNING_ARC, LightningArcFX.Factory::new);
-        event.registerSpriteSet(ParticleTypes.LIGHTNING, LightningFX.Factory::new);
-        event.registerSpriteSet(ParticleTypes.MATTER_CANNON, MatterCannonFX.Factory::new);
-        event.registerSpriteSet(ParticleTypes.VIBRANT, VibrantFX.Factory::new);
     }
 
     public void registerParticleGroups(RegisterParticleGroupsEvent event) {
@@ -626,34 +689,6 @@ public class AppEngClient extends AppEngBase {
         }
         event.register(StorageCellModels.getDefaultStandaloneModel(), SimpleUnbakedStandaloneModel
                 .blockStateModel(Identifier.parse(StorageCellModels.getDefaultStandaloneModel().getName())));
-    }
-
-    private void registerItemModelProperties(RegisterRangeSelectItemModelPropertyEvent event) {
-        event.register(EnergyFillLevelProperty.ID, EnergyFillLevelProperty.CODEC);
-    }
-
-    private void registerItemModels(RegisterItemModelsEvent event) {
-        event.register(ColorApplicatorItemModel.Unbaked.ID, ColorApplicatorItemModel.Unbaked.MAP_CODEC);
-        event.register(MemoryCardItemModel.Unbaked.ID, MemoryCardItemModel.Unbaked.MAP_CODEC);
-        event.register(FacadeItemModel.Unbaked.ID, FacadeItemModel.Unbaked.MAP_CODEC);
-        event.register(MeteoriteCompassModel.Unbaked.ID, MeteoriteCompassModel.Unbaked.MAP_CODEC);
-    }
-
-    private void registerEnvironmentalEffectRenderers(RegisterCustomEnvironmentEffectRendererEvent event) {
-        if (spatialStorageSkyRenderer == null) {
-            spatialStorageSkyRenderer = new SpatialStorageSkyRenderer();
-        }
-
-        event.registerCloudRenderer(SpatialStorageDimensionIds.CUSTOM_RENDERER_ID, new SpatialStorageCloudsRenderer());
-        event.registerSkyboxRenderer(SpatialStorageDimensionIds.CUSTOM_RENDERER_ID, spatialStorageSkyRenderer);
-        event.registerWeatherEffectRenderer(SpatialStorageDimensionIds.CUSTOM_RENDERER_ID,
-                new SpatialStorageWeatherEffectsRenderer());
-    }
-
-    private void registerItemTintSources(RegisterColorHandlersEvent.ItemTintSources event) {
-        event.register(PortableCellColorTintSource.ID, PortableCellColorTintSource.MAP_CODEC);
-        event.register(StorageCellStateTintSource.ID, StorageCellStateTintSource.MAP_CODEC);
-        event.register(AEColorItemTintSource.ID, AEColorItemTintSource.MAP_CODEC);
     }
 
     public void registerBlockTintSources(RegisterColorHandlersEvent.BlockTintSources event) {

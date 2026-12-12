@@ -21,6 +21,7 @@ package appeng.client.gui;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -41,12 +42,15 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.ComponentRenderUtils;
 import net.minecraft.client.gui.components.events.GuiEventListener;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.input.MouseButtonInfo;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.Rect2i;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FontDescription;
@@ -144,6 +148,10 @@ public abstract class AEBaseScreen<T extends AEBaseMenu> extends AbstractContain
      * The positions of all slots when a subscreen is opened.
      */
     private final List<SavedSlotInfo> savedSlotInfos = new ArrayList<>();
+    /**
+     * The widgets created for each of the menus slots.
+     */
+    private final Map<Slot, AESlotWidget> slotWidgets = new IdentityHashMap<>();
 
     public AEBaseScreen(T menu, Inventory playerInventory, Component title, ScreenStyle style) {
         super(menu, playerInventory, title);
@@ -176,8 +184,38 @@ public abstract class AEBaseScreen<T extends AEBaseMenu> extends AbstractContain
     protected void init() {
         super.init();
         positionSlots();
+        updateSlotWidgetPositions();
 
         widgets.populateScreen(this::addRenderableWidget, getBounds(true), this);
+    }
+
+    @Override
+    protected void updateSlotWidgets() {
+        slotWidgets.clear();
+        var widgetList = new ArrayList<SlotWidget>(menu.slots.size());
+        for (var slot : menu.slots) {
+            var widget = new AESlotWidget(this, slot, minecraft, imageWidth, leftPos, topPos);
+            slotWidgets.put(slot, widget);
+            widgetList.add(widget);
+        }
+        setSlotWidgets(widgetList);
+    }
+
+    /**
+     * Our slots are moved after the slot widgets have been created, so we need to keep them in sync.
+     */
+    private void updateSlotWidgetPositions() {
+        for (var widget : slotWidgets.values()) {
+            widget.updatePosition(leftPos, topPos);
+        }
+    }
+
+    /**
+     * @return The widget representing the given slot in this screen, or null.
+     */
+    @Nullable
+    protected final AESlotWidget getSlotWidget(@Nullable Slot slot) {
+        return slot != null ? slotWidgets.get(slot) : null;
     }
 
     protected boolean shouldAddToolbar() {
@@ -260,11 +298,14 @@ public abstract class AEBaseScreen<T extends AEBaseMenu> extends AbstractContain
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
+    public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
+        int mouseX = guiGraphics.mouseX();
+        int mouseY = guiGraphics.mouseY();
         this.updateBeforeRender();
         this.widgets.updateBeforeRender();
+        this.updateSlotWidgetPositions();
 
-        super.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
+        super.extractRenderState(guiGraphics);
 
         renderTooltips(guiGraphics, mouseX, mouseY);
 
@@ -309,7 +350,7 @@ public abstract class AEBaseScreen<T extends AEBaseMenu> extends AbstractContain
 
     private boolean renderEmptyingTooltip(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
         // See if we should offer the left-/right-click differentiation for setting a different filter
-        var emptyingAction = getEmptyingAction(this.hoveredSlot, menu.getCarried());
+        var emptyingAction = getEmptyingAction(getSlotUnderMouse(), menu.getCarried());
         if (emptyingAction != null) {
             drawTooltip(
                     guiGraphics,
@@ -328,7 +369,7 @@ public abstract class AEBaseScreen<T extends AEBaseMenu> extends AbstractContain
     private void renderTooltips(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
         if (renderEmptyingTooltip(guiGraphics, mouseX, mouseY)) {
             return;
-        } else if (this.hoveredSlot instanceof AppEngSlot appEngSlot) {
+        } else if (getSlotUnderMouse() instanceof AppEngSlot appEngSlot) {
             var customTooltip = appEngSlot.getCustomTooltip(menu.getCarried());
             if (customTooltip != null) {
                 drawTooltip(guiGraphics, mouseX, mouseY, customTooltip);
@@ -339,7 +380,8 @@ public abstract class AEBaseScreen<T extends AEBaseMenu> extends AbstractContain
 
         // The line above should have render a tooltip if this condition is true, and no
         // additional tooltips should be shown
-        if (this.hoveredSlot != null && this.hoveredSlot.hasItem()) {
+        var hoveredSlot = getSlotUnderMouse();
+        if (hoveredSlot != null && hoveredSlot.hasItem()) {
             return;
         }
 
@@ -366,6 +408,32 @@ public abstract class AEBaseScreen<T extends AEBaseMenu> extends AbstractContain
         if (tooltip != null) {
             drawTooltipWithHeader(guiGraphics, tooltip, mouseX, mouseY);
         }
+    }
+
+    /**
+     * Renders the tooltip for the slot currently under the mouse. This replaces the vanilla slot tooltip, which is
+     * disabled for our slot widgets.
+     */
+    protected void extractTooltip(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
+        var hoveredSlot = getSlotUnderMouse();
+        if (hoveredSlot != null && hoveredSlot.hasItem()) {
+            var item = hoveredSlot.getItem();
+            if (menu.getCarried().isEmpty() || showTooltipWithItemInHand(item)) {
+                guiGraphics.setTooltipForNextFrame(font, getTooltipFromContainerItem(item), item.getTooltipImage(),
+                        item, mouseX, mouseY, item.get(DataComponents.TOOLTIP_STYLE), 0);
+            }
+        }
+    }
+
+    private static boolean showTooltipWithItemInHand(ItemStack item) {
+        return item.getTooltipImage()
+                .map(ClientTooltipComponent::create)
+                .map(ClientTooltipComponent::showTooltipWithItemInHand)
+                .orElse(false);
+    }
+
+    protected List<Component> getTooltipFromContainerItem(ItemStack itemStack) {
+        return getTooltipFromItem(this.minecraft, itemStack);
     }
 
     private void drawTooltipWithHeader(GuiGraphicsExtractor guiGraphics, Tooltip tooltip, int mouseX, int mouseY) {
@@ -421,7 +489,9 @@ public abstract class AEBaseScreen<T extends AEBaseMenu> extends AbstractContain
     }
 
     @Override
-    protected final void extractLabels(GuiGraphicsExtractor guiGraphics, int x, int y) {
+    protected final void extractLabels(GuiGraphicsExtractor guiGraphics) {
+        final int x = guiGraphics.mouseX();
+        final int y = guiGraphics.mouseY();
         final int ox = this.leftPos;
         final int oy = this.topPos;
 
@@ -500,8 +570,10 @@ public abstract class AEBaseScreen<T extends AEBaseMenu> extends AbstractContain
     }
 
     @Override
-    public void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-        this.drawBG(graphics, leftPos, topPos, mouseX, mouseY, a);
+    public void extractContents(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
+        this.drawBG(graphics, leftPos, topPos, mouseX, mouseY, graphics.partialTicks());
 
         widgets.drawBackgroundLayer(graphics, getBounds(true), new Point(mouseX - leftPos, mouseY - topPos));
 
@@ -512,7 +584,7 @@ public abstract class AEBaseScreen<T extends AEBaseMenu> extends AbstractContain
         }
 
         // TODO 26.1 - Mithi83 - double-check the order of rendering in here
-        super.extractContents(graphics, mouseX, mouseY, a);
+        super.extractContents(graphics);
 
         graphics.nextStratum();
     }
@@ -563,7 +635,7 @@ public abstract class AEBaseScreen<T extends AEBaseMenu> extends AbstractContain
         // (Key presses & Creative clicks all reach slotClicked handler as CLONE slot clicks)
         var pickBlockButton = InputConstants.Type.MOUSE.getOrCreate(event.button());
         if (getMinecraft().options.keyPickItem.isActiveAndMatches(pickBlockButton)
-                && handlePickBlock(this.getHoveredSlot(event.x(), event.y()))) {
+                && handlePickBlock(getSlotUnderMouse())) {
             return true;
         }
 
@@ -621,7 +693,7 @@ public abstract class AEBaseScreen<T extends AEBaseMenu> extends AbstractContain
 
     @Override
     public boolean mouseDragged(MouseButtonEvent event, double dragX, double dragY) {
-        final Slot slot = this.getHoveredSlot(event.x(), event.y());
+        final Slot slot = getSlotUnderMouse();
         var itemstack = getMenu().getCarried();
 
         Point mousePos = new Point((int) Math.round(event.x() - leftPos), (int) Math.round(event.y() - topPos));
@@ -648,6 +720,11 @@ public abstract class AEBaseScreen<T extends AEBaseMenu> extends AbstractContain
     }
 
     @Override
+    protected final void slotClicked(@Nullable SlotWidget slotWidget, int slotIdx, int mouseButton,
+            ContainerInput clickType) {
+        slotClicked(slotWidget != null ? slotWidget.slot() : null, slotIdx, mouseButton, clickType);
+    }
+
     protected void slotClicked(@Nullable Slot slot, int slotIdx, int mouseButton, ContainerInput clickType) {
 
         // Do not further process clicks on client-only slots
@@ -747,18 +824,18 @@ public abstract class AEBaseScreen<T extends AEBaseMenu> extends AbstractContain
             this.disableShiftClick = false;
         }
 
-        super.slotClicked(slot, slotIdx, mouseButton, clickType);
+        super.slotClicked(getSlotWidget(slot), slotIdx, mouseButton, clickType);
     }
 
     @Override
-    protected boolean hasClickedOutside(double mouseX, double mouseY, int screenX, int screenY) {
+    protected boolean hasClickedOutside(double mouseX, double mouseY) {
         // Consider clicks within attached compound widgets as still inside the screen
-        var mousePos = new Point((int) Math.round(mouseX - screenX), (int) Math.round(mouseY - screenY));
+        var mousePos = new Point((int) Math.round(mouseX - leftPos), (int) Math.round(mouseY - topPos));
         if (widgets.hitTest(mousePos)) {
             return false;
         }
 
-        return super.hasClickedOutside(mouseX, mouseY, screenX, screenY);
+        return super.hasClickedOutside(mouseX, mouseY);
     }
 
     protected LocalPlayer getPlayer() {
@@ -807,16 +884,6 @@ public abstract class AEBaseScreen<T extends AEBaseMenu> extends AbstractContain
         return false;
     }
 
-    @Override
-    protected boolean isHovering(Slot slot, double x, double y) {
-        if (slot instanceof ResizableSlot resizableSlot) {
-            var width = resizableSlot.getWidth();
-            var height = resizableSlot.getHeight();
-            return this.isHovering(slot.x, slot.y, width, height, x, y);
-        }
-        return super.isHovering(slot, x, y);
-    }
-
     public void drawBG(GuiGraphicsExtractor guiGraphics, int offsetX, int offsetY, int mouseX, int mouseY,
             float partialTicks) {
 
@@ -849,22 +916,21 @@ public abstract class AEBaseScreen<T extends AEBaseMenu> extends AbstractContain
     }
 
     /**
-     * This overrides the base-class method through some access transformer hackery...
+     * Renders a slot of this screen. The pose is relative to the screen origin (leftPos, topPos).
      */
-    @Override
-    public void extractSlot(GuiGraphicsExtractor guiGraphics, Slot s, int mouseX, int mouseY) {
-        if (s instanceof AppEngSlot appEngSlot) {
+    protected void extractSlot(GuiGraphicsExtractor guiGraphics, AESlotWidget slotWidget) {
+        if (slotWidget.slot() instanceof AppEngSlot appEngSlot) {
             try {
-                renderAppEngSlot(guiGraphics, appEngSlot, mouseX, mouseY);
+                renderAppEngSlot(guiGraphics, slotWidget, appEngSlot);
             } catch (Exception err) {
                 AELog.warn("[AppEng] AE prevented crash while drawing slot: " + err);
             }
         } else {
-            super.extractSlot(guiGraphics, s, mouseX, mouseY);
+            slotWidget.extractDefault(guiGraphics);
         }
     }
 
-    private void renderAppEngSlot(GuiGraphicsExtractor guiGraphics, AppEngSlot s, int mouseX, int mouseY) {
+    private void renderAppEngSlot(GuiGraphicsExtractor guiGraphics, AESlotWidget slotWidget, AppEngSlot s) {
         var is = s.getItem();
 
         // If the slot has a background icon, render it, but only if the slot is empty
@@ -881,7 +947,7 @@ public abstract class AEBaseScreen<T extends AEBaseMenu> extends AbstractContain
             guiGraphics.fill(s.x, s.y, 16 + s.x, 16 + s.y, 0x66ff6666);
         }
 
-        super.extractSlot(guiGraphics, s, mouseX, mouseY);
+        slotWidget.extractDefault(guiGraphics);
     }
 
     @Override
@@ -979,6 +1045,7 @@ public abstract class AEBaseScreen<T extends AEBaseMenu> extends AbstractContain
     @Nullable
     public StackWithBounds getStackUnderMouse(double mouseX, double mouseY) {
         // First check the vanilla slots
+        var hoveredSlot = getSlotUnderMouse();
         if (hoveredSlot != null) {
             return StackWithBounds.fromSlot(this, hoveredSlot);
         }
@@ -998,8 +1065,9 @@ public abstract class AEBaseScreen<T extends AEBaseMenu> extends AbstractContain
         return minecraft;
     }
 
+    @Nullable
     public final Slot getSlotUnderMouse() {
-        return hoveredSlot;
+        return getRawHoveredSlot();
     }
 
     public static boolean isSameInventory(Slot a, Slot b) {

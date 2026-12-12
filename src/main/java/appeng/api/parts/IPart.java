@@ -143,7 +143,7 @@ public interface IPart extends ICustomCableConnection, Clearable {
     /**
      * a block around the bus's host has been changed.
      *
-     * @see net.neoforged.neoforge.common.extensions.IBlockExtension#onNeighborChange
+     * @see net.neoforged.neoforge.common.extensions.IBlockExtension#handlesAnalogSignal
      */
     default void onNeighborChanged(BlockGetter level, BlockPos pos, BlockPos neighbor) {
     }

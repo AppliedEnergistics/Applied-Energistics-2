@@ -552,7 +552,7 @@ public class MEStorageMenu extends AEBaseMenu
         // needed for crafting and placement in-world.
         boolean grabbedEmptyBucket = false;
         if (getCarried().isEmpty() && clickedKey instanceof AEFluidKey fluidKey
-                && fluidKey.getFluid().getBucket() != Items.AIR) {
+                && !Items.AIR.builtInRegistryHolder().is(fluidKey.getFluid().getBucket())) {
             // This costs no energy, but who cares...
             if (storage.extract(AEItemKey.of(Items.BUCKET), 1, Actionable.MODULATE, getActionSource()) >= 1) {
                 var bucket = Items.BUCKET.getDefaultInstance();

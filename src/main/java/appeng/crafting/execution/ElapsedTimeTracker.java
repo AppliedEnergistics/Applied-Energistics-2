@@ -18,7 +18,6 @@
 
 package appeng.crafting.execution;
 
-import net.minecraft.util.Mth;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 
@@ -116,7 +115,7 @@ public class ElapsedTimeTracker {
             completedUnits += completedForType / (double) keyType.getAmountPerUnit();
         }
 
-        return Mth.clamp((float) (completedUnits / startedUnits), 0, 1);
+        return Math.clamp((float) (completedUnits / startedUnits), 0, 1);
     }
 
     @Deprecated(forRemoval = true)

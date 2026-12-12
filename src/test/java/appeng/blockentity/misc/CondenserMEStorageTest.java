@@ -67,7 +67,7 @@ class CondenserMEStorageTest {
         be.getInternalInventory().setItemDirect(2, AEItems.CELL_COMPONENT_64K.stack());
 
         // test Fluid insert via ME (e.g. Storage bus)
-        inv.insert(AEFluidKey.of(Fluids.WATER.getSource()), AEFluidKey.AMOUNT_BUCKET, Actionable.MODULATE,
+        inv.insert(AEFluidKey.of(Fluids.WATER), AEFluidKey.AMOUNT_BUCKET, Actionable.MODULATE,
                 new BaseActionSource());
         assertThat(be.getStoredPower()).isEqualTo(8);
 

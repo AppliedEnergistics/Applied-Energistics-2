@@ -46,7 +46,6 @@ class ServerCompassServiceTest {
         var cp2 = new ChunkPos(-1023, 0);
 
         var dimensionalDataStorage = new SavedDataStorage(
-                level,
                 tempDir,
                 DataFixers.getDataFixer(),
                 server.registryAccess());
@@ -63,7 +62,6 @@ class ServerCompassServiceTest {
     @Test
     public void testClosestMeteoriteQueryIsCached(MinecraftServer server) {
         var dimensionalDataStorage = new SavedDataStorage(
-                level,
                 tempDir,
                 DataFixers.getDataFixer(),
                 server.registryAccess());
@@ -81,7 +79,6 @@ class ServerCompassServiceTest {
     @Test
     public void testClosestMeteoriteCacheInvalidatedOnAnyChunkUpdate(MinecraftServer server) {
         var dimensionalDataStorage = new SavedDataStorage(
-                level,
                 tempDir,
                 DataFixers.getDataFixer(),
                 server.registryAccess());

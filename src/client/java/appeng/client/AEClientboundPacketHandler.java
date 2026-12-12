@@ -25,15 +25,12 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.tags.FluidTags;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.material.Fluid;
 import net.neoforged.neoforge.client.network.event.RegisterClientPayloadHandlersEvent;
-import net.neoforged.neoforge.common.SoundActions;
 
 import appeng.api.util.IConfigurableObject;
 import appeng.blockentity.crafting.MolecularAssemblerAnimationStatus;
@@ -141,21 +138,21 @@ public class AEClientboundPacketHandler {
         if (packet.soundMode() == BlockTransitionEffectPacket.SoundMode.FLUID) {
             // This code is based on what BucketItem does
             Fluid fluid = packet.blockState().getFluidState().getType();
-            soundEvent = fluid.getFluidType().getSound(SoundActions.BUCKET_FILL);
-            if (soundEvent == null) {
-                if (fluid.is(FluidTags.LAVA)) {
-                    soundEvent = SoundEvents.BUCKET_FILL_LAVA;
-                } else {
-                    soundEvent = SoundEvents.BUCKET_FILL;
-                }
-            }
+            soundEvent = fluid.getPickupSound().orElse(SoundEvents.BUCKET_FILL);
             volume = 1;
             pitch = 1;
         } else if (packet.soundMode() == BlockTransitionEffectPacket.SoundMode.BLOCK) {
-            SoundType soundType = packet.blockState().getSoundType();
-            soundEvent = soundType.getBreakSound();
-            volume = soundType.volume;
-            pitch = soundType.pitch;
+            var level = Minecraft.getInstance().level;
+            if (level == null) {
+                return;
+            }
+            var soundSet = packet.blockState().getSounds(level, packet.pos(), null);
+            if (soundSet.breakSound().isEmpty()) {
+                return;
+            }
+            soundEvent = soundSet.breakSound().get().value();
+            volume = soundSet.volume();
+            pitch = soundSet.pitch();
         } else {
             return;
         }

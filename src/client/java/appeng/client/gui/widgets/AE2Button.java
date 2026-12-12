@@ -3,9 +3,9 @@ package appeng.client.gui.widgets;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.WidgetSprites;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.FormattedCharSequence;
@@ -27,9 +27,12 @@ public class AE2Button extends Button {
     }
 
     @Override
-    protected void extractContents(GuiGraphicsExtractor pGuiGraphics, int pMouseX, int pMouseY, float pPartialTick) {
+    protected void extractContents(GuiGraphicsExtractor pGuiGraphics) {
+        int pMouseX = pGuiGraphics.mouseX();
+        int pMouseY = pGuiGraphics.mouseY();
+        float pPartialTick = pGuiGraphics.partialTicks();
         Minecraft minecraft = Minecraft.getInstance();
-        pGuiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED,
+        pGuiGraphics.blitSprite(GuiPipeline.TEXTURED,
                 SPRITES.get(this.active, this.isHovered()),
                 this.getX(),
                 this.getY(),
@@ -67,7 +70,7 @@ public class AE2Button extends Button {
             pGuiGraphics.text(pFont, pText, pMinX - (int) d3, j, pColor, false);
             pGuiGraphics.disableScissor();
         } else {
-            int i1 = Mth.clamp(pCenterX, pMinX + i / 2, pMaxX - i / 2);
+            int i1 = Math.clamp(pCenterX, pMinX + i / 2, pMaxX - i / 2);
             FormattedCharSequence formattedcharsequence = pText.getVisualOrderText();
             pGuiGraphics.text(pFont, formattedcharsequence, i1 - pFont.width(formattedcharsequence) / 2,
                     j - yOffset, pColor, false);

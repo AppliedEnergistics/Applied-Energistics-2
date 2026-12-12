@@ -41,13 +41,14 @@ public final class AECommand {
     }
 
     private void add(LiteralArgumentBuilder<CommandSourceStack> builder, Commands subCommand) {
+        // Command requirements must be pure permission checks, so test commands are only registered when the
+        // debug tools are enabled at the time commands are registered.
+        if (subCommand.test && !AEConfig.instance().isDebugToolsEnabled()) {
+            return;
+        }
+
         var subCommandBuilder = literal(subCommand.literal())
-                .requires(src -> {
-                    if (subCommand.test && !AEConfig.instance().isDebugToolsEnabled()) {
-                        return false;
-                    }
-                    return subCommand.requiredPermission.check(src.permissions());
-                });
+                .requires(net.minecraft.commands.Commands.hasPermission(subCommand.requiredPermission));
         subCommand.command.addArguments(subCommandBuilder);
         subCommandBuilder.executes(ctx -> {
             subCommand.command.call(AppEng.instance().getCurrentServer(), ctx, ctx.getSource());

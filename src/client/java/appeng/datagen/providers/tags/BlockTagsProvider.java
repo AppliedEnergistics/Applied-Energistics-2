@@ -27,12 +27,12 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
+import net.minecraft.data.tags.BlockItemTagsProvider;
 import net.minecraft.data.tags.TagsProvider;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.neoforged.neoforge.common.Tags;
 
 import appeng.api.ids.AETags;
 import appeng.core.AppEng;
@@ -90,27 +90,8 @@ public class BlockTagsProvider extends TagsProvider<Block> implements IAE2DataPr
         tag(ConventionTags.CLUSTERS_BLOCKS)
                 .add(AEBlocks.QUARTZ_CLUSTER.block());
 
-        tag(ConventionTags.CERTUS_QUARTZ_STORAGE_BLOCK_BLOCK)
-                .add(AEBlocks.QUARTZ_BLOCK.block());
-        tag(Tags.Blocks.STORAGE_BLOCKS)
-                .addTag(ConventionTags.CERTUS_QUARTZ_STORAGE_BLOCK_BLOCK);
-
-        // Special behavior is associated with this tag, so our walls need to be added to it
-        tag(BlockTags.WALLS).add(
-                AEBlocks.SKY_STONE_WALL.block(),
-                AEBlocks.SMOOTH_SKY_STONE_WALL.block(),
-                AEBlocks.SKY_STONE_BRICK_WALL.block(),
-                AEBlocks.SKY_STONE_SMALL_BRICK_WALL.block(),
-                AEBlocks.FLUIX_WALL.block(),
-                AEBlocks.QUARTZ_WALL.block(),
-                AEBlocks.CUT_QUARTZ_WALL.block(),
-                AEBlocks.SMOOTH_QUARTZ_WALL.block(),
-                AEBlocks.QUARTZ_BRICK_WALL.block(),
-                AEBlocks.CHISELED_QUARTZ_WALL.block(),
-                AEBlocks.QUARTZ_PILLAR_WALL.block());
-
-        tag(Tags.Blocks.CHESTS).add(AEBlocks.SKY_STONE_CHEST.block(), AEBlocks.SMOOTH_SKY_STONE_CHEST.block());
-        tag(ConventionTags.GLASS_BLOCK).add(AEBlocks.QUARTZ_GLASS.block(), AEBlocks.QUARTZ_VIBRANT_GLASS.block());
+        // Tags shared between blocks and items
+        new AEBlockItemTagsProvider(tagId -> BlockItemTagsProvider.wrapForBlocks(super.tag(tagId.block()))).run();
 
         // Fixtures should cause walls to have posts
         tag(BlockTags.WALL_POST_OVERRIDE).add(AEBlocks.QUARTZ_FIXTURE.block(), AEBlocks.LIGHT_DETECTOR.block());

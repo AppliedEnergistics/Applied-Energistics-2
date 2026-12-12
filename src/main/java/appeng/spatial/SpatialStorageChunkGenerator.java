@@ -18,10 +18,9 @@
 
 package appeng.spatial;
 
-import java.util.Arrays;
-import java.util.List;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
+import java.util.function.BiConsumer;
 
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -36,15 +35,14 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.RegistryOps;
 import net.minecraft.server.level.WorldGenRegion;
 import net.minecraft.world.level.LevelHeightAccessor;
-import net.minecraft.world.level.NoiseColumn;
 import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.biome.Biome;
-import net.minecraft.world.level.biome.BiomeManager;
 import net.minecraft.world.level.biome.FixedBiomeSource;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.Heightmap.Types;
+import net.minecraft.world.level.levelgen.NoiseColumn;
 import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.blending.Blender;
 import net.minecraft.world.level.levelgen.densityfunction.SamplerContext;
@@ -82,9 +80,10 @@ public class SpatialStorageChunkGenerator extends ChunkGenerator {
 
         // Vertical sample is mostly used for Feature generation, for those purposes
         // we're all filled with matrix blocks
-        BlockState[] columnSample = new BlockState[HEIGHT];
-        Arrays.fill(columnSample, this.defaultBlockState);
-        this.columnSample = new NoiseColumn(MIN_Y, columnSample);
+        this.columnSample = new NoiseColumn(MIN_Y, HEIGHT);
+        for (int y = MIN_Y; y < MIN_Y + HEIGHT; y++) {
+            this.columnSample.setSolid(y);
+        }
     }
 
     @Override
@@ -129,7 +128,7 @@ public class SpatialStorageChunkGenerator extends ChunkGenerator {
 
     @Override
     public CompletableFuture<ChunkAccess> buildTerrain(ChunkAccess chunk, Blender blender, RandomState randomState,
-            StructureManager structureManager, BiomeManager biomeManager, @Nullable WorldGenRegion carverBiomeRegion,
+            StructureManager structureManager, @Nullable WorldGenRegion carverBiomeRegion,
             Set<Holder<Biome>> possibleBiomes) {
         this.fillChunk(chunk);
         chunk.tryMarkSaved();
@@ -137,7 +136,7 @@ public class SpatialStorageChunkGenerator extends ChunkGenerator {
     }
 
     @Override
-    public int getBaseHeight(int i, int j, Types types, LevelHeightAccessor levelHeightAccessor,
+    public int getFirstFreeHeight(int i, int j, Types types, LevelHeightAccessor levelHeightAccessor,
             RandomState randomState) {
         return MIN_Y;
     }
@@ -148,7 +147,7 @@ public class SpatialStorageChunkGenerator extends ChunkGenerator {
     }
 
     @Override
-    public void addDebugScreenInfo(List<String> list, RandomState randomState, BlockPos blockPos,
+    public void addDebugScreenInfo(BiConsumer<String, String> addFact, RandomState randomState, BlockPos blockPos,
             SamplerContext samplerContext) {
     }
 

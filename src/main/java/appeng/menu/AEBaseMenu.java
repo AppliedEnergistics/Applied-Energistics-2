@@ -211,13 +211,15 @@ public abstract class AEBaseMenu extends AbstractContainerMenu {
                 "Player inventory was already created");
 
         for (int i = 0; i < playerInventory.getNonEquipmentItems().size(); i++) {
+            var hotbar = i < Inventory.getSelectionSize();
+            var section = hotbar ? Slot.Section.HOTBAR : Slot.Section.INVENTORY;
             Slot slot;
             if (this.lockedPlayerInventorySlots.contains(i)) {
-                slot = new DisabledSlot(playerInventory, i);
+                slot = new DisabledSlot(playerInventory, i, section);
             } else {
-                slot = new Slot(playerInventory, i, 0, 0);
+                slot = new Slot(playerInventory, i, 0, 0, section);
             }
-            var s = i < Inventory.getSelectionSize()
+            var s = hotbar
                     ? SlotSemantics.PLAYER_HOTBAR
                     : SlotSemantics.PLAYER_INVENTORY;
             addSlot(slot, s);

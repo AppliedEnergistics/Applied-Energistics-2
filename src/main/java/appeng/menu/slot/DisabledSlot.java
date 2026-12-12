@@ -25,8 +25,8 @@ import net.minecraft.world.item.ItemStack;
 
 public class DisabledSlot extends Slot {
 
-    public DisabledSlot(Container inventory, int invSlot) {
-        super(inventory, invSlot, 0, 0);
+    public DisabledSlot(Container inventory, int invSlot, Section section) {
+        super(inventory, invSlot, 0, 0, section);
     }
 
     @Override

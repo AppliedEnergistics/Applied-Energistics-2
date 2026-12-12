@@ -28,6 +28,7 @@ import net.minecraft.world.level.material.Fluids;
 
 import appeng.core.AppEng;
 import appeng.recipes.entropy.EntropyRecipeBuilder;
+import appeng.recipes.entropy.PropertyValueMatcher;
 
 public class EntropyRecipes extends AE2RecipeProvider {
     public EntropyRecipes(BootstrapContext<Recipe<?>> recipeOutput, BootstrapContext<Advancement> advancementOutput) {
@@ -43,7 +44,8 @@ public class EntropyRecipes extends AE2RecipeProvider {
     private void buildCoolRecipes() {
 
         EntropyRecipeBuilder.cool()
-                .setInputFluid(Fluids.FLOWING_WATER)
+                .setInputFluid(Fluids.WATER)
+                .addFluidStateMatcher("source", new PropertyValueMatcher.SingleValue("false"))
                 .setDrops(new ItemStackTemplate(Items.SNOWBALL))
                 .save(output, AppEng.makeId("entropy/cool/flowing_water_snowball"));
 
@@ -69,6 +71,7 @@ public class EntropyRecipes extends AE2RecipeProvider {
 
         EntropyRecipeBuilder.cool()
                 .setInputFluid(Fluids.WATER)
+                .addFluidStateMatcher("source", new PropertyValueMatcher.SingleValue("true"))
                 .setOutputBlock(Blocks.ICE)
                 .save(output, AppEng.makeId("entropy/cool/water_ice"));
 
@@ -88,11 +91,15 @@ public class EntropyRecipes extends AE2RecipeProvider {
 
         EntropyRecipeBuilder.heat()
                 .setInputBlock(Blocks.SNOW)
-                .setOutputFluid(Fluids.FLOWING_WATER)
+                .setOutputFluid(Fluids.WATER)
+                // Flowing water with the lowest level, which is what flowing water used to default to
+                .addFluidStateAppliers("source", "false")
+                .addFluidStateAppliers("level", "1")
                 .save(output, AppEng.makeId("entropy/heat/snow_water"));
 
         EntropyRecipeBuilder.heat()
                 .setInputFluid(Fluids.WATER)
+                .addFluidStateMatcher("source", new PropertyValueMatcher.SingleValue("true"))
                 .setOutputBlock(Blocks.AIR)
                 .save(output, AppEng.makeId("entropy/heat/water_air"));
 

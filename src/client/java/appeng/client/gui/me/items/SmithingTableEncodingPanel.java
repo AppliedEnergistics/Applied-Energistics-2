@@ -40,7 +40,7 @@ public class SmithingTableEncodingPanel extends EncodingModePanel {
 
         this.substitutionsBtn = createSubstitutionButton(widgets);
 
-        this.resultSlot = new Slot(new SimpleContainer(1), 0, 0, 0);
+        this.resultSlot = new Slot(new SimpleContainer(1), 0, 0, 0, Slot.Section.RESULT);
         menu.addClientSideSlot(resultSlot, SlotSemantics.SMITHING_TABLE_RESULT);
     }
 

@@ -18,17 +18,15 @@
 
 package appeng.client.renderer.spatialstorage;
 
-import java.util.Optional;
-import java.util.OptionalDouble;
-
+import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.ByteBufferBuilder;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.renderpearl.api.buffers.GpuBuffer;
 import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
+import com.mojang.renderpearl.api.commands.RenderPass;
 import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 
 import org.joml.Matrix4f;
 import org.joml.Matrix4fc;
@@ -36,7 +34,6 @@ import org.joml.Quaternionf;
 import org.joml.Vector3f;
 import org.joml.Vector4f;
 
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.state.level.LevelRenderState;
 import net.minecraft.client.renderer.state.level.SkyRenderState;
 import net.minecraft.util.Mth;
@@ -62,8 +59,8 @@ public class SpatialStorageSkyRenderer implements CustomSkyboxRenderer, AutoClos
             new Quaternionf().rotationZ(Mth.DEG_TO_RAD * -90.0F), };
 
     @Override
-    public boolean renderSky(LevelRenderState levelRenderState, SkyRenderState skyRenderState,
-            Matrix4fc modelViewMatrix, GpuBufferSlice skyFog) {
+    public boolean renderSky(RenderPass renderPass, LevelRenderState levelRenderState, SkyRenderState skyRenderState,
+            Matrix4fc modelViewMatrix) {
         if (skyboxVertices == null) {
             skyboxVertices = buildSkybox();
         }
@@ -71,7 +68,8 @@ public class SpatialStorageSkyRenderer implements CustomSkyboxRenderer, AutoClos
         // This renders a skybox around the player at a far, fixed distance from them.
         // The skybox is pitch black and untextured
         var modelView = new Matrix4f(modelViewMatrix);
-        draw("spatial skybox", AERenderPipelines.SPATIAL_SKYBOX, skyboxVertices, SKYBOX_SIDE_ROTATIONS.length,
+        draw(renderPass, "spatial skybox", AERenderPipelines.SPATIAL_SKYBOX, skyboxVertices,
+                SKYBOX_SIDE_ROTATIONS.length,
                 RenderSystem.getDynamicUniforms().writeTransform(modelView));
 
         // Cycle the sparkles between 0 and 0.25 color value over 2 seconds
@@ -85,37 +83,32 @@ public class SpatialStorageSkyRenderer implements CustomSkyboxRenderer, AutoClos
         fade /= 1000;
         fade = 0.25f * (1.0f - Math.abs((fade - 1.0f) * (fade - 1.0f)));
 
-        renderSparkles(sparklesVertices, modelView, fade);
+        renderSparkles(renderPass, sparklesVertices, modelView, fade);
 
         return true;
     }
 
-    private void renderSparkles(GpuBuffer sparklesVertices, Matrix4f modelView, float fade) {
+    private void renderSparkles(RenderPass renderPass, GpuBuffer sparklesVertices, Matrix4f modelView, float fade) {
         GpuBufferSlice dynamicTransforms = RenderSystem.getDynamicUniforms()
                 .writeTransform(modelView, new Vector4f(fade, fade, fade, 1.0F), new Vector3f(), new Matrix4f());
-        draw("spatial sky", AERenderPipelines.SPATIAL_SKYBOX_SPARKLES, sparklesVertices, sparklesQuads,
+        draw(renderPass, "spatial sky", AERenderPipelines.SPATIAL_SKYBOX_SPARKLES, sparklesVertices, sparklesQuads,
                 dynamicTransforms);
     }
 
-    private static void draw(String label, RenderPipeline pipeline, GpuBuffer vertices, int quads,
+    private static void draw(RenderPass pass, String label, RenderPipeline pipeline, GpuBuffer vertices, int quads,
             GpuBufferSlice dynamicTransforms) {
-        var renderTarget = Minecraft.getInstance().gameRenderer.mainRenderTarget();
-        var colorBuffer = renderTarget.getColorTextureView();
-        var depthBuffer = renderTarget.getDepthTextureView();
         var autoIndexBuffer = RenderSystem.getSequentialBuffer(PrimitiveTopology.QUADS);
         var indexCount = quads * 6;
         var indexBuffer = autoIndexBuffer.getBuffer(indexCount);
 
-        try (var pass = RenderSystem.getDevice()
-                .createCommandEncoder()
-                .createRenderPass(() -> label, colorBuffer, Optional.empty(), depthBuffer, OptionalDouble.empty())) {
-            RenderSystem.bindDefaultUniforms(pass);
-            pass.setUniform("DynamicTransforms", dynamicTransforms);
-            pass.setPipeline(RenderSystem.getCompiledPipeline(pipeline));
-            pass.setVertexBuffer(0, vertices.slice());
-            pass.setIndexBuffer(indexBuffer, autoIndexBuffer.type());
-            pass.drawIndexed(indexCount, 1, 0, 0, 0);
-        }
+        pass.pushDebugGroup(() -> label);
+        pass.setPipeline(RenderSystem.getCompiledPipeline(pipeline, pass.activeSubpass()));
+        RenderSystem.bindDefaultUniforms(pass);
+        pass.setUniform("DynamicTransforms", dynamicTransforms);
+        pass.setVertexBuffer(0, vertices.slice());
+        pass.setIndexBuffer(indexBuffer, autoIndexBuffer.type());
+        pass.drawIndexed(indexCount, 1, 0, 0, 0);
+        pass.popDebugGroup();
     }
 
     private static GpuBuffer buildSkybox() {

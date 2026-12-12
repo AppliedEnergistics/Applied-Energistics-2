@@ -24,6 +24,7 @@ import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.material.FlowingFluid;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
+import net.neoforged.neoforge.common.SoundActions;
 
 import appeng.api.behaviors.PlacementStrategy;
 import appeng.api.config.Actionable;
@@ -93,11 +94,11 @@ public class FluidPlacementStrategy implements PlacementStrategy {
         if (type == Actionable.MODULATE) {
             // Placing water in nether voids the fluid, but plays effects
             if (level.environmentAttributes().getValue(EnvironmentAttributes.WATER_EVAPORATES, pos)
-                    && fluid.is(FluidTags.WATER)) {
+                    && fluid.builtInRegistryHolder().is(FluidTags.WATER)) {
                 playEvaporationEffect(level, pos);
             } else if (state.getBlock() instanceof LiquidBlockContainer liquidBlockContainer
                     && fluid == Fluids.WATER) {
-                liquidBlockContainer.placeLiquid(level, pos, state, ((FlowingFluid) fluid).getSource(false));
+                liquidBlockContainer.placeLiquid(level, pos, state, ((FlowingFluid) fluid).getSource());
                 playEmptySound(level, pos, fluid);
             } else {
                 if (state.canBeReplaced(fluid) && !state.liquid()) {
@@ -121,7 +122,10 @@ public class FluidPlacementStrategy implements PlacementStrategy {
             return;
         }
 
-        SoundEvent soundEvent = fluid.is(FluidTags.LAVA) ? SoundEvents.BUCKET_EMPTY_LAVA : SoundEvents.BUCKET_EMPTY;
+        SoundEvent soundEvent = fluid.getSound(SoundActions.BUCKET_EMPTY);
+        if (soundEvent == null) {
+            soundEvent = SoundEvents.BUCKET_EMPTY;
+        }
         level.playSound(null, pos, soundEvent, SoundSource.BLOCKS, 1.0F, 1.0F);
         level.gameEvent(GameEvent.FLUID_PLACE, pos, GameEvent.Context.of(null, null));
     }
@@ -170,7 +174,7 @@ public class FluidPlacementStrategy implements PlacementStrategy {
 
         if (state.getBlock() instanceof LiquidBlockContainer liquidBlockContainer) {
             var fakePlayer = Platform.getFakePlayer(level, owningPlayerId);
-            return liquidBlockContainer.canPlaceLiquid(fakePlayer, level, pos, state, fluid);
+            return liquidBlockContainer.canPlaceLiquid(fakePlayer, level, pos, state, fluid.defaultFluidState());
         }
 
         return false;

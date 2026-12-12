@@ -162,16 +162,19 @@ public final class MenuTypeBuilder<M extends AEBaseMenu, I> {
                 // Do not send close packets when switching between AE menus
                 return !(player.containerMenu instanceof AEBaseMenu);
             }
+
+            @Override
+            public void writeClientSideData(AbstractContainerMenu menu, RegistryFriendlyByteBuf buffer) {
+                MenuLocators.writeToPacket(buffer, locator);
+                buffer.writeBoolean(fromSubMenu);
+
+                if (initialDataSerializer != null) {
+                    initialDataSerializer.serializeInitialData(accessInterface, buffer);
+                }
+            }
         }
 
-        player.openMenu(new AppEngMenuProvider(), buffer -> {
-            MenuLocators.writeToPacket(buffer, locator);
-            buffer.writeBoolean(fromSubMenu);
-
-            if (initialDataSerializer != null) {
-                initialDataSerializer.serializeInitialData(accessInterface, buffer);
-            }
-        });
+        player.openMenu(new AppEngMenuProvider());
 
         return true;
     }

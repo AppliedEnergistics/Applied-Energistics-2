@@ -29,7 +29,6 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.SlotAccess;
 import net.minecraft.world.entity.SlotProvider;
 import net.minecraft.world.item.Item;
@@ -103,7 +102,7 @@ public class VibrationChamberBlockEntity extends AENetworkedInvBlockEntity
         // Compute the original burn rate parameters from the config
         minEnergyRate = AEConfig.instance().getVibrationChamberMinEnergyPerGameTick();
         baseMaxEnergyRate = AEConfig.instance().getVibrationChamberMaxEnergyPerGameTick();
-        initialEnergyRate = Mth.clamp(
+        initialEnergyRate = Math.clamp(
                 AEConfig.instance().getVibrationChamberBaseEnergyPerFuelTick(),
                 minEnergyRate,
                 baseMaxEnergyRate);
@@ -363,7 +362,7 @@ public class VibrationChamberBlockEntity extends AENetworkedInvBlockEntity
     }
 
     private void setCurrentFuelTicksPerTick(double currentFuelTicksPerTick) {
-        this.currentFuelTicksPerTick = Mth.clamp(currentFuelTicksPerTick, this.minFuelTicksPerTick,
+        this.currentFuelTicksPerTick = Math.clamp(currentFuelTicksPerTick, this.minFuelTicksPerTick,
                 this.maxFuelTicksPerTick);
     }
 

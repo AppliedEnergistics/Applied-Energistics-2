@@ -39,7 +39,6 @@ import net.minecraft.client.resources.model.sprite.MaterialBaker;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
@@ -193,10 +192,10 @@ public class QuartzGlassModel implements DynamicBlockStateModel {
 
         // Apply the u,v shift.
         // This mirrors the logic from OffsetIcon from 1.7
-        float u1 = Mth.clamp(0 - uOffset, 0, 1);
-        float u2 = Mth.clamp(1 - uOffset, 0, 1);
-        float v1 = Mth.clamp(0 - vOffset, 0, 1);
-        float v2 = Mth.clamp(1 - vOffset, 0, 1);
+        float u1 = Math.clamp(0 - uOffset, 0, 1);
+        float u2 = Math.clamp(1 - uOffset, 0, 1);
+        float v1 = Math.clamp(0 - vOffset, 0, 1);
+        float v2 = Math.clamp(1 - vOffset, 0, 1);
 
         var builder = new QuadBakingVertexConsumer();
         builder.setSprite(sprite);

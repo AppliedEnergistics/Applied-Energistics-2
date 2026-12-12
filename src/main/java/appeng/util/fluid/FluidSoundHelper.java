@@ -22,6 +22,7 @@ import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -43,12 +44,7 @@ public final class FluidSoundHelper {
             return;
         }
 
-        SoundEvent fillSound = fluid.getFluid().getFluidType().getSound(player, SoundActions.BUCKET_FILL);
-        if (fillSound == null) {
-            return;
-        }
-
-        playSound(player, fillSound);
+        fluid.getFluid().getPickupSound().ifPresent(fillSound -> playSound(player, fillSound));
     }
 
     public static void playEmptySound(Player player, @Nullable AEFluidKey fluid) {
@@ -56,12 +52,12 @@ public final class FluidSoundHelper {
             return;
         }
 
-        SoundEvent fillSound = fluid.getFluid().getFluidType().getSound(player, SoundActions.BUCKET_EMPTY);
-        if (fillSound == null) {
-            return;
+        SoundEvent emptySound = fluid.getFluid().getSound(SoundActions.BUCKET_EMPTY);
+        if (emptySound == null) {
+            emptySound = SoundEvents.BUCKET_EMPTY;
         }
 
-        playSound(player, fillSound);
+        playSound(player, emptySound);
     }
 
     /**

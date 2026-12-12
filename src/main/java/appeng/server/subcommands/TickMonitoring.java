@@ -18,12 +18,12 @@
 
 package appeng.server.subcommands;
 
-import com.mojang.brigadier.arguments.BoolArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.BooleanArgument;
 import net.minecraft.server.MinecraftServer;
 
 import appeng.me.service.TickManagerService;
@@ -33,7 +33,7 @@ public class TickMonitoring implements ISubCommand {
 
     @Override
     public void addArguments(LiteralArgumentBuilder<CommandSourceStack> builder) {
-        builder.then(Commands.argument("enable", BoolArgumentType.bool()).executes(ctx -> {
+        builder.then(Commands.argument("enable", BooleanArgument.bool()).executes(ctx -> {
             var enable = ctx.getArgument("enable", Boolean.class);
             TickManagerService.MONITORING_ENABLED = enable;
             return 1;

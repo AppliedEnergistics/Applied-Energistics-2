@@ -41,7 +41,7 @@ import appeng.parts.CableBusStorage;
 
 public class FacadeContainer implements IFacadeContainer {
     private static final StreamCodec<ByteBuf, BlockState> BLOCK_STATE_STREAM_CODEC = ByteBufCodecs
-            .idMapper(Block.BLOCK_STATE_REGISTRY);
+            .idMapper(Block.BLOCK_STATE_REGISTRY::byIdOrThrow, Block.BLOCK_STATE_REGISTRY::getIdOrThrow);
 
     /**
      * Key names to store facades

@@ -59,7 +59,7 @@ final class TooltipsSearchPredicate implements Predicate<GridInventoryEntry> {
                     if (i > 0) {
                         tooltipText.append('\n');
                     }
-                    line.visit(text -> {
+                    line.visitUnbounded(text -> {
                         if (text.indexOf(ChatFormatting.PREFIX_CODE) != -1) {
                             text = ChatFormatting.stripFormatting(text);
                         }

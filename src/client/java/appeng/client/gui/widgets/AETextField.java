@@ -36,7 +36,6 @@ import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.ARGB;
-import net.minecraft.util.Mth;
 
 import appeng.client.Point;
 import appeng.client.gui.style.Blitter;
@@ -98,8 +97,8 @@ public class AETextField extends EditBox implements IResizableWidget, ITooltip {
         // This hack is used to allow the standard mouse-click logic to recognize our clicks
         // that are on the padding, but not really inside the edit box.
         if (isMouseOver(event.x(), event.y())) {
-            var mouseX = Mth.clamp(event.x(), getX(), getX() + width - 1);
-            var mouseY = Mth.clamp(event.y(), getY(), getY() + height - 1);
+            var mouseX = Math.clamp(event.x(), getX(), getX() + width - 1);
+            var mouseY = Math.clamp(event.y(), getY(), getY() + height - 1);
             event = new MouseButtonEvent(mouseX, mouseY, event.buttonInfo());
         }
         return super.mouseClicked(event, doubleClick);
@@ -135,7 +134,10 @@ public class AETextField extends EditBox implements IResizableWidget, ITooltip {
     }
 
     @Override
-    public void extractWidgetRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partial) {
+    public void extractWidgetRenderState(GuiGraphicsExtractor guiGraphics) {
+        int mouseX = guiGraphics.mouseX();
+        int mouseY = guiGraphics.mouseY();
+        float partial = guiGraphics.partialTicks();
         if (this.isVisible()) {
             var yOffset = 0;
             if (!this.isEditable()) {
@@ -157,7 +159,7 @@ public class AETextField extends EditBox implements IResizableWidget, ITooltip {
                     .dest(bounds.right - 1, bounds.top)
                     .blit(guiGraphics);
 
-            super.extractWidgetRenderState(guiGraphics, mouseX, mouseY, partial);
+            super.extractWidgetRenderState(guiGraphics);
 
             // Render a placeholder value if the text field isn't focused and is empty
             if (placeholder != null && !isFocused() && getValue().isEmpty()) {

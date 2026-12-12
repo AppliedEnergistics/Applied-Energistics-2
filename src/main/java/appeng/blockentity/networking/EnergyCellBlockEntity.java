@@ -25,7 +25,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.SectionPos;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
@@ -86,7 +85,7 @@ public class EnergyCellBlockEntity extends AENetworkedBlockEntity implements IAE
      * the item model.
      */
     public static int getStorageLevelFromFillFactor(double fillFactor) {
-        return (int) Math.floor(EnergyCellBlock.MAX_FULLNESS * Mth.clamp(fillFactor + 0.01, 0, 1));
+        return (int) Math.floor(EnergyCellBlock.MAX_FULLNESS * Math.clamp(fillFactor + 0.01, 0, 1));
     }
 
     /**

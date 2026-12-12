@@ -69,6 +69,7 @@ import appeng.client.Hotkeys;
 import appeng.client.Point;
 import appeng.client.api.AEKeyRendering;
 import appeng.client.gui.AEBaseScreen;
+import appeng.client.gui.AESlotWidget;
 import appeng.client.gui.AESubScreen;
 import appeng.client.gui.style.Blitter;
 import appeng.client.gui.style.ScreenStyle;
@@ -519,7 +520,7 @@ public class MEStorageScreen<C extends MEStorageMenu>
     @Override
     public boolean mouseScrolled(double x, double y, double deltaX, double deltaY) {
         if (deltaY != 0 && getMinecraft().hasShiftDown()) {
-            if (this.getHoveredSlot(x, y) instanceof RepoSlot repoSlot) {
+            if (getSlotUnderMouse() instanceof RepoSlot repoSlot) {
                 GridInventoryEntry entry = repoSlot.getEntry();
                 long serial = entry != null ? entry.getSerial() : -1;
                 final InventoryAction direction = deltaY > 0 ? InventoryAction.ROLL_DOWN
@@ -615,13 +616,14 @@ public class MEStorageScreen<C extends MEStorageMenu>
         }
 
         if (this.searchField != null) {
-            this.searchField.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
+            this.searchField.extractRenderState(guiGraphics);
         }
 
     }
 
     @Override
-    public void extractSlot(GuiGraphicsExtractor guiGraphics, Slot s, int mouseX, int mouseY) {
+    protected void extractSlot(GuiGraphicsExtractor guiGraphics, AESlotWidget slotWidget) {
+        var s = slotWidget.slot();
         if (s instanceof RepoSlot repoSlot) {
             if (this.menu.getLinkStatus().connected()) {
                 GridInventoryEntry entry = repoSlot.getEntry();
@@ -658,7 +660,7 @@ public class MEStorageScreen<C extends MEStorageMenu>
             return;
         }
 
-        super.extractSlot(guiGraphics, s, mouseX, mouseY);
+        super.extractSlot(guiGraphics, slotWidget);
     }
 
     /**
@@ -670,7 +672,7 @@ public class MEStorageScreen<C extends MEStorageMenu>
 
     @Override
     protected void extractTooltip(GuiGraphicsExtractor guiGraphics, int x, int y) {
-        if (this.hoveredSlot instanceof RepoSlot repoSlot) {
+        if (getSlotUnderMouse() instanceof RepoSlot repoSlot) {
             var carried = menu.getCarried();
             if (!carried.isEmpty()) {
                 var emptyingAction = ContainerItemStrategies.getEmptyingAction(carried);

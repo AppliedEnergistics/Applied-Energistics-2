@@ -47,7 +47,7 @@ public final class Tooltip {
 
     private static void splitLine(Component unprocessedLine, List<Component> lines) {
         LineSplittingVisitor visitor = new LineSplittingVisitor(lines);
-        unprocessedLine.visit(visitor, Style.EMPTY);
+        unprocessedLine.visitUnbounded(visitor, Style.EMPTY);
         visitor.flush();
     }
 

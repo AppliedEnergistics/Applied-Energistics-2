@@ -2,7 +2,7 @@ package appeng.client.integrations.itemlists;
 
 import com.mojang.blaze3d.platform.Lighting;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.mojang.blaze3d.vertex.QuadInstance;
 
 import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix3x2f;
@@ -23,7 +23,6 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.material.Fluid;
-import net.neoforged.neoforge.client.model.pipeline.VertexConsumerWrapper;
 
 public class FluidBlockPictureInPictureRenderer
         extends PictureInPictureRenderer<FluidBlockPictureInPictureRenderer.State> {
@@ -62,7 +61,15 @@ public class FluidBlockPictureInPictureRenderer
             fluidRenderer.tesselate(
                     blockAndTintGetter,
                     BlockPos.ZERO,
-                    layer -> new LiquidVertexConsumer(buffer, pose),
+                    (layer, x, y, z, quad, tintColor, brightness, lightCoords) -> {
+                        var quadPose = pose.copy();
+                        quadPose.translate(x, y, z);
+                        var instance = new QuadInstance();
+                        instance.setColor(tintColor);
+                        instance.setBrightness((short) brightness);
+                        instance.setLightCoords(lightCoords);
+                        buffer.putBakedQuad(quadPose, quad, instance);
+                    },
                     fluidState.createLegacyBlock(), fluidState);
         });
 
@@ -111,23 +118,4 @@ public class FluidBlockPictureInPictureRenderer
         poseStack.translate(-0.5f, -0.5f, -0.5f);
     }
 
-    /**
-     * The only purpose of this vertex consumer proxy is to transform vertex positions emitted by the
-     * {@link FluidRenderer} into absolute coordinates. The renderer assumes it is being called in the context of
-     * tessellating a chunk section (16x16x16) and emits corresponding coordinates, while we batch all visible chunks in
-     * the guidebook together.
-     */
-    private static class LiquidVertexConsumer extends VertexConsumerWrapper {
-        private final PoseStack.Pose pose;
-
-        public LiquidVertexConsumer(VertexConsumer delegate, PoseStack.Pose pose) {
-            super(delegate);
-            this.pose = pose;
-        }
-
-        @Override
-        public VertexConsumer addVertex(float x, float y, float z) {
-            return parent.addVertex(pose, x, y, z);
-        }
-    }
 }

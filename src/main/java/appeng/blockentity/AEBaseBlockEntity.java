@@ -40,6 +40,7 @@ import io.netty.buffer.Unpooled;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.GlobalPos;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.component.DataComponentMap;
@@ -214,7 +215,7 @@ public class AEBaseBlockEntity extends BlockEntity
      * doesn't need update syncs, it returns null.
      */
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
         var data = new CompoundTag();
         var updateData = FriendlyByteBufUtil.writeCustomData(this::writeToStream, level.registryAccess());
         data.putString("#upd", Base64.getEncoder().encodeToString(updateData));

@@ -39,24 +39,24 @@ class ChunkLoadState extends SavedData {
     private static final SavedDataType<ChunkLoadState> TYPE = new SavedDataType<>(
             AppEng.makeId("chunk_load_state"),
             ChunkLoadState::new,
-            level -> RecordCodecBuilder.create(builder -> builder.group(
+            RecordCodecBuilder.create(builder -> builder.group(
                     ForcedChunk.CODEC.listOf().fieldOf("forcedChunks").forGetter(ChunkLoadState::getForcedChunks))
-                    .apply(builder, data -> new ChunkLoadState(level, data))));
+                    .apply(builder, ChunkLoadState::new)));
 
     public static ChunkLoadState get(ServerLevel level) {
-        return level.getDataStorage().computeIfAbsent(TYPE);
+        var state = level.getDataStorage().computeIfAbsent(TYPE);
+        // Saved data types are no longer level-aware, so we bind the level on retrieval
+        state.level = level;
+        return state;
     }
 
-    private final ServerLevel level;
+    private ServerLevel level;
     private final Long2ObjectMap<Set<BlockPos>> forceLoadedChunks = new Long2ObjectOpenHashMap<>();
 
-    private ChunkLoadState(ServerLevel level) {
-        this.level = level;
+    private ChunkLoadState() {
     }
 
-    private ChunkLoadState(ServerLevel level, List<ForcedChunk> forcedChunks) {
-        this(level);
-
+    private ChunkLoadState(List<ForcedChunk> forcedChunks) {
         for (var forcedChunk : forcedChunks) {
             var chunkPos = new ChunkPos(forcedChunk.cx, forcedChunk.cz);
             var blockSet = new HashSet<>(forcedChunk.blocks);

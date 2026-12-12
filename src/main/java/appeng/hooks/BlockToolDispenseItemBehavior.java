@@ -18,21 +18,34 @@
 
 package appeng.hooks;
 
+import com.mojang.serialization.MapCodec;
+
 import net.minecraft.core.dispenser.BlockSource;
-import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
+import net.minecraft.core.dispenser.DispenseBehavior;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.DirectionalPlaceContext;
 import net.minecraft.world.level.block.DispenserBlock;
 
-public final class BlockToolDispenseItemBehavior extends DefaultDispenseItemBehavior {
+public final class BlockToolDispenseItemBehavior implements DispenseBehavior {
+    public static final BlockToolDispenseItemBehavior INSTANCE = new BlockToolDispenseItemBehavior();
+    public static final MapCodec<BlockToolDispenseItemBehavior> MAP_CODEC = MapCodec.unit(INSTANCE);
+
+    private BlockToolDispenseItemBehavior() {
+    }
+
     @Override
-    protected ItemStack execute(BlockSource dispenser, ItemStack dispensedItem) {
+    public MapCodec<BlockToolDispenseItemBehavior> codec() {
+        return MAP_CODEC;
+    }
+
+    @Override
+    public DispenseResult execute(BlockSource dispenser, ItemStack dispensedItem) {
         if (dispensedItem.getItem() instanceof IBlockTool blockTool) {
             var direction = dispenser.state().getValue(DispenserBlock.FACING);
             var context = new DirectionalPlaceContext(dispenser.level(), dispenser.pos().relative(direction),
                     direction, dispensedItem, direction.getOpposite());
             blockTool.useOn(context);
         }
-        return dispensedItem;
+        return DispenseResult.success(dispensedItem);
     }
 }

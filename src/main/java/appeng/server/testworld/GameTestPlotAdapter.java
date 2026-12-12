@@ -124,7 +124,6 @@ public class GameTestPlotAdapter extends GameTestInstance {
     }
 
     public static Optional<StructureTemplate> createStructure(ServerLevel level, Plot plot) {
-        var template = new StructureTemplate();
         var tag = new CompoundTag();
         var sizeList = new ListTag();
         var bounds = plot.getBounds();
@@ -132,8 +131,7 @@ public class GameTestPlotAdapter extends GameTestInstance {
         sizeList.add(IntTag.valueOf(bounds.getYSpan()));
         sizeList.add(IntTag.valueOf(bounds.getZSpan()));
         tag.put(StructureTemplate.SIZE_TAG, sizeList);
-        template.load(BuiltInRegistries.BLOCK, tag);
-        return Optional.of(template);
+        return Optional.of(StructureTemplate.load(BuiltInRegistries.BLOCK, tag));
     }
 
     private static BlockPos getPlotTranslation(BoundingBox bounds) {

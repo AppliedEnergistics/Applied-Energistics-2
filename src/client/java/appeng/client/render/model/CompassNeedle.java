@@ -86,7 +86,7 @@ final class CompassNeedle {
             // since the case angle doesn't necessarily change on every frame
             velocity += DAMPING * wrap(caseAngle - lastCaseAngle);
             // The clock can go backwards a bit, since the client's game time gets corrected by the server
-            accumulator += Mth.clamp(frameTime, 0, MAX_FRAME_TIME);
+            accumulator += Math.clamp(frameTime, 0, MAX_FRAME_TIME);
         }
         lastNanos = nanos;
         lastCaseAngle = caseAngle;

@@ -74,7 +74,7 @@ public class NetworkStatusScreen extends AEBaseScreen<NetworkStatusMenu> {
 
         // Make the export button only visible if the command can actually be run. This allows tie-in with
         // Prometheus or similar mods, which checking for op would not.
-        exportGridButton.visible = menu.canExportGrid();
+        exportGridButton.setVisible(menu.canExportGrid());
 
         setTextContent("dialog_title", GuiText.NetworkDetails.text(status.getChannelsUsed()));
         setTextContent("stored_power", GuiText.StoredPower.text(Platform.formatPower(status.getStoredPower(), false)));

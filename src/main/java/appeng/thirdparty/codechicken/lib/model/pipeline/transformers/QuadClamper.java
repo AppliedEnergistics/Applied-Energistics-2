@@ -20,7 +20,6 @@ package appeng.thirdparty.codechicken.lib.model.pipeline.transformers;
 
 import org.joml.Vector3f;
 
-import net.minecraft.util.Mth;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.client.model.quad.MutableQuad;
 
@@ -66,9 +65,9 @@ public class QuadClamper implements QuadTransform {
     private void clamp(MutableQuad quad, AABB bb) {
         for (int i = 0; i < 4; i++) {
             quad.copyPosition(i, pos);
-            pos.set((float) Mth.clamp(pos.x(), bb.minX, bb.maxX),
-                    (float) Mth.clamp(pos.y(), bb.minY, bb.maxY),
-                    (float) Mth.clamp(pos.z(), bb.minZ, bb.maxZ));
+            pos.set((float) Math.clamp(pos.x(), bb.minX, bb.maxX),
+                    (float) Math.clamp(pos.y(), bb.minY, bb.maxY),
+                    (float) Math.clamp(pos.z(), bb.minZ, bb.maxZ));
             quad.setPosition(i, pos);
         }
     }

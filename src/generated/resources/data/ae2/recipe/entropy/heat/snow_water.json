@@ -8,7 +8,11 @@
   "mode": "heat",
   "output": {
     "fluid": {
-      "id": "minecraft:flowing_water"
+      "id": "minecraft:water",
+      "properties": {
+        "level": "1",
+        "source": "false"
+      }
     }
   }
 }

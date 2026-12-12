@@ -303,7 +303,7 @@ public class CableBusBlock extends AEBaseEntityBlock<CableBusBlockEntity> implem
     @Override
     public FluidState getFluidState(BlockState blockState) {
         return blockState.getValue(WATERLOGGED).booleanValue()
-                ? Fluids.WATER.getSource(false)
+                ? Fluids.WATER.getSource()
                 : super.getFluidState(blockState);
     }
 
@@ -323,13 +323,21 @@ public class CableBusBlock extends AEBaseEntityBlock<CableBusBlockEntity> implem
     protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block neighborBlock,
             @Nullable Orientation orientation, boolean movedByPiston) {
         if (!level.isClientSide()) {
-            this.cb(level, pos).onRedstoneLevelMayHaveChanged();
+            var cb = this.cb(level, pos);
+            cb.onRedstoneLevelMayHaveChanged();
+            // Changes to adjacent block entities (i.e. their analog output) now arrive here as well (see
+            // handlesAnalogSignal), but without telling us which neighbor changed. Parts filter by their side.
+            for (var side : Direction.values()) {
+                cb.onNeighborChanged(level, pos, pos.relative(side));
+            }
         }
     }
 
     @Override
-    public void onNeighborChange(BlockState state, LevelReader level, BlockPos pos, BlockPos neighbor) {
-        this.cb(level, pos).onNeighborChanged(level, pos, neighbor);
+    public boolean handlesAnalogSignal(BlockState state, LevelReader level, BlockPos pos, Direction side,
+            boolean indirect) {
+        // Get notified when an adjacent block entity changes (i.e. for storage buses)
+        return !indirect;
     }
 
     /**

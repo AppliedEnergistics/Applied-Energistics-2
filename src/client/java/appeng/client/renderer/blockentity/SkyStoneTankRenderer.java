@@ -32,6 +32,7 @@ import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.Tags;
 
 import appeng.blockentity.storage.SkyStoneTankBlockEntity;
 import appeng.client.render.CubeBuilder;
@@ -74,7 +75,7 @@ public final class SkyStoneTankRenderer
         } else {
             state.color = -1;
         }
-        state.lighterThanAir = resource.getFluidType().isLighterThanAir();
+        state.lighterThanAir = resource.getFluid().builtInRegistryHolder().is(Tags.Fluids.GASEOUS);
     }
 
     @Override
@@ -95,7 +96,7 @@ public final class SkyStoneTankRenderer
         nodes.submitCustomGeometry(poseStack, Sheets.translucentBlockItemSheet(), (pose, consumer) -> {
             var fill = state.fill;
 
-            var fillY = Mth.lerp(Mth.clamp(fill, 0, 1), TANK_W, 1 - TANK_W);
+            var fillY = Mth.lerp(Math.clamp(fill, 0, 1), TANK_W, 1 - TANK_W);
 
             // Top and bottom positions of the fluid inside the tank
             float topHeight = fillY;
