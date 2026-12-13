@@ -214,11 +214,9 @@ neoForge {
             systemProperty('guideme.exportOnStartupAndExit', 'ae2:guide')
             systemProperty('guideme.exportDestination.ae2.guide', file('build/guide').absolutePath)
             systemProperty('guideme.exportModVersion.ae2.guide', project.version)
-            // Minecraft skips software Vulkan devices by default. Headless environments (i.e. CI) only have
-            // Mesa lavapipe available, and can allow it with -PallowSoftwareVulkan.
-            if (project.hasProperty('allowSoftwareVulkan')) {
-                systemProperty('renderpearl.vulkan.allowcpudevice', 'true')
-            }
+            // Minecraft skips software Vulkan devices by default, but headless environments (i.e. CI) may only have
+            // a software implementation such as Mesa lavapipe available.
+            systemProperty('renderpearl.vulkan.allowcpudevice', 'true')
             sourceSet = sourceSets.client
         }
         // Use to run the tests
