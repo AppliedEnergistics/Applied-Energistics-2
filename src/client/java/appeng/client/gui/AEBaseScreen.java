@@ -25,6 +25,7 @@ import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.Set;
 import java.util.concurrent.TimeUnit;
 
@@ -42,6 +43,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.ComponentRenderUtils;
 import net.minecraft.client.gui.components.events.GuiEventListener;
+import net.minecraft.client.gui.components.inventory.SlotGroup;
 import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
@@ -825,6 +827,29 @@ public abstract class AEBaseScreen<T extends AEBaseMenu> extends AbstractContain
         }
 
         super.slotClicked(getSlotWidget(slot), slotIdx, mouseButton, clickType);
+    }
+
+    /**
+     * Vanilla groups slot widgets into {@link SlotGroup}s, whose bounds are the bounding box of all slots in the group
+     * and are only computed once. Since we move slots around (and hide them far off-screen), these bounds can cover
+     * large parts of the screen, including other widgets such as buttons. Because only the first child under the mouse
+     * receives clicks, this would make those widgets unclickable. Only consider a slot group to be under the mouse if
+     * one of its slots actually is.
+     */
+    @Override
+    public Optional<GuiEventListener> getChildAt(double mouseX, double mouseY) {
+        for (var child : children()) {
+            if (child instanceof SlotGroup slotGroup) {
+                for (var slotWidget : slotGroup.children()) {
+                    if (slotWidget.isMouseOver(mouseX, mouseY)) {
+                        return Optional.of(child);
+                    }
+                }
+            } else if (child.isMouseOver(mouseX, mouseY)) {
+                return Optional.of(child);
+            }
+        }
+        return Optional.empty();
     }
 
     @Override
