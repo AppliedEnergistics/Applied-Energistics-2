@@ -53,11 +53,6 @@ public class PatternSlot extends AppEngSlot {
         return super.getDisplayStack();
     }
 
-    @Override
-    public boolean hasItem() {
-        return !this.getItem().isEmpty();
-    }
-
     public PatternContainerRecord getMachineInv() {
         return this.machineInv;
     }
