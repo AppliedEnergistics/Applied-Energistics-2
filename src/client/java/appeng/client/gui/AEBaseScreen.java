@@ -830,7 +830,7 @@ public abstract class AEBaseScreen<T extends AEBaseMenu> extends AbstractContain
                 final List<Slot> slots = this.getInventorySlots();
                 for (Slot inventorySlot : slots) {
                     if (inventorySlot != null && inventorySlot.mayPickup(getPlayer()) && inventorySlot.hasItem()
-                            && isSameInventory(inventorySlot, slot)
+                            && inventorySlot.isSameInventory(slot)
                             && AbstractContainerMenu.canItemQuickReplace(inventorySlot, this.dbl_whichItem, true)) {
                         this.slotClicked(inventorySlot, inventorySlot.index, 0, ContainerInput.QUICK_MOVE);
                     }
@@ -1121,12 +1121,6 @@ public abstract class AEBaseScreen<T extends AEBaseMenu> extends AbstractContain
         return getRawHoveredSlot();
     }
 
-    public static boolean isSameInventory(Slot a, Slot b) {
-        // AppEngSlot overrides this to compare the actual backing inventory, since all of them share the same
-        // empty dummy container
-        return a.isSameInventory(b);
-    }
-
     public final void switchToScreen(AEBaseScreen<?> screen) {
         savedSlotInfos.clear();
         for (var slot : menu.slots) {
@@ -1217,6 +1211,4 @@ public abstract class AEBaseScreen<T extends AEBaseMenu> extends AbstractContain
             var itemId = BuiltInRegistries.ITEM.getKey(item);
             return itemIndex.get(itemId);
         }
-        return null;
-    }
-}
+ 
