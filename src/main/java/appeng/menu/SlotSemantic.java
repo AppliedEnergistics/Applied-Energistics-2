@@ -12,7 +12,4 @@ import net.minecraft.world.inventory.Slot;
  * @see SlotSemantics For a registry of slot semantics.
  */
 public record SlotSemantic(String id, boolean playerSide, int quickMovePriority, Slot.Section section) {
-    public SlotSemantic(String id, boolean playerSide, int quickMovePriority) {
-        this(id, playerSide, quickMovePriority, Slot.Section.CONTAINER);
-    }
 }

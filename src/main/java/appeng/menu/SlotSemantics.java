@@ -38,23 +38,6 @@ public final class SlotSemantics {
 
     /**
      * NOTE: If you use this in an addon, use an Addon-Specific Prefix for your semantic id (i.e. your mod id).
-     */
-    public static SlotSemantic register(String id, boolean playerSide) {
-        return register(id, playerSide, 0);
-    }
-
-    /**
-     * NOTE: If you use this in an addon, use an Addon-Specific Prefix for your semantic id (i.e. your mod id).
-     * 
-     * @param quickMovePriority When stacks are being quick-moved, a higher priority means slots with this semantic will
-     *                          be tried first. 0 is the default priority.
-     */
-    public static SlotSemantic register(String id, boolean playerSide, int quickMovePriority) {
-        return register(id, playerSide, quickMovePriority, Slot.Section.CONTAINER);
-    }
-
-    /**
-     * NOTE: If you use this in an addon, use an Addon-Specific Prefix for your semantic id (i.e. your mod id).
      *
      * @param section The Vanilla slot section that {@link appeng.menu.slot.AppEngSlot AE slots} with this semantic are
      *                assigned to. Vanilla screens group slots by section for keyboard navigation and narration.
@@ -95,7 +78,7 @@ public final class SlotSemantics {
         return REGISTRY.get(key);
     }
 
-    public static final SlotSemantic STORAGE = register("STORAGE", false);
+    public static final SlotSemantic STORAGE = register("STORAGE", false, Slot.Section.CONTAINER);
 
     public static final SlotSemantic PLAYER_INVENTORY = register("PLAYER_INVENTORY", true, 2000,
             Slot.Section.INVENTORY);
@@ -104,7 +87,7 @@ public final class SlotSemantics {
     /**
      * Used for configuration slots that configure a filter, such as on planes, import/export busses, etc.
      */
-    public static final SlotSemantic CONFIG = register("CONFIG", false);
+    public static final SlotSemantic CONFIG = register("CONFIG", false, Slot.Section.CONTAINER);
     /**
      * An upgrade slot on a machine, cell workbench, etc.
      */
@@ -112,7 +95,7 @@ public final class SlotSemantics {
     /**
      * One or more slots for storage cells, i.e. on drives, cell workbench or chest.
      */
-    public static final SlotSemantic STORAGE_CELL = register("STORAGE_CELL", false);
+    public static final SlotSemantic STORAGE_CELL = register("STORAGE_CELL", false, Slot.Section.CONTAINER);
 
     public static final SlotSemantic INSCRIBER_PLATE_TOP = register("INSCRIBER_PLATE_TOP", false,
             Slot.Section.SECOND_INPUT);
@@ -129,9 +112,9 @@ public final class SlotSemantics {
 
     public static final SlotSemantic BLANK_PATTERN = register("BLANK_PATTERN", false, Slot.Section.INPUT);
 
-    public static final SlotSemantic ENCODED_PATTERN = register("ENCODED_PATTERN", false);
+    public static final SlotSemantic ENCODED_PATTERN = register("ENCODED_PATTERN", false, Slot.Section.CONTAINER);
 
-    public static final SlotSemantic VIEW_CELL = register("VIEW_CELL", false);
+    public static final SlotSemantic VIEW_CELL = register("VIEW_CELL", false, Slot.Section.CONTAINER);
 
     public static final SlotSemantic CRAFTING_GRID = register("CRAFTING_GRID", true, Slot.Section.INPUT);
 
@@ -154,5 +137,6 @@ public final class SlotSemantics {
 
     public static final SlotSemantic CRAFTING_RESULT = register("CRAFTING_RESULT", false, Slot.Section.RESULT);
 
-    public static final SlotSemantic MISSING_INGREDIENT = register("MISSING_INGREDIENT", true);
+    public static final SlotSemantic MISSING_INGREDIENT = register("MISSING_INGREDIENT", true,
+            Slot.Section.CONTAINER);
 }
