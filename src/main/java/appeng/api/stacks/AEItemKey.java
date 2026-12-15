@@ -16,12 +16,12 @@ import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
+import net.minecraft.references.BlockItemIds;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.Level;
@@ -37,7 +37,7 @@ public final class AEItemKey extends AEKey {
     public static final MapCodec<AEItemKey> MAP_CODEC = RecordCodecBuilder.mapCodec(
             builder -> builder.group(
                     BuiltInRegistries.ITEM.holderByNameCodec().validate(
-                            item -> item.is(Items.AIR.builtInRegistryHolder())
+                            item -> item.is(BlockItemIds.AIR.item())
                                     ? DataResult.error(() -> "Item must not be minecraft:air")
                                     : DataResult.success(item))
                             .fieldOf("id").forGetter(key -> key.stack.typeHolder()),

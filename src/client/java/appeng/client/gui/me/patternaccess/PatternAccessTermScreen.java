@@ -38,10 +38,10 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.renderer.Rect2i;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FormattedText;
@@ -278,7 +278,7 @@ public class PatternAccessTermScreen<C extends PatternAccessTermMenu> extends AE
     @Override
     protected void extractTooltip(GuiGraphicsExtractor guiGraphics, int x, int y) {
         // Draw line tooltip
-        if (hoveredSlot == null) {
+        if (getSlotUnderMouse() == null) {
             var hoveredLineIndex = getHoveredLineIndex(x, y);
             if (hoveredLineIndex != -1) {
                 var row = rows.get(hoveredLineIndex);
@@ -573,7 +573,7 @@ public class PatternAccessTermScreen<C extends PatternAccessTermMenu> extends AE
 
         if (pattern != null) {
             for (var output : pattern.getOutputs()) {
-                output.what().getDisplayName().visit(content -> {
+                output.what().getDisplayName().visitUnbounded(content -> {
                     text.append(content.toLowerCase());
                     return Optional.empty();
                 });
@@ -635,7 +635,7 @@ public class PatternAccessTermScreen<C extends PatternAccessTermMenu> extends AE
     private void blit(GuiGraphicsExtractor guiGraphics, int offsetX, int offsetY, Rect2i srcRect) {
         var texture = AppEng.makeId("textures/guis/patternaccessterminal.png");
         guiGraphics.blit(
-                RenderPipelines.GUI_TEXTURED,
+                GuiPipeline.TEXTURED,
                 texture,
                 offsetX,
                 offsetY,

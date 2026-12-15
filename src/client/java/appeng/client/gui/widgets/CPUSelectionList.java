@@ -10,7 +10,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 
 import appeng.api.stacks.AmountFormat;
 import appeng.client.Point;
@@ -188,8 +187,8 @@ public class CPUSelectionList implements ICompositeWidget {
 
         var font = Minecraft.getInstance().font;
         var cpus = menu.cpuList.cpus().subList(
-                Mth.clamp(scrollbar.getCurrentScroll(), 0, menu.cpuList.cpus().size()),
-                Mth.clamp(scrollbar.getCurrentScroll() + ROWS, 0, menu.cpuList.cpus().size()));
+                Math.clamp(scrollbar.getCurrentScroll(), 0, menu.cpuList.cpus().size()),
+                Math.clamp(scrollbar.getCurrentScroll() + ROWS, 0, menu.cpuList.cpus().size()));
         for (var cpu : cpus) {
             if (cpu.serial() == menu.getSelectedCpuSerial()) {
                 buttonBgSelected.dest(x, y).blit(guiGraphics);

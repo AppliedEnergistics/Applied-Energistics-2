@@ -18,8 +18,10 @@
 
 package appeng.hooks;
 
+import com.mojang.serialization.MapCodec;
+
 import net.minecraft.core.dispenser.BlockSource;
-import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
+import net.minecraft.core.dispenser.DispenseBehavior;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraft.world.phys.Vec3;
@@ -28,10 +30,20 @@ import appeng.items.tools.powered.MatterCannonItem;
 import appeng.util.LookDirection;
 import appeng.util.Platform;
 
-public final class MatterCannonDispenseItemBehavior extends DefaultDispenseItemBehavior {
+public final class MatterCannonDispenseItemBehavior implements DispenseBehavior {
+    public static final MatterCannonDispenseItemBehavior INSTANCE = new MatterCannonDispenseItemBehavior();
+    public static final MapCodec<MatterCannonDispenseItemBehavior> MAP_CODEC = MapCodec.unit(INSTANCE);
+
+    private MatterCannonDispenseItemBehavior() {
+    }
 
     @Override
-    protected ItemStack execute(BlockSource source, ItemStack dispensedItem) {
+    public MapCodec<MatterCannonDispenseItemBehavior> codec() {
+        return MAP_CODEC;
+    }
+
+    @Override
+    public DispenseResult execute(BlockSource source, ItemStack dispensedItem) {
         if (dispensedItem.getItem() instanceof MatterCannonItem tm) {
             var position = DispenserBlock.getDispensePosition(source);
             var direction = source.state().getValue(DispenserBlock.FACING);
@@ -52,6 +64,6 @@ public final class MatterCannonDispenseItemBehavior extends DefaultDispenseItemB
             Platform.configurePlayer(p, direction, source.blockEntity());
             tm.fireCannon(level, dispensedItem, p, dir);
         }
-        return dispensedItem;
+        return DispenseResult.success(dispensedItem);
     }
 }

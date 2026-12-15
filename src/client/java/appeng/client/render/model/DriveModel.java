@@ -31,7 +31,6 @@ import org.joml.Vector3f;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import net.minecraft.SharedConstants;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModelPart;
@@ -42,6 +41,7 @@ import net.minecraft.client.resources.model.geometry.BakedQuad;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.DevUtil;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
@@ -178,7 +178,7 @@ public class DriveModel implements DynamicBlockStateModel {
             for (var entry : StorageCellModels.models().entrySet()) {
                 var location = entry.getValue();
                 // TODO: This might now be validated independently in vanilla
-                if (SharedConstants.IS_RUNNING_IN_IDE) {
+                if (DevUtil.IS_RUNNING_IN_IDE) {
                     var slots = baker.getModel(location).getTopTextureSlots();
                     if (slots.getMaterial("particle") == null) {
                         LOG.error("Storage cell model {} is missing a 'particle' texture", location);

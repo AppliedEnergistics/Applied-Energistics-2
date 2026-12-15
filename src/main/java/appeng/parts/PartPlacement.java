@@ -116,9 +116,9 @@ public class PartPlacement {
         }
 
         var state = level.getBlockState(pos);
-        var ss = state.getSoundType(level, pos, player);
-        level.playSound(null, pos, ss.getPlaceSound(), SoundSource.BLOCKS, (ss.getVolume() + 1.0F) / 2.0F,
-                ss.getPitch() * 0.8F);
+        var ss = state.getSounds(level, pos, player);
+        ss.placeSound().ifPresent(placeSound -> level.playSound(null, pos, placeSound, SoundSource.BLOCKS,
+                (ss.volume() + 1.0F) / 2.0F, ss.pitch() * 0.8F));
         return addedPart;
     }
 

@@ -110,7 +110,7 @@ public final class StonecuttingEncodingPanel extends EncodingModePanel {
             menu.setStonecuttingRecipeId(recipe.id());
 
             Minecraft.getInstance().getSoundManager()
-                    .play(SimpleSoundInstance.forUI(SoundEvents.UI_STONECUTTER_SELECT_RECIPE, 1.0F));
+                    .play(SimpleSoundInstance.forUI(SoundEvents.UI_STONECUTTER_SELECT_RECIPE));
             return true;
         }
         return false;

@@ -124,9 +124,9 @@ public class NetworkStatusMenu extends AEBaseMenu {
         if (connection == null) {
             return false;
         }
-        var commands = connection.getCommands();
+        var commands = connection.commandSuggestions();
         var command = GridsCommand.buildExportCommand(1);
-        var parseResult = commands.parse(command.substring(1), connection.getSuggestionsProvider());
+        var parseResult = commands.parse(command.substring(1), connection.getSuggestionsProvider()).parseResults();
         // See JavaDoc for explanation as to why this is checking for a valid parse result
         return !parseResult.getReader().canRead();
     }

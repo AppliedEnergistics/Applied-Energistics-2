@@ -252,7 +252,7 @@ public class RenderBlockOutlineHook {
         } else {
             if (highContrast) {
                 renderBoxes(poseStack, collector, afterTerrain, cameraRelativePos, boxes,
-                        RenderTypes.secondaryBlockOutline(),
+                        RenderTypes.lines(),
                         CommonColors.BLACK, HIGH_CONTRAST_SECONDARY_LINE_WIDTH);
             }
             int color = highContrast ? CommonColors.HIGH_CONTRAST_DIAMOND : ARGB.black(0.4f);

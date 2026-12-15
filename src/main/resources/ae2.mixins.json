@@ -15,7 +15,7 @@
     "StructureTemplateMixin"
   ],
   "client": [
-    "client.AbstractContainerScreenMixin",
+    "client.SlotWidgetMixin",
     "client.GuiGraphicsMixin",
     "client.WrappedGenericStackTooltipModIdMixin",
     "client.PickColorMixin",

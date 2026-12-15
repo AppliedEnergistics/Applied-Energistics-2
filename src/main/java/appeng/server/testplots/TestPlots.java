@@ -340,7 +340,7 @@ public final class TestPlots {
             var r = RandomSource.create();
             for (var i = 0; i < 100; i++) {
                 var fluid = BuiltInRegistries.FLUID.getRandom(r).map(Holder::value).get();
-                if (fluid.isSame(Fluids.EMPTY) || !fluid.isSource(fluid.defaultFluidState())) {
+                if (fluid == Fluids.EMPTY || !fluid.isSource(fluid.defaultFluidState())) {
                     continue;
                 }
                 if (cellInv.insert(AEFluidKey.of(fluid), 64 * AEFluidKey.AMOUNT_BUCKET,

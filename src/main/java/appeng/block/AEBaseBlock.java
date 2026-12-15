@@ -26,6 +26,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
@@ -34,7 +35,8 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.material.MapColor;
@@ -67,7 +69,7 @@ public abstract class AEBaseBlock extends Block implements IOrientableBlock {
     /**
      * Utility function to create block properties with some sensible defaults for AE blocks.
      */
-    public static Properties defaultProps(Properties p, MapColor mapColor, SoundType soundType) {
+    public static Properties defaultProps(Properties p, MapColor mapColor, ResourceKey<BlockSoundSet> soundType) {
         return p
                 // These values previously were encoded in AEBaseBlock
                 .strength(2.2f, 11.f)
@@ -76,19 +78,19 @@ public abstract class AEBaseBlock extends Block implements IOrientableBlock {
     }
 
     public static Properties stoneProps(Properties p) {
-        return defaultProps(p, MapColor.STONE, SoundType.STONE).forceSolidOn();
+        return defaultProps(p, MapColor.STONE, BlockSoundSets.STONE).forceSolidOn();
     }
 
     public static Properties metalProps(Properties p) {
-        return defaultProps(p, MapColor.METAL, SoundType.METAL).forceSolidOn();
+        return defaultProps(p, MapColor.METAL, BlockSoundSets.METAL).forceSolidOn();
     }
 
     public static Properties glassProps(Properties p) {
-        return defaultProps(p, MapColor.NONE, SoundType.GLASS);
+        return defaultProps(p, MapColor.NONE, BlockSoundSets.GLASS);
     }
 
     public static Properties fixtureProps(Properties p) {
-        return defaultProps(p, MapColor.METAL, SoundType.GLASS)
+        return defaultProps(p, MapColor.METAL, BlockSoundSets.GLASS)
                 .noCollision()
                 .noOcclusion()
                 .pushReaction(PushReaction.POPPED);

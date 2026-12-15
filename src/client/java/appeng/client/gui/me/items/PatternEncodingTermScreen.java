@@ -35,6 +35,7 @@ import appeng.api.behaviors.ContainerItemStrategies;
 import appeng.api.behaviors.EmptyingAction;
 import appeng.api.config.ActionItems;
 import appeng.api.stacks.GenericStack;
+import appeng.client.gui.AESlotWidget;
 import appeng.client.gui.me.common.MEStorageScreen;
 import appeng.client.gui.me.common.StackSizeRenderer;
 import appeng.client.gui.style.ScreenStyle;
@@ -124,9 +125,9 @@ public class PatternEncodingTermScreen<C extends PatternEncodingTermMenu> extend
      */
     @Override
     protected void extractTooltip(GuiGraphicsExtractor guiGraphics, int x, int y) {
-        if (this.menu.getCarried().isEmpty() && menu.canModifyAmountForSlot(this.hoveredSlot)) {
-            var itemTooltip = new ArrayList<>(getTooltipFromContainerItem(this.hoveredSlot.getItem()));
-            var unwrapped = GenericStack.fromItemStack(this.hoveredSlot.getItem());
+        if (this.menu.getCarried().isEmpty() && menu.canModifyAmountForSlot(getSlotUnderMouse())) {
+            var itemTooltip = new ArrayList<>(getTooltipFromContainerItem(getSlotUnderMouse().getItem()));
+            var unwrapped = GenericStack.fromItemStack(getSlotUnderMouse().getItem());
             if (unwrapped != null) {
                 itemTooltip.add(Tooltips.getAmountTooltip(ButtonToolTips.Amount, unwrapped));
             }
@@ -154,8 +155,9 @@ public class PatternEncodingTermScreen<C extends PatternEncodingTermMenu> extend
     }
 
     @Override
-    public void extractSlot(GuiGraphicsExtractor guiGraphics, Slot s, int mouseX, int mouseY) {
-        super.extractSlot(guiGraphics, s, mouseX, mouseY);
+    protected void extractSlot(GuiGraphicsExtractor guiGraphics, AESlotWidget slotWidget) {
+        var s = slotWidget.slot();
+        super.extractSlot(guiGraphics, slotWidget);
 
         if (shouldShowCraftableIndicatorForSlot(s)) {
             guiGraphics.nextStratum();
@@ -168,7 +170,7 @@ public class PatternEncodingTermScreen<C extends PatternEncodingTermMenu> extend
         var lines = super.getTooltipFromContainerItem(stack);
 
         // Append an indication to the tooltip that the item is craftable
-        if (hoveredSlot != null && shouldShowCraftableIndicatorForSlot(hoveredSlot)) {
+        if (getSlotUnderMouse() != null && shouldShowCraftableIndicatorForSlot(getSlotUnderMouse())) {
             lines = new ArrayList<>(lines); // Ensures we're not modifying a cached copy
             lines.add(ButtonToolTips.Craftable.text().withStyle(ChatFormatting.DARK_GRAY));
         }

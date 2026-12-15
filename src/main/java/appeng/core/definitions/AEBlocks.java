@@ -42,9 +42,9 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SlabBlock;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.WallBlock;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.block.state.BlockBehaviour.StateArgumentPredicate;
 import net.minecraft.world.level.material.MapColor;
@@ -103,6 +103,7 @@ import appeng.decorative.solid.CertusQuartzClusterBlock;
 import appeng.decorative.solid.NotSoMysteriousCubeBlock;
 import appeng.decorative.solid.QuartzGlassBlock;
 import appeng.decorative.solid.QuartzLampBlock;
+import appeng.init.InitDispenserBehavior;
 
 /**
  * Internal implementation for the API blocks
@@ -125,10 +126,10 @@ public final class AEBlocks {
     public static final BlockDefinition<BuddingCertusQuartzBlock> FLAWED_BUDDING_QUARTZ = block("Flawed Budding Certus Quartz", AEBlockIds.FLAWED_BUDDING_QUARTZ, p -> new BuddingCertusQuartzBlock(quartzProperties(p).randomTicks()));
     public static final BlockDefinition<BuddingCertusQuartzBlock> CHIPPED_BUDDING_QUARTZ = block("Chipped Budding Certus Quartz", AEBlockIds.CHIPPED_BUDDING_QUARTZ, p -> new BuddingCertusQuartzBlock(quartzProperties(p).randomTicks()));
     public static final BlockDefinition<BuddingCertusQuartzBlock> DAMAGED_BUDDING_QUARTZ = block("Damaged Budding Certus Quartz", AEBlockIds.DAMAGED_BUDDING_QUARTZ, p -> new BuddingCertusQuartzBlock(quartzProperties(p).randomTicks()));
-    public static final BlockDefinition<CertusQuartzClusterBlock> SMALL_QUARTZ_BUD = block("Small Certus Quartz Bud", AEBlockIds.SMALL_QUARTZ_BUD, p -> new CertusQuartzClusterBlock(3, 4, quartzClusterProperties(p).sound(SoundType.SMALL_AMETHYST_BUD).lightLevel(s -> 1)));
-    public static final BlockDefinition<CertusQuartzClusterBlock> MEDIUM_QUARTZ_BUD = block("Medium Certus Quartz Bud", AEBlockIds.MEDIUM_QUARTZ_BUD, p -> new CertusQuartzClusterBlock(4, 3, quartzClusterProperties(p).sound(SoundType.MEDIUM_AMETHYST_BUD).lightLevel(s -> 2)));
-    public static final BlockDefinition<CertusQuartzClusterBlock> LARGE_QUARTZ_BUD = block("Large Certus Quartz Bud", AEBlockIds.LARGE_QUARTZ_BUD, p -> new CertusQuartzClusterBlock(5, 3, quartzClusterProperties(p).sound(SoundType.LARGE_AMETHYST_BUD).lightLevel(s -> 4)));
-    public static final BlockDefinition<CertusQuartzClusterBlock> QUARTZ_CLUSTER = block("Certus Quartz Cluster", AEBlockIds.QUARTZ_CLUSTER, p -> new CertusQuartzClusterBlock(7, 3, quartzClusterProperties(p).sound(SoundType.AMETHYST_CLUSTER).lightLevel(s -> 5)));
+    public static final BlockDefinition<CertusQuartzClusterBlock> SMALL_QUARTZ_BUD = block("Small Certus Quartz Bud", AEBlockIds.SMALL_QUARTZ_BUD, p -> new CertusQuartzClusterBlock(3, 4, quartzClusterProperties(p).sound(BlockSoundSets.SMALL_AMETHYST_BUD).lightLevel(s -> 1)));
+    public static final BlockDefinition<CertusQuartzClusterBlock> MEDIUM_QUARTZ_BUD = block("Medium Certus Quartz Bud", AEBlockIds.MEDIUM_QUARTZ_BUD, p -> new CertusQuartzClusterBlock(4, 3, quartzClusterProperties(p).sound(BlockSoundSets.MEDIUM_AMETHYST_BUD).lightLevel(s -> 2)));
+    public static final BlockDefinition<CertusQuartzClusterBlock> LARGE_QUARTZ_BUD = block("Large Certus Quartz Bud", AEBlockIds.LARGE_QUARTZ_BUD, p -> new CertusQuartzClusterBlock(5, 3, quartzClusterProperties(p).sound(BlockSoundSets.LARGE_AMETHYST_BUD).lightLevel(s -> 4)));
+    public static final BlockDefinition<CertusQuartzClusterBlock> QUARTZ_CLUSTER = block("Certus Quartz Cluster", AEBlockIds.QUARTZ_CLUSTER, p -> new CertusQuartzClusterBlock(7, 3, quartzClusterProperties(p).sound(BlockSoundSets.AMETHYST_CLUSTER).lightLevel(s -> 5)));
 
     public static final BlockDefinition<MatrixFrameBlock> MATRIX_FRAME = block("Matrix Frame", AEBlockIds.MATRIX_FRAME, MatrixFrameBlock::new);
 
@@ -162,7 +163,8 @@ public final class AEBlocks {
     public static final BlockDefinition<WirelessAccessPointBlock> WIRELESS_ACCESS_POINT = block("ME Wireless Access Point", AEBlockIds.WIRELESS_ACCESS_POINT, WirelessAccessPointBlock::new);
     public static final BlockDefinition<ChargerBlock> CHARGER = block("Charger", AEBlockIds.CHARGER, p -> new ChargerBlock(p.lightLevel(_ -> 2)));
 
-    public static final BlockDefinition<TinyTNTBlock> TINY_TNT = block("Tiny TNT", AEBlockIds.TINY_TNT, p -> new TinyTNTBlock(defaultProps(p, MapColor.FIRE, SoundType.GRAVEL).strength(0).noOcclusion().lightLevel(_ -> 2)));
+    public static final BlockDefinition<TinyTNTBlock> TINY_TNT = block("Tiny TNT", AEBlockIds.TINY_TNT, p -> new TinyTNTBlock(defaultProps(p, MapColor.FIRE, BlockSoundSets.GRAVEL).strength(0).noOcclusion().lightLevel(_ -> 2)),
+            (block, props) -> new AEBaseBlockItem(block, props.dispensed(InitDispenserBehavior.TINY_TNT)));
 
     public static final BlockDefinition<QuantumRingBlock> QUANTUM_RING = block("ME Quantum Ring", AEBlockIds.QUANTUM_RING, QuantumRingBlock::new);
     public static final BlockDefinition<QuantumLinkChamberBlock> QUANTUM_LINK = block("ME Quantum Link Chamber", AEBlockIds.QUANTUM_LINK, QuantumLinkChamberBlock::new);
@@ -250,7 +252,7 @@ public final class AEBlocks {
     public static final BlockDefinition<CubeGeneratorBlock> DEBUG_CUBE_GEN = block("Dev.CubeGen", AppEng.makeId("debug_cube_gen"), CubeGeneratorBlock::new);
     public static final BlockDefinition<EnergyGeneratorBlock> DEBUG_ENERGY_GEN = block("Dev.EnergyGen", AppEng.makeId("debug_energy_gen"), EnergyGeneratorBlock::new);
 
-    public static final BlockDefinition<CrankBlock> CRANK = block("Wooden Crank", AEBlockIds.CRANK, p -> new CrankBlock(defaultProps(p, MapColor.WOOD, SoundType.WOOD).isViewBlocking((s, l, p2, aabb) -> false).noCollision()));
+    public static final BlockDefinition<CrankBlock> CRANK = block("Wooden Crank", AEBlockIds.CRANK, p -> new CrankBlock(defaultProps(p, MapColor.WOOD, BlockSoundSets.WOOD).isViewBlocking((s, l, p2, aabb) -> false).noCollision()));
 
     // spotless:on
 
@@ -301,7 +303,7 @@ public final class AEBlocks {
 
     private static Properties quartzClusterProperties(Properties p) {
         return defaultProps(p, MapColor.COLOR_CYAN,
-                SoundType.AMETHYST_CLUSTER).forceSolidOn().strength(1.5f).requiresCorrectToolForDrops();
+                BlockSoundSets.AMETHYST_CLUSTER).forceSolidOn().strength(1.5f).requiresCorrectToolForDrops();
     }
 
     private static Properties skystoneProperties(Properties p) {

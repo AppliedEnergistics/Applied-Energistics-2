@@ -36,7 +36,7 @@ public class ClientReadOnlySlot extends Slot {
     private static final Container EMPTY_INVENTORY = new SimpleContainer(0);
 
     public ClientReadOnlySlot(int xPosition, int yPosition) {
-        super(EMPTY_INVENTORY, 0, xPosition, yPosition);
+        super(EMPTY_INVENTORY, 0, xPosition, yPosition, Section.CONTAINER);
     }
 
     public ClientReadOnlySlot() {

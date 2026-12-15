@@ -44,6 +44,7 @@ import appeng.datagen.providers.tags.FluidTagsProvider;
 import appeng.datagen.providers.tags.ItemTagsProvider;
 import appeng.datagen.providers.tags.PoiTypeTagsProvider;
 import appeng.datagen.providers.tags.VillagerTradeTagsProvider;
+import appeng.init.InitDispenserBehavior;
 import appeng.init.InitVillager;
 import appeng.init.worldgen.InitBiomes;
 import appeng.init.worldgen.InitDimensionTypes;
@@ -64,7 +65,8 @@ public class AE2DataGenerators {
                 .add(Registries.BIOME, InitBiomes::init)
                 .add(Registries.DAMAGE_TYPE, AEDamageTypes::init)
                 .add(Registries.TRADE_SET, InitVillager::bootstrapTradeSets)
-                .add(Registries.VILLAGER_TRADE, InitVillager::bootstrapTrades);
+                .add(Registries.VILLAGER_TRADE, InitVillager::bootstrapTrades)
+                .add(Registries.DISPENSE_BEHAVIOR, InitDispenserBehavior::bootstrap);
 
         // Loot, advancements and recipes
         event.add(Registries.LOOT_TABLE, AE2LootTableProvider.create())
@@ -74,16 +76,14 @@ public class AE2DataGenerators {
 
     @SubscribeEvent
     public static void onGatherData(GatherDataEvent.Client event) {
-        var generator = event.getGenerator();
-        LOCALIZATION.setPackOutput(generator.getPackOutput());
-
         // Tags
-        event.createBlockAndItemTags(BlockTagsProvider::new, ItemTagsProvider::new);
-        event.createProvider(FluidTagsProvider::new);
-        event.createProvider(BiomeTagsProvider::new);
-        event.createProvider(PoiTypeTagsProvider::new);
-        event.createProvider(VillagerTradeTagsProvider::new);
-        event.createProvider((packOutput, registries) -> new DataComponentTypeTagProvider(packOutput, registries,
+        event.addProvider(BlockTagsProvider::new);
+        event.addProvider(ItemTagsProvider::new);
+        event.addProvider(FluidTagsProvider::new);
+        event.addProvider(BiomeTagsProvider::new);
+        event.addProvider(PoiTypeTagsProvider::new);
+        event.addProvider(VillagerTradeTagsProvider::new);
+        event.addProvider((packOutput, registries) -> new DataComponentTypeTagProvider(packOutput, registries,
                 LOCALIZATION));
 
         // Models
@@ -92,15 +92,18 @@ public class AE2DataGenerators {
                 BlockModelProvider::new,
                 DecorationModelProvider::new,
                 ItemModelProvider::new,
-                PartModelProvider::new).create(generator.getPackOutput()));
+                PartModelProvider::new));
 
         // Misc
-        event.createProvider(AE2ParticleDescriptionProvider::new);
+        event.addProvider(AE2ParticleDescriptionProvider::new);
 
         // DataMaps
-        event.createProvider(RaidHeroGiftsProvider::new);
+        event.addProvider(RaidHeroGiftsProvider::new);
 
         // Must run last
-        event.addProvider(LOCALIZATION);
+        event.addProvider(output -> {
+            LOCALIZATION.setPackOutput(output);
+            return LOCALIZATION;
+        });
     }
 }

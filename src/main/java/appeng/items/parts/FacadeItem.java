@@ -36,7 +36,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.RenderShape;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.state.BlockState;
 
 import appeng.api.ids.AEComponents;
@@ -104,10 +104,10 @@ public class FacadeItem extends AEBaseItem implements IFacadeItem {
 
         // Play a placement sound of the underlying block
         BlockState blockState = facade.getBlockState();
-        SoundType soundType = blockState.getSoundType();
-        level.playSound(null, blockPos, soundType.getPlaceSound(), SoundSource.BLOCKS,
-                (soundType.getVolume() + 1.0F) / 2.0F,
-                soundType.getPitch() * 0.8F);
+        BlockSoundSet soundSet = blockState.getSounds(level);
+        soundSet.placeSound().ifPresent(placeSound -> level.playSound(null, blockPos, placeSound, SoundSource.BLOCKS,
+                (soundSet.volume() + 1.0F) / 2.0F,
+                soundSet.pitch() * 0.8F));
 
         host.markForSave();
         host.markForUpdate();

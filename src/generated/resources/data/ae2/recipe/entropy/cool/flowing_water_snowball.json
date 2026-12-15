@@ -2,7 +2,10 @@
   "type": "ae2:entropy",
   "input": {
     "fluid": {
-      "id": "minecraft:flowing_water"
+      "id": "minecraft:water",
+      "properties": {
+        "source": "false"
+      }
     }
   },
   "mode": "cool",

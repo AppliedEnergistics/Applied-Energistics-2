@@ -36,7 +36,7 @@ public class DataComponentTypeTagProvider extends TagsProvider<DataComponentType
 
         Map<DataComponentType<?>, ResourceKey<DataComponentType<?>>> componentKeys = new IdentityHashMap<>();
         for (var entry : AEComponents.DR.getEntries()) {
-            componentKeys.put(entry.get(), entry.getKey());
+            componentKeys.put(entry.get(), entry.key());
         }
 
         addExportedComponentCategory("Filter", AEComponents.EXPORTED_CONFIG_INV);
@@ -51,7 +51,8 @@ public class DataComponentTypeTagProvider extends TagsProvider<DataComponentType
         addExportedComponentCategory("Upgrades", AEComponents.EXPORTED_UPGRADES);
 
         tag(ConventionTags.EXPORTED_SETTINGS).add(
-                BuiltInRegistries.DATA_COMPONENT_TYPE.wrapAsHolder(AEComponents.EXPORTED_SETTINGS_SOURCE).getKey());
+                BuiltInRegistries.DATA_COMPONENT_TYPE.getResourceKey(AEComponents.EXPORTED_SETTINGS_SOURCE)
+                        .orElseThrow());
     }
 
     private void addExportedComponentCategory(String englishCategoryName, DataComponentType<?>... types) {

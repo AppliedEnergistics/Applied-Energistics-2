@@ -11,7 +11,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.material.FlowingFluid;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 
@@ -26,13 +25,13 @@ import mezz.jei.api.recipe.types.IRecipeType;
 import appeng.client.integrations.jei.widgets.View;
 import appeng.client.integrations.jei.widgets.Widget;
 import appeng.client.integrations.jei.widgets.WidgetFactory;
-import appeng.core.AELog;
 import appeng.core.AppEng;
 import appeng.core.definitions.AEItems;
 import appeng.core.localization.ItemModText;
 import appeng.items.tools.powered.EntropyManipulatorItem;
 import appeng.recipes.AERecipeTypes;
 import appeng.recipes.entropy.EntropyRecipe;
+import appeng.recipes.entropy.PropertyValueMatcher;
 
 public class EntropyManipulatorCategory extends ViewBasedCategory<RecipeHolder<EntropyRecipe>> {
     public static final IRecipeType<RecipeHolder<EntropyRecipe>> TYPE = IRecipeType.create(AERecipeTypes.ENTROPY);
@@ -106,7 +105,11 @@ public class EntropyManipulatorCategory extends ViewBasedCategory<RecipeHolder<E
                         .setBackground(slotBackground, -1, -1);
                 var inputFluid = recipe.getInput().fluid().map(EntropyRecipe.FluidInput::fluid).orElse(null);
                 var inputBlock = recipe.getInput().block().map(EntropyRecipe.BlockInput::block).orElse(null);
-                setFluidOrBlockSlot(input, inputBlock, inputFluid);
+                var inputFlowing = recipe.getInput().fluid()
+                        .map(f -> f.properties().get("source"))
+                        .map(m -> m instanceof PropertyValueMatcher.SingleValue(String value) && "false".equals(value))
+                        .orElse(false);
+                setFluidOrBlockSlot(input, inputBlock, inputFluid, inputFlowing);
 
                 int x = centerX + 20;
 
@@ -119,7 +122,7 @@ public class EntropyManipulatorCategory extends ViewBasedCategory<RecipeHolder<E
                     // show the input again, but overlay it with an X.
                     var destroyed = builder.addSlot(RecipeIngredientRole.RENDER_ONLY, x, 15)
                             .setBackground(slotBackground, -1, -1);
-                    setFluidOrBlockSlot(destroyed, inputBlock, inputFluid);
+                    setFluidOrBlockSlot(destroyed, inputBlock, inputFluid, inputFlowing);
                     destroyed.setOverlay(blockDestroyOverlay, 0, 0);
                     destroyed.addRichTooltipCallback((recipeSlotView, tooltip) -> {
                         tooltip.add(ItemModText.CONSUMED.text().withStyle(ChatFormatting.RED, ChatFormatting.BOLD));
@@ -128,7 +131,10 @@ public class EntropyManipulatorCategory extends ViewBasedCategory<RecipeHolder<E
                 } else if (outputBlock != null || outputFluid != null) {
                     var output = builder.addSlot(RecipeIngredientRole.OUTPUT, x, 15)
                             .setBackground(slotBackground, -1, -1);
-                    setFluidOrBlockSlot(output, outputBlock, outputFluid);
+                    var outputFlowing = recipe.getOutput().fluid()
+                            .map(f -> "false".equals(f.properties().get("source")))
+                            .orElse(false);
+                    setFluidOrBlockSlot(output, outputBlock, outputFluid, outputFlowing);
                     x += 18;
                 }
 
@@ -142,25 +148,21 @@ public class EntropyManipulatorCategory extends ViewBasedCategory<RecipeHolder<E
         };
     }
 
-    private void setFluidOrBlockSlot(IRecipeSlotBuilder slot, @Nullable Block block, @Nullable Fluid fluid) {
+    private void setFluidOrBlockSlot(IRecipeSlotBuilder slot, @Nullable Block block, @Nullable Fluid fluid,
+            boolean flowing) {
         if (fluid != null) {
             // The volume does assume BUCKET == BLOCK in terms of volume. But most of the time this should be true.
 
             // On Fabric, we cannot add fluid variants for flowing fluids so rendering would fail.
             // But we need to tell the player that they need to use the manipulator on the *flowing* variant
             // anyway, so this if-block would be needed in any case.
-            if (!fluid.isSource(fluid.defaultFluidState())) {
-                if (fluid instanceof FlowingFluid flowingFluid) {
-                    slot.add(flowingFluid.getSource(), fluidHelper.bucketVolume());
-                } else {
-                    // Don't really know how to get the source :-(
-                    slot.add(fluid, fluidHelper.bucketVolume());
-                    AELog.warn("Don't know how to get the source fluid for %s", fluid);
-                }
+            if (flowing) {
+                // Source and flowing variants of a fluid are the same fluid with different states
+                slot.add(fluid, fluidHelper.bucketVolume());
                 slot.addRichTooltipCallback((recipeSlotView, tooltip) -> {
                     tooltip.getLines().set(
                             0,
-                            Either.left(ItemModText.FLOWING_FLUID_NAME.text(fluid.getFluidType().getDescription())));
+                            Either.left(ItemModText.FLOWING_FLUID_NAME.text(fluid.getDescription())));
                 });
             } else {
                 slot.add(fluid, fluidHelper.bucketVolume());

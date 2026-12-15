@@ -142,7 +142,7 @@ public class FacadeItemModel implements ItemModel {
                                     : quad.direction();
                             var shade = shadeDirection != null ? getShade(shadeDirection) : 1f;
                             qi.setColor(-1);
-                            qi.scaleColor(shade);
+                            qi.scaleBrightness(shade);
                             consumer.putBakedQuad(
                                     pose, quad, qi);
                         }

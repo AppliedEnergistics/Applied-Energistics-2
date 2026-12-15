@@ -59,24 +59,23 @@ final class PlayerRegistryInternal extends SavedData implements IPlayerRegistry 
 
     private static final SavedDataType<PlayerRegistryInternal> TYPE = new SavedDataType<>(
             ID,
-            level -> new PlayerRegistryInternal(level.getServer()),
-            level -> RecordCodecBuilder.create(builder -> builder.group(
+            PlayerRegistryInternal::new,
+            RecordCodecBuilder.create(builder -> builder.group(
                     PLAYER_REGISTRY_DATA_CODEC.fieldOf("players").forGetter(PlayerRegistryInternal::getData))
-                    .apply(builder, data -> new PlayerRegistryInternal(level.getServer(), data))));
+                    .apply(builder, PlayerRegistryInternal::new)));
 
     private final BiMap<UUID, Integer> mapping = HashBiMap.create();
 
-    private final MinecraftServer server;
+    // Saved data types are no longer level-aware, so the server is bound on retrieval in get(MinecraftServer)
+    private MinecraftServer server;
 
     // Caches the highest assigned player id + 1
     private int nextPlayerId = 0;
 
-    private PlayerRegistryInternal(MinecraftServer server) {
-        this.server = server;
+    private PlayerRegistryInternal() {
     }
 
-    private PlayerRegistryInternal(MinecraftServer server, PlayerRegistryData data) {
-        this.server = server;
+    private PlayerRegistryInternal(PlayerRegistryData data) {
         load(data);
     }
 
@@ -96,7 +95,9 @@ final class PlayerRegistryInternal extends SavedData implements IPlayerRegistry 
         if (overworld == null) {
             throw new IllegalStateException("Cannot retrieve player data for a server that has no overworld.");
         }
-        return overworld.getDataStorage().computeIfAbsent(TYPE);
+        var registry = overworld.getDataStorage().computeIfAbsent(TYPE);
+        registry.server = server;
+        return registry;
     }
 
     @Nullable

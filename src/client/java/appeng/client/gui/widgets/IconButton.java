@@ -59,7 +59,10 @@ public abstract class IconButton extends Button implements ITooltip {
     }
 
     @Override
-    public void extractContents(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partial) {
+    public void extractContents(GuiGraphicsExtractor guiGraphics) {
+        int mouseX = guiGraphics.mouseX();
+        int mouseY = guiGraphics.mouseY();
+        float partial = guiGraphics.partialTicks();
 
         if (this.visible) {
             var icon = this.getIcon();

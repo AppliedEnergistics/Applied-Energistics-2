@@ -122,11 +122,14 @@ public class CraftingCPUScreen<T extends CraftingCPUMenu> extends AEBaseScreen<T
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float btn) {
+    public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
+        int mouseX = guiGraphics.mouseX();
+        int mouseY = guiGraphics.mouseY();
+        float btn = guiGraphics.partialTicks();
         this.cancel.active = !getVisualEntries().isEmpty();
         this.suspend.active = this.cancel.active;
 
-        super.extractRenderState(guiGraphics, mouseX, mouseY, btn);
+        super.extractRenderState(guiGraphics);
     }
 
     @Override

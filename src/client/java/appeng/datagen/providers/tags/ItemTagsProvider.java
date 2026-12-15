@@ -22,18 +22,15 @@ import java.util.concurrent.CompletableFuture;
 
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
+import net.minecraft.data.tags.BlockItemTagsProvider;
 import net.minecraft.resources.Identifier;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagEntry;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.common.Tags;
-import net.neoforged.neoforge.common.data.BlockTagCopyingItemTagProvider;
 
 import appeng.api.features.P2PTunnelAttunement;
 import appeng.api.ids.AETags;
@@ -45,10 +42,10 @@ import appeng.core.definitions.AEItems;
 import appeng.core.definitions.AEParts;
 import appeng.datagen.providers.IAE2DataProvider;
 
-public class ItemTagsProvider extends BlockTagCopyingItemTagProvider implements IAE2DataProvider {
-    public ItemTagsProvider(PackOutput packOutput, CompletableFuture<HolderLookup.Provider> registries,
-            CompletableFuture<TagLookup<Block>> blockTagsProvider) {
-        super(packOutput, registries, blockTagsProvider, AppEng.MOD_ID);
+public class ItemTagsProvider extends net.neoforged.neoforge.common.data.ItemTagsProvider
+        implements IAE2DataProvider {
+    public ItemTagsProvider(PackOutput packOutput, CompletableFuture<HolderLookup.Provider> registries) {
+        super(packOutput, registries, AppEng.MOD_ID);
     }
 
     @Override
@@ -247,18 +244,9 @@ public class ItemTagsProvider extends BlockTagCopyingItemTagProvider implements 
         addP2pAttunementTags();
     }
 
-    // Copy the entries AE2 added to certain block tags over to item tags of the same name
-    // Assumes that items or item tags generally have the same name as the block equivalent.
+    // Tags shared between blocks and items
     private void copyBlockTags() {
-        mirrorBlockTag(Tags.Blocks.STORAGE_BLOCKS.location());
-        mirrorBlockTag(Identifier.parse("c:storage_blocks/certus_quartz"));
-        copy(BlockTags.WALLS, ItemTags.WALLS);
-        copy(Tags.Blocks.CHESTS, Tags.Items.CHESTS);
-        copy(ConventionTags.GLASS_BLOCK, ConventionTags.GLASS);
-    }
-
-    private void mirrorBlockTag(Identifier tagName) {
-        copy(TagKey.create(Registries.BLOCK, tagName), TagKey.create(Registries.ITEM, tagName));
+        new AEBlockItemTagsProvider(tagId -> BlockItemTagsProvider.wrapForItems(super.tag(tagId.item()))).run();
     }
 
     private void addP2pAttunementTags() {

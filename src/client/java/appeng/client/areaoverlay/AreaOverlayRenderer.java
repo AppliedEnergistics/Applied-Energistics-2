@@ -214,7 +214,7 @@ public class AreaOverlayRenderer {
                     return;
                 }
                 if (startIsBehindCamera || endIsBehindCamera) {
-                    float t = Mth.clamp((NEAR_PLANE_Z - startZ) / (endZ - startZ), 0f, 1f);
+                    float t = Math.clamp((NEAR_PLANE_Z - startZ) / (endZ - startZ), 0f, 1f);
                     float ix = Mth.lerp(t, x1, x2);
                     float iy = Mth.lerp(t, y1, y2);
                     float iz = Mth.lerp(t, z1, z2);

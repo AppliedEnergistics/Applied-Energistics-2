@@ -19,7 +19,6 @@ import java.util.zip.ZipOutputStream;
 import com.google.common.base.Preconditions;
 import com.google.gson.stream.JsonWriter;
 import com.mojang.brigadier.LiteralMessage;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
@@ -32,6 +31,7 @@ import org.slf4j.LoggerFactory;
 
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.IntegerArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.NbtIo;
 import net.minecraft.nbt.NbtUtils;
@@ -67,7 +67,7 @@ public class GridsCommand implements ISubCommand {
         builder.then(Commands.literal("export").executes(ctx -> {
             exportGrids(ctx.getSource());
             return 1;
-        }).then(Commands.argument("gridSerial", IntegerArgumentType.integer()).executes(context -> {
+        }).then(Commands.argument("gridSerial", IntegerArgument.integer()).executes(context -> {
             var gridSerial = context.getArgument("gridSerial", Integer.class);
 
             // Find the starting grid

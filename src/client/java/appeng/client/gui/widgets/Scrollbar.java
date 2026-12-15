@@ -27,7 +27,6 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.data.AtlasIds;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.Mth;
 
 import appeng.client.Point;
 import appeng.client.gui.ICompositeWidget;
@@ -243,7 +242,7 @@ public class Scrollbar implements IScrollSource, ICompositeWidget {
         // handle height).
         double handleUpperEdgeY = mousePos.getY() - this.displayY - this.dragYOffset;
         double availableHeight = this.height - style.handleHeight();
-        double position = Mth.clamp(handleUpperEdgeY / availableHeight, 0.0, 1.0);
+        double position = Math.clamp(handleUpperEdgeY / availableHeight, 0.0, 1.0);
 
         this.currentScroll = this.minScroll + (int) Math.round(position * this.getRange());
         this.applyRange();

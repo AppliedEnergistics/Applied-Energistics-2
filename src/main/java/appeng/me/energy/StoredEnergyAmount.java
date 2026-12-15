@@ -1,7 +1,5 @@
 package appeng.me.energy;
 
-import net.minecraft.util.Mth;
-
 import appeng.api.networking.events.GridPowerStorageStateChanged;
 
 /**
@@ -90,14 +88,14 @@ public final class StoredEnergyAmount {
         if (amount < MIN_AMOUNT) {
             amount = 0;
         }
-        this.stored = Mth.clamp(amount, 0, maximum);
+        this.stored = Math.clamp(amount, 0, maximum);
 
         sendEvents();
     }
 
     public void setMaximum(double maximum) {
         this.maximum = Math.min(MAX_MAXIMUM, maximum);
-        this.stored = Mth.clamp(this.stored, 0, maximum);
+        this.stored = Math.clamp(this.stored, 0, maximum);
 
         sendEvents();
     }

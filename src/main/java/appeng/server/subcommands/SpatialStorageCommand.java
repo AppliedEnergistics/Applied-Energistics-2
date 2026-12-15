@@ -26,7 +26,6 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.function.UnaryOperator;
 
-import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
@@ -36,6 +35,7 @@ import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.IntegerArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
@@ -81,15 +81,15 @@ public class SpatialStorageCommand implements ISubCommand {
         builder.then(literal("info").executes(ctx -> {
             showPlotInfo(ctx.getSource(), getCurrentPlot(ctx.getSource()));
             return 1;
-        }).then(Commands.argument("plotId", IntegerArgumentType.integer(1)).executes(ctx -> {
-            int plotId = IntegerArgumentType.getInteger(ctx, "plotId");
+        }).then(Commands.argument("plotId", IntegerArgument.integer(1)).executes(ctx -> {
+            int plotId = IntegerArgument.getInteger(ctx, "plotId");
             showPlotInfo(ctx.getSource(), getPlot(plotId));
             return 1;
         })));
 
         // Teleport into the plot
-        builder.then(literal("tp").then(Commands.argument("plotId", IntegerArgumentType.integer(1)).executes(ctx -> {
-            int plotId = IntegerArgumentType.getInteger(ctx, "plotId");
+        builder.then(literal("tp").then(Commands.argument("plotId", IntegerArgument.integer(1)).executes(ctx -> {
+            int plotId = IntegerArgument.getInteger(ctx, "plotId");
             teleportToPlot(ctx.getSource(), plotId);
             return 1;
         })));
@@ -99,16 +99,16 @@ public class SpatialStorageCommand implements ISubCommand {
         builder.then(literal("tpback").executes(ctx -> {
             teleportBack(ctx.getSource());
             return 1;
-        }).then(Commands.argument("plotId", IntegerArgumentType.integer(1)).executes(ctx -> {
-            int plotId = IntegerArgumentType.getInteger(ctx, "plotId");
+        }).then(Commands.argument("plotId", IntegerArgument.integer(1)).executes(ctx -> {
+            int plotId = IntegerArgument.getInteger(ctx, "plotId");
             teleportBack(ctx.getSource(), getPlot(plotId));
             return 1;
         })));
 
         // Creates a storage cell for the given plot id and gives it to the player
         builder.then(
-                literal("givecell").then(Commands.argument("plotId", IntegerArgumentType.integer(1)).executes(ctx -> {
-                    int plotId = IntegerArgumentType.getInteger(ctx, "plotId");
+                literal("givecell").then(Commands.argument("plotId", IntegerArgument.integer(1)).executes(ctx -> {
+                    int plotId = IntegerArgument.getInteger(ctx, "plotId");
                     giveCell(ctx.getSource(), plotId);
                     return 1;
                 })));

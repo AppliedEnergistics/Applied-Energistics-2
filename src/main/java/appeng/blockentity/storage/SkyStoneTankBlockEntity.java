@@ -11,8 +11,8 @@ import net.minecraft.world.level.storage.TagValueInput;
 import net.minecraft.world.level.storage.TagValueOutput;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import net.neoforged.neoforge.fluids.FluidInstance;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
 import net.neoforged.neoforge.transfer.fluid.FluidStacksResourceHandler;
@@ -25,7 +25,7 @@ public class SkyStoneTankBlockEntity extends AEBaseBlockEntity {
     public static final int BUCKET_CAPACITY = 16;
 
     protected FluidStacksResourceHandler tank = new FluidStacksResourceHandler(1,
-            FluidType.BUCKET_VOLUME * BUCKET_CAPACITY) {
+            FluidInstance.BUCKET_VOLUME * BUCKET_CAPACITY) {
         @Override
         protected void onContentsChanged(int index, FluidStack previousContents) {
             SkyStoneTankBlockEntity.this.markForUpdate();
@@ -59,14 +59,14 @@ public class SkyStoneTankBlockEntity extends AEBaseBlockEntity {
 
     protected boolean readFromStream(RegistryFriendlyByteBuf data) {
         boolean ret = super.readFromStream(data);
-        var input = TagValueInput.create(ProblemReporter.DISCARDING, data.registryAccess(), data.readNbt());
+        var input = TagValueInput.create(ProblemReporter.DISCARDING, data.registries(), data.readNbt());
         tank.deserialize(input);
         return ret;
     }
 
     protected void writeToStream(RegistryFriendlyByteBuf data) {
         super.writeToStream(data);
-        var output = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, data.registryAccess());
+        var output = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, data.registries());
         tank.serialize(output);
         data.writeNbt(output.buildResult());
     }

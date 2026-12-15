@@ -76,7 +76,7 @@ public abstract class AEBasePoweredItem extends AEBaseItem implements IAEItemPow
     @Override
     public int getBarWidth(ItemStack stack) {
         double filled = getAECurrentPower(stack) / getAEMaxPower(stack);
-        return Mth.clamp((int) Math.round(filled * 13), 0, 13);
+        return Math.clamp((int) Math.round(filled * 13), 0, 13);
     }
 
     @Override
@@ -142,7 +142,7 @@ public abstract class AEBasePoweredItem extends AEBaseItem implements IAEItemPow
      * multiplier is clamped to [1,100]
      */
     protected final void setAEMaxPowerMultiplier(ItemStack stack, int multiplier) {
-        multiplier = Mth.clamp(multiplier, 1, 100);
+        multiplier = Math.clamp(multiplier, 1, 100);
         setAEMaxPower(stack, multiplier * powerCapacity.getAsDouble());
     }
 

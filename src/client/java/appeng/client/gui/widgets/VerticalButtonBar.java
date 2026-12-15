@@ -23,10 +23,10 @@ import java.util.List;
 import java.util.function.Consumer;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.renderer.Rect2i;
-import net.minecraft.client.renderer.RenderPipelines;
 
 import appeng.client.Point;
 import appeng.client.gui.AEBaseScreen;
@@ -80,7 +80,7 @@ public class VerticalButtonBar implements ICompositeWidget {
 
         // Align the button's right edge with the UI and account for margin
         for (Button button : buttons) {
-            if (!button.visible) {
+            if (!button.isVisible()) {
                 continue;
             }
 
@@ -123,7 +123,7 @@ public class VerticalButtonBar implements ICompositeWidget {
 
     @Override
     public void drawBackgroundLayer(GuiGraphicsExtractor guiGraphics, Rect2i bounds, Point mouse) {
-        guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED,
+        guiGraphics.blitSprite(GuiPipeline.TEXTURED,
                 AppEng.makeId("vertical_buttons_bg"),
                 bounds.getX() + this.bounds.getX() - 2,
                 bounds.getY() + this.bounds.getY() - 1,

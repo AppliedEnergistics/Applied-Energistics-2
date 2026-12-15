@@ -35,7 +35,6 @@ import org.mockito.junit.jupiter.MockitoSettings;
 
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.contents.TranslatableContents;
-import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 
 import appeng.client.gui.MockResourceManager;
 import appeng.client.gui.style.ScreenStyle;
@@ -51,7 +50,8 @@ class InitScreensTest {
 
     @BeforeAll
     static void setUp() {
-        InitScreens.init(new RegisterMenuScreensEvent(new HashMap<>()));
+        InitScreens.init((type, constructor) -> {
+        });
     }
 
     /**

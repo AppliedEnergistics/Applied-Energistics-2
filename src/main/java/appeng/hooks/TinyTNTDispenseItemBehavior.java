@@ -18,19 +18,31 @@
 
 package appeng.hooks;
 
+import com.mojang.serialization.MapCodec;
+
 import net.minecraft.core.Direction;
 import net.minecraft.core.dispenser.BlockSource;
-import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
+import net.minecraft.core.dispenser.DispenseBehavior;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.DispenserBlock;
 
 import appeng.entity.TinyTNTPrimedEntity;
 
-public final class TinyTNTDispenseItemBehavior extends DefaultDispenseItemBehavior {
+public final class TinyTNTDispenseItemBehavior implements DispenseBehavior {
+    public static final TinyTNTDispenseItemBehavior INSTANCE = new TinyTNTDispenseItemBehavior();
+    public static final MapCodec<TinyTNTDispenseItemBehavior> MAP_CODEC = MapCodec.unit(INSTANCE);
+
+    private TinyTNTDispenseItemBehavior() {
+    }
 
     @Override
-    protected ItemStack execute(BlockSource dispenser, ItemStack dispensedItem) {
+    public MapCodec<TinyTNTDispenseItemBehavior> codec() {
+        return MAP_CODEC;
+    }
+
+    @Override
+    public DispenseResult execute(BlockSource dispenser, ItemStack dispensedItem) {
         final Direction Direction = dispenser.state().getValue(DispenserBlock.FACING);
         final Level level = dispenser.level();
         final int i = dispenser.pos().getX() + Direction.getStepX();
@@ -40,6 +52,6 @@ public final class TinyTNTDispenseItemBehavior extends DefaultDispenseItemBehavi
                 null);
         level.addFreshEntity(primedTinyTNTEntity);
         dispensedItem.setCount(dispensedItem.getCount() - 1);
-        return dispensedItem;
+        return DispenseResult.success(dispensedItem);
     }
 }

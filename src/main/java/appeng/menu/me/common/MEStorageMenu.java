@@ -34,6 +34,7 @@ import org.jetbrains.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import net.minecraft.references.BlockItemIds;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.MenuType;
@@ -552,7 +553,7 @@ public class MEStorageMenu extends AEBaseMenu
         // needed for crafting and placement in-world.
         boolean grabbedEmptyBucket = false;
         if (getCarried().isEmpty() && clickedKey instanceof AEFluidKey fluidKey
-                && fluidKey.getFluid().getBucket() != Items.AIR) {
+                && fluidKey.getFluid().getBucket() != BlockItemIds.AIR.item()) {
             // This costs no energy, but who cares...
             if (storage.extract(AEItemKey.of(Items.BUCKET), 1, Actionable.MODULATE, getActionSource()) >= 1) {
                 var bucket = Items.BUCKET.getDefaultInstance();

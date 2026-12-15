@@ -162,7 +162,7 @@ public class CrystalResonanceGeneratorBlock extends AEBaseEntityBlock<CrystalRes
     @Override
     public FluidState getFluidState(BlockState blockState) {
         return blockState.getValue(WATERLOGGED).booleanValue()
-                ? Fluids.WATER.getSource(false)
+                ? Fluids.WATER.getSource()
                 : super.getFluidState(blockState);
     }
 
