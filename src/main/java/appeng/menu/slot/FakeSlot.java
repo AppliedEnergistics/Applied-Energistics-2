@@ -67,6 +67,14 @@ public class FakeSlot extends AppEngSlot {
         return false;
     }
 
+    /**
+     * Filter slots only hold a copy of the configured stack.
+     */
+    @Override
+    public boolean isFake() {
+        return true;
+    }
+
     // Used by item list mod dragging ghost items to determine if this is a valid destination
     public boolean canSetFilterTo(ItemStack stack) {
         return getSlotIndex() < getInventory().size() && getInventory().isItemValid(getSlotIndex(), stack);

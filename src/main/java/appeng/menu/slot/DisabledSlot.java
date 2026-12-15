@@ -38,4 +38,9 @@ public class DisabledSlot extends Slot {
     public boolean mayPickup(Player player) {
         return false;
     }
+
+    @Override
+    public boolean isHighlightable() {
+        return false;
+    }
 }

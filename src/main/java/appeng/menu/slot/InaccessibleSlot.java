@@ -42,6 +42,11 @@ public class InaccessibleSlot extends AppEngSlot {
     }
 
     @Override
+    public boolean isHighlightable() {
+        return false;
+    }
+
+    @Override
     public void setChanged() {
         super.setChanged();
         this.dspStack = ItemStack.EMPTY;

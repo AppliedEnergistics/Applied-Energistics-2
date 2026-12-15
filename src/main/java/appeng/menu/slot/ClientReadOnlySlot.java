@@ -66,4 +66,12 @@ public class ClientReadOnlySlot extends Slot {
     public final boolean mayPickup(Player player) {
         return false;
     }
+
+    /**
+     * The displayed stack is not actually held by this slot.
+     */
+    @Override
+    public boolean isFake() {
+        return true;
+    }
 }

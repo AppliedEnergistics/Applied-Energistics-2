@@ -50,6 +50,16 @@ public class AppEngSlot extends Slot {
     private boolean isDraggable = true;
     private AEBaseMenu menu = null;
     private boolean active = true;
+    /**
+     * Client-side flag set by screens to hide this slot from the current layout.
+     */
+    private boolean hidden;
+    /**
+     * Overrides the slot section passed to the Vanilla constructor. Assigned from the slot semantic when the slot is
+     * added to an {@link AEBaseMenu}.
+     */
+    @Nullable
+    private Section section;
 
     /**
      * Shows an icon from the icon sprite-sheet in the background of this slot.
@@ -156,11 +166,6 @@ public class AppEngSlot extends Slot {
     }
 
     @Override
-    public int getMaxStackSize(ItemStack stack) {
-        return Math.min(this.getMaxStackSize(), stack.getMaxStackSize());
-    }
-
-    @Override
     public boolean mayPickup(Player player) {
         if (containsWrapperItem()) {
             return false;
@@ -184,6 +189,7 @@ public class AppEngSlot extends Slot {
         return GenericStack.isWrapped(getItem());
     }
 
+    @Override
     public boolean isSameInventory(Slot other) {
         return other instanceof AppEngSlot && ((AppEngSlot) other).inventory == this.inventory;
     }
@@ -194,11 +200,43 @@ public class AppEngSlot extends Slot {
 
     @Override
     public boolean isActive() {
-        return this.isSlotEnabled() && active;
+        return this.isSlotEnabled() && active && !hidden;
+    }
+
+    /**
+     * @return The flag set by {@link #setActive}. Unlike {@link #isActive()}, this ignores whether the slot is enabled
+     *         or hidden.
+     */
+    public boolean isActiveFlagSet() {
+        return active;
     }
 
     public void setActive(boolean active) {
         this.active = active;
+    }
+
+    /**
+     * @return True if a screen hid this slot from its current layout.
+     */
+    public boolean isHidden() {
+        return hidden;
+    }
+
+    /**
+     * Hides this slot from the current screen layout. Hidden slots are inactive, so they are neither rendered nor
+     * interactable.
+     */
+    public void setHidden(boolean hidden) {
+        this.hidden = hidden;
+    }
+
+    @Override
+    public Section getSection() {
+        return section != null ? section : super.getSection();
+    }
+
+    public void setSection(Section section) {
+        this.section = section;
     }
 
     public boolean isSlotEnabled() {

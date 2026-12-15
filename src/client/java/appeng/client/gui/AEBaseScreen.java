@@ -204,11 +204,19 @@ public abstract class AEBaseScreen<T extends AEBaseMenu> extends AbstractContain
     }
 
     /**
-     * Our slots are moved after the slot widgets have been created, so we need to keep them in sync.
+     * Our slots are moved after the slot widgets have been created, so we need to keep them in sync. Vanilla only
+     * computes the bounds of {@link SlotGroup}s when they're created, which happens before we position our slots, so
+     * they need to be updated as well.
      */
     private void updateSlotWidgetPositions() {
         for (var widget : slotWidgets.values()) {
             widget.updatePosition(leftPos, topPos);
+        }
+        for (var child : children()) {
+            if (child instanceof SlotGroup slotGroup) {
+                // Re-applies the slot widget x positions (same as ours) and recomputes the group bounds
+                slotGroup.updateX(leftPos);
+            }
         }
     }
 
@@ -256,9 +264,15 @@ public abstract class AEBaseScreen<T extends AEBaseMenu> extends AbstractContain
             return;
         }
 
+        var hidden = hiddenSlots.contains(semantic);
         var slots = menu.getSlots(semantic);
         for (int i = 0; i < slots.size(); i++) {
             Slot slot = slots.get(i);
+
+            // Slots that are part of this screen's layout are visible, even if a previous screen hid them
+            if (slot instanceof AppEngSlot appEngSlot) {
+                appEngSlot.setHidden(hidden);
+            }
 
             // Special case for slots with overridable width/height, which use widget styles instead of
             // semantic based slot positioning
@@ -580,8 +594,9 @@ public abstract class AEBaseScreen<T extends AEBaseMenu> extends AbstractContain
         widgets.drawBackgroundLayer(graphics, getBounds(true), new Point(mouseX - leftPos, mouseY - topPos));
 
         for (Slot slot : this.getInventorySlots()) {
-            if (slot instanceof IOptionalSlot) {
-                drawOptionalSlotBackground(graphics, (IOptionalSlot) slot, false);
+            if (slot instanceof IOptionalSlot optionalSlot
+                    && !(slot instanceof AppEngSlot appEngSlot && appEngSlot.isHidden())) {
+                drawOptionalSlotBackground(graphics, optionalSlot, false);
             }
         }
 
@@ -830,11 +845,11 @@ public abstract class AEBaseScreen<T extends AEBaseMenu> extends AbstractContain
     }
 
     /**
-     * Vanilla groups slot widgets into {@link SlotGroup}s, whose bounds are the bounding box of all slots in the group
-     * and are only computed once. Since we move slots around (and hide them far off-screen), these bounds can cover
-     * large parts of the screen, including other widgets such as buttons. Because only the first child under the mouse
-     * receives clicks, this would make those widgets unclickable. Only consider a slot group to be under the mouse if
-     * one of its slots actually is.
+     * Vanilla groups slot widgets into {@link SlotGroup}s by {@link Slot.Section}, whose bounds are the bounding box of
+     * all slots in the group. Our layouts frequently place buttons and other widgets between slots of the same section,
+     * and non-AE slots are still hidden by moving them far off-screen. In both cases, the group bounds cover other
+     * widgets, and since only the first child under the mouse receives clicks, those widgets would become unclickable.
+     * Only consider a slot group to be under the mouse if one of its slots actually is.
      */
     @Override
     public Optional<GuiEventListener> getChildAt(double mouseX, double mouseY) {
@@ -1037,15 +1052,26 @@ public abstract class AEBaseScreen<T extends AEBaseMenu> extends AbstractContain
     public final void setSlotsHidden(SlotSemantic semantic, boolean hidden) {
         if (hidden) {
             if (hiddenSlots.add(semantic)) {
-                // This isn't the greatest tactic but allows us to do this for every slot-type.
-                // This approach has been used to hide slots since 1.7
                 for (Slot slot : menu.getSlots(semantic)) {
-                    slot.x = HIDDEN_SLOT_POS.getX();
-                    slot.y = HIDDEN_SLOT_POS.getY();
+                    hideSlot(slot);
                 }
             }
-        } else if (hiddenSlots.remove(semantic) && style != null) {
+        } else if (hiddenSlots.remove(semantic)) {
             positionSlots();
+        }
+    }
+
+    /**
+     * Hides a slot from this screen's layout. Our own slots are deactivated, which Vanilla respects for rendering,
+     * hovering, keyboard navigation and narration. Other slots (i.e. the player inventory) can't be deactivated and are
+     * moved off-screen instead.
+     */
+    private static void hideSlot(Slot slot) {
+        if (slot instanceof AppEngSlot appEngSlot) {
+            appEngSlot.setHidden(true);
+        } else {
+            slot.x = HIDDEN_SLOT_POS.getX();
+            slot.y = HIDDEN_SLOT_POS.getY();
         }
     }
 
@@ -1096,40 +1122,9 @@ public abstract class AEBaseScreen<T extends AEBaseMenu> extends AbstractContain
     }
 
     public static boolean isSameInventory(Slot a, Slot b) {
-        if (a instanceof AppEngSlot appEngSlotA && b instanceof AppEngSlot appEngSlotB) {
-            return appEngSlotA.container == appEngSlotB.container;
-        }
-        return a.container == b.container;
-    }
-
-    /**
-     * Renders a highlight for the given slot to indicate the mouse is currently hovering over it.
-     */
-    // TODO 1.21.8 Unused
-    protected void renderSlotHighlight(GuiGraphicsExtractor guiGraphics, Slot slot, int mouseX, int mouseY,
-            float partialTick) {
-        if (!slot.isHighlightable()) {
-            return;
-        }
-
-        int x = slot.x;
-        int y = slot.y;
-        int w, h;
-        if (slot instanceof ResizableSlot resizableSlot) {
-            w = resizableSlot.getWidth();
-            h = resizableSlot.getHeight();
-        } else {
-            w = 16;
-            h = 16;
-        }
-
-        // Same as the Vanilla method, just with dynamic width and height
-        // Added a custom slot highlight effect - RID
-        guiGraphics.horizontalLine(x, x + w, y - 1, 0xFFdaffff);
-        guiGraphics.horizontalLine(x - 1, x + w, y + h, 0xFFdaffff);
-        guiGraphics.verticalLine(x - 1, y - 2, y + h, 0xFFdaffff);
-        guiGraphics.verticalLine(x + w, y - 2, y + h, 0xFFdaffff);
-        guiGraphics.fillGradient(x, y, x + w, y + h, 0x669cd3ff, 0x669cd3ff);
+        // AppEngSlot overrides this to compare the actual backing inventory, since all of them share the same
+        // empty dummy container
+        return a.isSameInventory(b);
     }
 
     public final void switchToScreen(AEBaseScreen<?> screen) {
@@ -1137,8 +1132,7 @@ public abstract class AEBaseScreen<T extends AEBaseMenu> extends AbstractContain
         for (var slot : menu.slots) {
             savedSlotInfos.add(new SavedSlotInfo(slot));
             // Hide all slots and give the sub-screen a chance to reposition whatever slots it wants
-            slot.x = HIDDEN_SLOT_POS.getX();
-            slot.y = HIDDEN_SLOT_POS.getY();
+            hideSlot(slot);
         }
 
         minecraft.gui.screen = null;
@@ -1159,14 +1153,19 @@ public abstract class AEBaseScreen<T extends AEBaseMenu> extends AbstractContain
     protected <P extends AEBaseScreen<T>> void onReturnFromSubScreen(AESubScreen<T, P> subScreen) {
     }
 
-    record SavedSlotInfo(Slot slot, boolean active, int x, int y) {
+    record SavedSlotInfo(Slot slot, boolean active, boolean hidden, int x, int y) {
         public SavedSlotInfo(Slot slot) {
-            this(slot, slot.isActive(), slot.x, slot.y);
+            this(slot,
+                    !(slot instanceof AppEngSlot appEngSlot) || appEngSlot.isActiveFlagSet(),
+                    slot instanceof AppEngSlot appEngSlot && appEngSlot.isHidden(),
+                    slot.x,
+                    slot.y);
         }
 
         public void restore() {
             if (slot instanceof AppEngSlot appEngSlot) {
                 appEngSlot.setActive(active);
+                appEngSlot.setHidden(hidden);
             }
             slot.x = x;
             slot.y = y;

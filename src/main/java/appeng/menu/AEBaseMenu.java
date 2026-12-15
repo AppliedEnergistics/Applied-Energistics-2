@@ -237,6 +237,7 @@ public abstract class AEBaseMenu extends AbstractContainerMenu {
     }
 
     protected Slot addSlot(Slot slot, SlotSemantic semantic) {
+        applySlotSection(slot, semantic);
         slot = this.addSlot(slot);
 
         Preconditions.checkState(!semanticBySlot.containsKey(slot));
@@ -263,10 +264,20 @@ public abstract class AEBaseMenu extends AbstractContainerMenu {
         slots.add(slot);
 
         if (semantic != null) {
+            applySlotSection(slot, semantic);
             semanticBySlot.put(slot, semantic);
             slotsBySemantic.put(semantic, slot);
         }
         return slot;
+    }
+
+    /**
+     * Vanilla groups slots in a screen by their {@link Slot.Section}. Our slots get theirs from their semantic.
+     */
+    private static void applySlotSection(Slot slot, SlotSemantic semantic) {
+        if (slot instanceof AppEngSlot appEngSlot) {
+            appEngSlot.setSection(semantic.section());
+        }
     }
 
     public void removeClientSideSlot(Slot slot) {
