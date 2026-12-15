@@ -1211,4 +1211,6 @@ public abstract class AEBaseScreen<T extends AEBaseMenu> extends AbstractContain
             var itemId = BuiltInRegistries.ITEM.getKey(item);
             return itemIndex.get(itemId);
         }
- 
+        return null;
+    }
+}
