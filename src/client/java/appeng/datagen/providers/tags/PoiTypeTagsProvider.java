@@ -6,13 +6,12 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.tags.PoiTypeTags;
 
-import appeng.core.AppEng;
 import appeng.datagen.providers.IAE2DataProvider;
 import appeng.init.InitVillager;
 
 public class PoiTypeTagsProvider extends net.minecraft.data.tags.PoiTypeTagsProvider implements IAE2DataProvider {
     public PoiTypeTagsProvider(PackOutput packOutput, CompletableFuture<HolderLookup.Provider> registries) {
-        super(packOutput, registries, AppEng.MOD_ID);
+        super(packOutput, registries);
     }
 
     @Override

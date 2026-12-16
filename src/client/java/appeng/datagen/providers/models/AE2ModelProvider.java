@@ -30,9 +30,9 @@ public final class AE2ModelProvider extends ModelProvider implements IAE2DataPro
     @Nullable
     private PartModelCollector partModelCollector;
 
-    public static Factory<DataProvider> create(String modId, ModelSubProviderFactory... subProviders) {
+    public static Factory<DataProvider> create(ModelSubProviderFactory... subProviders) {
         var subProviderList = List.of(subProviders);
-        return output -> new AE2ModelProvider(output, modId, subProviderList);
+        return output -> new AE2ModelProvider(output, subProviderList);
     }
 
     // This matches the super-class constructor of ModelSubProvider
@@ -44,8 +44,8 @@ public final class AE2ModelProvider extends ModelProvider implements IAE2DataPro
 
     private final List<ModelSubProviderFactory> subProviders;
 
-    public AE2ModelProvider(PackOutput packOutput, String modid, List<ModelSubProviderFactory> subProviders) {
-        super(packOutput, modid);
+    public AE2ModelProvider(PackOutput packOutput, List<ModelSubProviderFactory> subProviders) {
+        super(packOutput);
         this.subProviders = subProviders;
         this.partModelOutput = packOutput.createPathProvider(PackOutput.Target.RESOURCE_PACK, "ae2/parts");
     }

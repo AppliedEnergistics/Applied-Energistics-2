@@ -9,12 +9,11 @@ import net.minecraft.data.tags.TagsProvider;
 import net.minecraft.world.item.trading.VillagerTrade;
 
 import appeng.api.ids.AETags;
-import appeng.core.AppEng;
 import appeng.init.InitVillager;
 
 public class VillagerTradeTagsProvider extends TagsProvider<VillagerTrade> {
     public VillagerTradeTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-        super(output, Registries.VILLAGER_TRADE, lookupProvider, AppEng.MOD_ID);
+        super(output, Registries.VILLAGER_TRADE, lookupProvider);
     }
 
     @Override

@@ -35,7 +35,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 
 import appeng.api.ids.AETags;
-import appeng.core.AppEng;
 import appeng.core.ConventionTags;
 import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.BlockDefinition;
@@ -43,7 +42,7 @@ import appeng.datagen.providers.IAE2DataProvider;
 
 public class BlockTagsProvider extends TagsProvider<Block> implements IAE2DataProvider {
     public BlockTagsProvider(PackOutput packOutput, CompletableFuture<HolderLookup.Provider> registries) {
-        super(packOutput, Registries.BLOCK, registries, AppEng.MOD_ID);
+        super(packOutput, Registries.BLOCK, registries);
     }
 
     @Override
