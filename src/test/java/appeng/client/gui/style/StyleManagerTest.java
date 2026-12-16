@@ -21,8 +21,15 @@ package appeng.client.gui.style;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Objects;
 
+import javax.imageio.ImageIO;
+
+import org.jetbrains.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 import org.mockito.Captor;
@@ -31,6 +38,7 @@ import org.mockito.quality.Strictness;
 
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.PreparableReloadListener;
+import net.minecraft.server.packs.resources.ResourceManager;
 
 import appeng.client.gui.MockResourceManager;
 import appeng.core.AppEng;
@@ -114,33 +122,64 @@ class StyleManagerTest {
     }
 
     /**
-     * Ensure that every UI texture has a dark variant, so new textures are not forgotten.
+     * Dark variants of UI textures and sprites are optional, since the light variant is used if no dark variant exists.
+     * Ensure that dark variants belong to an existing light variant, and that they are not just a copy of it.
      */
     @Test
-    void testAllGuiTexturesHaveDarkVariant() {
+    void testDarkVariantsDifferFromLightVariants() throws IOException {
         var resourceManager = MockResourceManager.create();
 
-        var lightTextures = resourceManager.listResources("textures/guis",
-                id -> id.getNamespace().equals(AppEng.MOD_ID) && isLightTexture(id)).keySet();
-        assertThat(lightTextures).isNotEmpty();
-        for (var texture : lightTextures) {
-            var darkTexture = Theme.getDarkTexture(texture);
-            assertThat(resourceManager.getResource(darkTexture)).as(darkTexture.toString()).isPresent();
+        var darkTextures = new ArrayList<Identifier>();
+        for (var folder : List.of("textures/guis", "textures/gui/sprites")) {
+            darkTextures.addAll(resourceManager.listResources(folder,
+                    id -> id.getNamespace().equals(AppEng.MOD_ID) && isDarkTexture(id)).keySet());
         }
+        assertThat(darkTextures).isNotEmpty();
 
-        var lightSprites = resourceManager.listResources("textures/gui/sprites",
-                id -> id.getNamespace().equals(AppEng.MOD_ID) && isLightTexture(id)
-                        && !id.getPath().startsWith("textures/gui/sprites/guide/"))
-                .keySet();
-        assertThat(lightSprites).isNotEmpty();
-        for (var sprite : lightSprites) {
-            var darkSprite = Theme.getDarkTexture(sprite);
-            assertThat(resourceManager.getResource(darkSprite)).as(darkSprite.toString()).isPresent();
+        for (var darkTexture : darkTextures) {
+            var lightTexture = darkTexture
+                    .withPath(darkTexture.getPath().replace(Theme.DARK_MODE_SUFFIX + ".png", ".png"));
+            var lightResource = resourceManager.getResource(lightTexture);
+            assertThat(lightResource).as(lightTexture.toString()).isPresent();
+
+            var samePixels = Arrays.equals(readPixels(resourceManager, lightTexture),
+                    readPixels(resourceManager, darkTexture));
+            var sameMetadata = Objects.equals(readText(resourceManager, lightTexture.withSuffix(".mcmeta")),
+                    readText(resourceManager, darkTexture.withSuffix(".mcmeta")));
+            assertThat(samePixels && sameMetadata)
+                    .as("%s is identical to %s and should be removed", darkTexture, lightTexture)
+                    .isFalse();
         }
     }
 
-    private static boolean isLightTexture(Identifier id) {
-        return id.getPath().endsWith(".png") && !id.getPath().endsWith(Theme.DARK_MODE_SUFFIX + ".png");
+    private static boolean isDarkTexture(Identifier id) {
+        return id.getPath().endsWith(Theme.DARK_MODE_SUFFIX + ".png");
+    }
+
+    private static int[] readPixels(ResourceManager resourceManager, Identifier id) throws IOException {
+        try (var in = resourceManager.open(id)) {
+            var image = ImageIO.read(in);
+            var pixels = image.getRGB(0, 0, image.getWidth(), image.getHeight(), null, 0, image.getWidth());
+            var result = new int[pixels.length + 2];
+            result[0] = image.getWidth();
+            result[1] = image.getHeight();
+            for (int i = 0; i < pixels.length; i++) {
+                // Treat all fully transparent pixels as equal, regardless of their color channels
+                result[i + 2] = (pixels[i] >>> 24) == 0 ? 0 : pixels[i];
+            }
+            return result;
+        }
+    }
+
+    @Nullable
+    private static String readText(ResourceManager resourceManager, Identifier id) throws IOException {
+        var resource = resourceManager.getResource(id);
+        if (resource.isEmpty()) {
+            return null;
+        }
+        try (var in = resource.get().open()) {
+            return new String(in.readAllBytes(), StandardCharsets.UTF_8).strip();
+        }
     }
 
     /**
