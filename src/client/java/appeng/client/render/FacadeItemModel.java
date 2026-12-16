@@ -46,6 +46,7 @@ import net.minecraft.client.resources.model.geometry.BakedQuad;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.ARGB;
 import net.minecraft.world.entity.ItemOwner;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
@@ -141,8 +142,9 @@ public class FacadeItemModel implements ItemModel {
                                     ? quad.materialInfo().shadeDirectionOverride()
                                     : quad.direction();
                             var shade = shadeDirection != null ? getShade(shadeDirection) : 1f;
-                            qi.setColor(-1);
-                            qi.scaleBrightness(shade);
+                            // Brightness is separate from color since 26.4 and must be reset per quad,
+                            // otherwise the shade accumulates across quads.
+                            qi.setBrightness((short) ARGB.as8BitChannel(shade));
                             consumer.putBakedQuad(
                                     pose, quad, qi);
                         }
