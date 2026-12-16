@@ -88,7 +88,6 @@ public class AE2DataGenerators {
 
         // Models
         event.addProvider(AE2ModelProvider.create(
-                AppEng.MOD_ID,
                 BlockModelProvider::new,
                 DecorationModelProvider::new,
                 ItemModelProvider::new,

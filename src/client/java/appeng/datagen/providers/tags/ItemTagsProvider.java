@@ -35,7 +35,6 @@ import net.neoforged.neoforge.common.Tags;
 import appeng.api.features.P2PTunnelAttunement;
 import appeng.api.ids.AETags;
 import appeng.api.util.AEColor;
-import appeng.core.AppEng;
 import appeng.core.ConventionTags;
 import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.AEItems;
@@ -45,7 +44,7 @@ import appeng.datagen.providers.IAE2DataProvider;
 public class ItemTagsProvider extends net.neoforged.neoforge.common.data.ItemTagsProvider
         implements IAE2DataProvider {
     public ItemTagsProvider(PackOutput packOutput, CompletableFuture<HolderLookup.Provider> registries) {
-        super(packOutput, registries, AppEng.MOD_ID);
+        super(packOutput, registries);
     }
 
     @Override

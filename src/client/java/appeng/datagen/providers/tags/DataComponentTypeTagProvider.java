@@ -14,7 +14,6 @@ import net.minecraft.data.tags.TagsProvider;
 import net.minecraft.resources.ResourceKey;
 
 import appeng.api.ids.AEComponents;
-import appeng.core.AppEng;
 import appeng.core.ConventionTags;
 import appeng.datagen.providers.localization.LocalizationProvider;
 import appeng.items.tools.MemoryCardItem;
@@ -25,7 +24,7 @@ public class DataComponentTypeTagProvider extends TagsProvider<DataComponentType
     public DataComponentTypeTagProvider(PackOutput output,
             CompletableFuture<HolderLookup.Provider> registries,
             LocalizationProvider localization) {
-        super(output, Registries.DATA_COMPONENT_TYPE, registries, AppEng.MOD_ID);
+        super(output, Registries.DATA_COMPONENT_TYPE, registries);
         this.localization = localization;
     }
 

@@ -25,14 +25,13 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.tags.TagEntry;
 
-import appeng.core.AppEng;
 import appeng.datagen.providers.IAE2DataProvider;
 import appeng.spatial.SpatialStorageDimensionIds;
 import appeng.worldgen.meteorite.MeteoriteStructure;
 
 public class BiomeTagsProvider extends net.minecraft.data.tags.BiomeTagsProvider implements IAE2DataProvider {
     public BiomeTagsProvider(PackOutput packOutput, CompletableFuture<HolderLookup.Provider> registries) {
-        super(packOutput, registries, AppEng.MOD_ID);
+        super(packOutput, registries);
     }
 
     @Override
