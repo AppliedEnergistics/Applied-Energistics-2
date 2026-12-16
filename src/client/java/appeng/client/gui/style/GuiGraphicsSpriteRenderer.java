@@ -22,8 +22,8 @@ import org.joml.Matrix3x2f;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.render.TextureSetup;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.state.gui.BlitRenderState;
 import net.minecraft.client.renderer.state.gui.TiledBlitRenderState;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
@@ -71,12 +71,12 @@ final class GuiGraphicsSpriteRenderer implements SpriteRenderer {
         var v1 = atlasSprite.getV((srcY + srcHeight) / (float) info.height());
 
         var texture = Minecraft.getInstance().getTextureManager().getTexture(atlasSprite.atlasLocation());
-        var textureSetup = TextureSetup.singleTexture(texture.getTextureView(), texture.getSampler());
+        var textureSetup = TextureSetup.singleTexture(texture.textureView(), texture.sampler());
         var pose = new Matrix3x2f(guiGraphics.pose());
 
         if (tile && (width > srcWidth || height > srcHeight)) {
             guiGraphics.submitGuiElementRenderState(new TiledBlitRenderState(
-                    RenderPipelines.GUI_TEXTURED,
+                    GuiPipeline.TEXTURED,
                     textureSetup,
                     pose,
                     srcWidth, srcHeight,
@@ -91,7 +91,7 @@ final class GuiGraphicsSpriteRenderer implements SpriteRenderer {
                 v1 = atlasSprite.getV((srcY + Math.min(height, srcHeight)) / (float) info.height());
             }
             guiGraphics.submitGuiElementRenderState(new BlitRenderState(
-                    RenderPipelines.GUI_TEXTURED,
+                    GuiPipeline.TEXTURED,
                     textureSetup,
                     pose,
                     x, y, x + width, y + height,
@@ -104,7 +104,7 @@ final class GuiGraphicsSpriteRenderer implements SpriteRenderer {
     @Override
     public void blitSprite(Identifier sprite, int x, int y, int width, int height, int color) {
         if (width > 0 && height > 0) {
-            guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, Theme.resolveGuiSprite(sprite), x, y, width, height,
+            guiGraphics.blitSprite(GuiPipeline.TEXTURED, Theme.resolveGuiSprite(sprite), x, y, width, height,
                     color);
         }
     }
