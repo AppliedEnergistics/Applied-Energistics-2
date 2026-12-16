@@ -2,24 +2,28 @@ package appeng.client.integrations.itemlists;
 
 import com.mojang.blaze3d.platform.Lighting;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.QuadInstance;
 
 import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix3x2f;
 import org.joml.Quaternionf;
+import org.joml.Vector3f;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.render.pip.PictureInPictureRenderer;
+import net.minecraft.client.model.geom.builders.UVPair;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.block.FluidRenderer;
 import net.minecraft.client.renderer.block.MovingBlockRenderState;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.gui.pip.PictureInPictureRenderState;
+import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.TextureAtlas;
+import net.minecraft.client.resources.model.geometry.BakedQuad;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.material.Fluid;
@@ -62,13 +66,21 @@ public class FluidBlockPictureInPictureRenderer
                     blockAndTintGetter,
                     BlockPos.ZERO,
                     (layer, x, y, z, quad, tintColor, brightness, lightCoords) -> {
+                        // Fluid quads have no material info, so VertexConsumer.putBakedQuad can't be used.
                         var quadPose = pose.copy();
                         quadPose.translate(x, y, z);
-                        var instance = new QuadInstance();
-                        instance.setColor(tintColor);
-                        instance.setBrightness((short) brightness);
-                        instance.setLightCoords(lightCoords);
-                        buffer.putBakedQuad(quadPose, quad, instance);
+                        var matrix = quadPose.pose();
+                        var normal = quadPose.transformNormal(quad.direction().getUnitVec3f(), new Vector3f());
+                        var color = ARGB.scaleRGB(tintColor, brightness);
+                        var pos = new Vector3f();
+                        for (int vertex = 0; vertex < BakedQuad.VERTEX_COUNT; vertex++) {
+                            matrix.transformPosition(quad.position(vertex), pos);
+                            long packedUv = quad.packedUV(vertex);
+                            buffer.addVertex(pos.x(), pos.y(), pos.z(), color,
+                                    UVPair.unpackU(packedUv), UVPair.unpackV(packedUv),
+                                    OverlayTexture.NO_OVERLAY, lightCoords,
+                                    normal.x(), normal.y(), normal.z());
+                        }
                     },
                     fluidState.createLegacyBlock(), fluidState);
         });
