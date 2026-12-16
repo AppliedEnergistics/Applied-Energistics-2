@@ -32,10 +32,13 @@ import appeng.menu.slot.ResizableSlot;
  * and leaves tooltip handling to the screen, since our screens have custom tooltips for many slot types.
  */
 public class AESlotWidget extends SlotWidget {
+    public static final Identifier SLOT_HIGHLIGHT_BACK_SPRITE = SlotWidget.SLOT_HIGHLIGHT_BACK_SPRITE;
+    public static final Identifier SLOT_HIGHLIGHT_FRONT_SPRITE = SlotWidget.SLOT_HIGHLIGHT_FRONT_SPRITE;
+
     private final AEBaseScreen<?> screen;
 
     public AESlotWidget(AEBaseScreen<?> screen, Slot slot, Minecraft minecraft, int containerWidth, int leftPos,
-                        int topPos) {
+            int topPos) {
         super(slot, minecraft, containerWidth, leftPos, topPos, SlotWidget.defaultTooltip(minecraft));
         this.screen = screen;
         updatePosition(leftPos, topPos);
@@ -68,7 +71,12 @@ public class AESlotWidget extends SlotWidget {
     }
 
     @Override
-    public void extractSlotHighlight(GuiGraphicsExtractor graphics, Identifier highlightSprite) {
+    protected void extractSlotHighlight(GuiGraphicsExtractor graphics, Identifier highlightSprite) {
+        extractSlotHighlight(graphics, highlightSprite, false);
+    }
+
+    public void extractSlotHighlight(GuiGraphicsExtractor graphics, Identifier highlightSprite,
+            boolean relativeToScreen) {
         boolean keyboardFocused = this.isFocused() && this.minecraft.getLastInputType().isKeyboard();
         if (!keyboardFocused && !this.isHovered()) {
             return;
@@ -78,8 +86,13 @@ public class AESlotWidget extends SlotWidget {
             return;
         }
 
-        int x = slot().x + screen.getGuiLeft();
-        int y = slot().y + screen.getGuiTop();
+        int x = slot().x;
+        int y = slot().y;
+        if (!relativeToScreen) {
+            x += screen.getGuiLeft();
+            y += screen.getGuiTop();
+        }
+
         int w, h;
         if (slot() instanceof ResizableSlot resizableSlot) {
             w = resizableSlot.getWidth();

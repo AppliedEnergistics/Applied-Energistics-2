@@ -627,6 +627,7 @@ public class MEStorageScreen<C extends MEStorageMenu>
         if (s instanceof RepoSlot repoSlot) {
             if (this.menu.getLinkStatus().connected()) {
                 GridInventoryEntry entry = repoSlot.getEntry();
+                slotWidget.extractSlotHighlight(guiGraphics, AESlotWidget.SLOT_HIGHLIGHT_BACK_SPRITE, true);
                 if (entry != null) {
                     try {
                         appeng.client.api.AEKeyRendering.drawInGui(
@@ -655,6 +656,7 @@ public class MEStorageScreen<C extends MEStorageMenu>
                         }
                     }
                 }
+                slotWidget.extractSlotHighlight(guiGraphics, AESlotWidget.SLOT_HIGHLIGHT_FRONT_SPRITE, true);
             }
 
             return;
