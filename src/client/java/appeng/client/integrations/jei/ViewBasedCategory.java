@@ -89,9 +89,7 @@ public abstract class ViewBasedCategory<T> implements IRecipeCategory<T> {
     }
 
     protected final IDrawable getIconDrawable(Icon icon) {
-        return guiHelper.drawableBuilder(Icon.TEXTURE, icon.x, icon.y, icon.width, icon.height)
-                .setTextureSize(Icon.TEXTURE_WIDTH, Icon.TEXTURE_HEIGHT)
-                .build();
+        return new IconDrawable(icon);
     }
 
     private List<Widget> getWidgets(CachedView cachedView) {

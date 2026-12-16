@@ -8,15 +8,16 @@ import appeng.client.gui.style.Blitter;
 import appeng.util.Icon;
 
 /**
- * Creates {@link IDrawable} from {@link Icon}
+ * Creates {@link IDrawable} from {@link Icon}. The sprite is resolved when it is drawn, since JEI creates drawables
+ * before the GUI atlas is loaded, and the UI theme can change at any time.
  */
 final class IconDrawable implements IDrawable {
-    private final Blitter blitter;
+    private final Icon icon;
     private final int x;
     private final int y;
 
     IconDrawable(Icon icon, int x, int y) {
-        this.blitter = Blitter.icon(icon);
+        this.icon = icon;
         this.x = x;
         this.y = y;
     }
@@ -27,16 +28,16 @@ final class IconDrawable implements IDrawable {
 
     @Override
     public int getWidth() {
-        return blitter.getSrcWidth();
+        return Blitter.icon(icon).getSrcWidth();
     }
 
     @Override
     public int getHeight() {
-        return blitter.getSrcHeight();
+        return Blitter.icon(icon).getSrcHeight();
     }
 
     @Override
     public void draw(GuiGraphicsExtractor guiGraphics, int xOffset, int yOffset) {
-        blitter.dest(x + xOffset, y + yOffset).blit(guiGraphics);
+        Blitter.icon(icon).dest(x + xOffset, y + yOffset).blit(guiGraphics);
     }
 }

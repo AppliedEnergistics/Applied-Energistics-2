@@ -140,9 +140,12 @@ public final class Blitter {
         return sprite(sprite);
     }
 
+    /**
+     * Creates a blitter for the GUI sprite of the given icon, resolved for the current UI theme. Since the theme and
+     * the GUI atlas can change at any time, do not store the result.
+     */
     public static Blitter icon(Icon icon) {
-        return Blitter.texture(Icon.TEXTURE, Icon.TEXTURE_WIDTH, Icon.TEXTURE_HEIGHT)
-                .src(icon.x, icon.y, icon.width, icon.height);
+        return guiSprite(icon.getSprite());
     }
 
     public Blitter copy() {
