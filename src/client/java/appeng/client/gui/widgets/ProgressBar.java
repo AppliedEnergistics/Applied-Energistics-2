@@ -33,7 +33,7 @@ import net.minecraft.data.AtlasIds;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
-import appeng.client.gui.style.SpriteRenderer;
+import appeng.client.gui.style.GuiSprites;
 import appeng.core.AppEng;
 import appeng.core.localization.GuiText;
 import appeng.menu.interfaces.IProgressProvider;
@@ -102,8 +102,7 @@ public class ProgressBar extends AbstractWidget implements ITooltip {
                 srcW -= diff;
             }
 
-            SpriteRenderer.of(guiGraphics).blitRegion(sprite, srcX, srcY, srcW, srcH, destX, destY, srcW, srcH, false,
-                    -1);
+            GuiSprites.blitRegion(guiGraphics, sprite, srcX, srcY, srcW, srcH, destX, destY, -1);
         }
     }
 

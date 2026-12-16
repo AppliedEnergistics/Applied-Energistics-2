@@ -8,7 +8,7 @@ import net.minecraft.resources.Identifier;
 import appeng.api.config.ActionItems;
 import appeng.client.Point;
 import appeng.client.gui.WidgetContainer;
-import appeng.client.gui.style.SpriteRenderer;
+import appeng.client.gui.style.GuiSprites;
 import appeng.client.gui.widgets.ActionButton;
 import appeng.client.gui.widgets.Scrollbar;
 import appeng.core.AppEng;
@@ -72,7 +72,7 @@ public class ProcessingEncodingPanel extends EncodingModePanel {
 
     @Override
     public void drawBackgroundLayer(GuiGraphicsExtractor guiGraphics, Rect2i bounds, Point mouse) {
-        SpriteRenderer.of(guiGraphics).blitSprite(BG, bounds.getX() + 8, bounds.getY() + bounds.getHeight() - 165, -1);
+        GuiSprites.blit(guiGraphics, BG, bounds.getX() + 8, bounds.getY() + bounds.getHeight() - 165, -1);
     }
 
     @Override

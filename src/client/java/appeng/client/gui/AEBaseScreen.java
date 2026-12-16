@@ -87,7 +87,6 @@ import appeng.client.gui.style.PaletteColor;
 import appeng.client.gui.style.ScreenStyle;
 import appeng.client.gui.style.SlotBackgroundRenderer;
 import appeng.client.gui.style.SlotPosition;
-import appeng.client.gui.style.SpriteRenderer;
 import appeng.client.gui.style.Text;
 import appeng.client.gui.style.TextAlignment;
 import appeng.client.gui.widgets.ITickingWidget;
@@ -595,7 +594,7 @@ public abstract class AEBaseScreen<T extends AEBaseMenu> extends AbstractContain
 
         widgets.drawBackgroundLayer(graphics, getBounds(true), new Point(mouseX - leftPos, mouseY - topPos));
 
-        drawSlotBackgrounds(SpriteRenderer.of(graphics), leftPos, topPos);
+        drawSlotBackgrounds(graphics, leftPos, topPos);
 
         // TODO 26.1 - Mithi83 - double-check the order of rendering in here
         super.extractContents(graphics);
@@ -606,7 +605,7 @@ public abstract class AEBaseScreen<T extends AEBaseMenu> extends AbstractContain
     /**
      * Draws the backgrounds of all slots that are positioned by the screen style.
      */
-    protected void drawSlotBackgrounds(SpriteRenderer renderer, int offsetX, int offsetY) {
+    protected void drawSlotBackgrounds(GuiGraphicsExtractor guiGraphics, int offsetX, int offsetY) {
         var backgrounds = new SlotBackgroundRenderer();
 
         for (var entry : style.getSlots().entrySet()) {
@@ -637,11 +636,11 @@ public abstract class AEBaseScreen<T extends AEBaseMenu> extends AbstractContain
                     continue;
                 }
 
-                backgrounds.add(renderer, background, slot.x, slot.y, opacity);
+                backgrounds.add(background, slot.x, slot.y, opacity);
             }
         }
 
-        backgrounds.render(renderer, offsetX, offsetY);
+        backgrounds.render(guiGraphics, offsetX, offsetY);
     }
 
     // Convert global mouse x,y to relative Point
@@ -952,12 +951,10 @@ public abstract class AEBaseScreen<T extends AEBaseMenu> extends AbstractContain
 
         guiGraphics.nextStratum();
 
-        var renderer = SpriteRenderer.of(guiGraphics);
-
         var panels = new PanelBlitter();
         addBackgroundPanels(panels);
         widgets.addBackgroundPanels(panels);
-        panels.render(renderer, offsetX, offsetY, -1);
+        panels.blit(guiGraphics, offsetX, offsetY);
 
         // Legacy support for static background images
         var background = style.getBackground();
@@ -965,7 +962,7 @@ public abstract class AEBaseScreen<T extends AEBaseMenu> extends AbstractContain
             background.dest(offsetX, offsetY).blit(guiGraphics);
         }
 
-        drawBackgroundSprites(renderer, offsetX, offsetY);
+        drawBackgroundSprites(guiGraphics, offsetX, offsetY);
     }
 
     /**
@@ -981,10 +978,10 @@ public abstract class AEBaseScreen<T extends AEBaseMenu> extends AbstractContain
     /**
      * Draws the sprites defined in the screen style on top of the window.
      */
-    protected final void drawBackgroundSprites(SpriteRenderer renderer, int offsetX, int offsetY) {
+    protected final void drawBackgroundSprites(GuiGraphicsExtractor guiGraphics, int offsetX, int offsetY) {
         var bounds = new Rect2i(offsetX, offsetY, imageWidth, imageHeight);
         for (var sprite : style.getSprites().values()) {
-            sprite.draw(renderer, bounds);
+            sprite.draw(guiGraphics, bounds);
         }
     }
 

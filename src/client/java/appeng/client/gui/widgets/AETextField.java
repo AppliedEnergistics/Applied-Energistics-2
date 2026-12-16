@@ -39,9 +39,9 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
 
 import appeng.client.Point;
+import appeng.client.gui.style.GuiSprites;
 import appeng.client.gui.style.PaletteColor;
 import appeng.client.gui.style.ScreenStyle;
-import appeng.client.gui.style.SpriteRenderer;
 import appeng.core.AppEng;
 
 /**
@@ -174,7 +174,7 @@ public class AETextField extends EditBox implements IResizableWidget, ITooltip {
             }
 
             var bounds = getVisualBounds();
-            SpriteRenderer.of(guiGraphics).blitSprite(sprite, bounds.left, bounds.top, bounds.right - bounds.left,
+            GuiSprites.blit(guiGraphics, sprite, bounds.left, bounds.top, bounds.right - bounds.left,
                     HEIGHT,
                     -1);
 

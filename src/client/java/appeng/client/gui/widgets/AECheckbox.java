@@ -10,9 +10,9 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
 
+import appeng.client.gui.style.GuiSprites;
 import appeng.client.gui.style.PaletteColor;
 import appeng.client.gui.style.ScreenStyle;
-import appeng.client.gui.style.SpriteRenderer;
 import appeng.core.AppEng;
 
 public class AECheckbox extends AbstractButton {
@@ -108,7 +108,7 @@ public class AECheckbox extends AbstractButton {
         var textColor = isActive() ? PaletteColor.DEFAULT_TEXT_COLOR : PaletteColor.MUTED_TEXT_COLOR;
         var opacity = isActive() ? 1 : 0.5f;
 
-        SpriteRenderer.of(guiGraphics).blitSprite(icon, getX(), getY(), ARGB.white(opacity));
+        GuiSprites.blit(guiGraphics, icon, getX(), getY(), ARGB.white(opacity));
         var lines = font.split(getMessage(), width - 22);
         // try to vertically center if it's just one line
         var lineY = getY() + (lines.size() <= 1 ? 4 : 1);

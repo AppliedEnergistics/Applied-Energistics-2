@@ -22,6 +22,7 @@ import java.util.Objects;
 
 import org.jetbrains.annotations.Nullable;
 
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.resources.Identifier;
 
@@ -72,17 +73,12 @@ public class SpriteStyle extends Position {
     /**
      * Draws the sprite relative to the given screen bounds.
      */
-    public void draw(SpriteRenderer renderer, Rect2i bounds) {
+    public void draw(GuiGraphicsExtractor guiGraphics, Rect2i bounds) {
         var pos = resolve(bounds);
         var sprite = getSprite();
-        if (width == null || height == null) {
-            var info = renderer.getSprite(sprite);
-            renderer.blitSprite(sprite, pos.getX(), pos.getY(),
-                    width != null ? width : info.width(),
-                    height != null ? height : info.height(),
-                    -1);
-        } else {
-            renderer.blitSprite(sprite, pos.getX(), pos.getY(), width, height, -1);
-        }
+        GuiSprites.blit(guiGraphics, sprite, pos.getX(), pos.getY(),
+                width != null ? width : GuiSprites.getWidth(sprite),
+                height != null ? height : GuiSprites.getHeight(sprite),
+                -1);
     }
 }

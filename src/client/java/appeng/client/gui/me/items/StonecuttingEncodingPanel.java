@@ -19,7 +19,7 @@ import net.minecraft.world.item.crafting.StonecutterRecipe;
 import appeng.client.Point;
 import appeng.client.gui.Tooltip;
 import appeng.client.gui.WidgetContainer;
-import appeng.client.gui.style.SpriteRenderer;
+import appeng.client.gui.style.GuiSprites;
 import appeng.client.gui.widgets.Scrollbar;
 import appeng.core.AppEng;
 import appeng.core.localization.GuiText;
@@ -58,7 +58,7 @@ public final class StonecuttingEncodingPanel extends EncodingModePanel {
 
     @Override
     public void drawBackgroundLayer(GuiGraphicsExtractor guiGraphics, Rect2i bounds, Point mouse) {
-        SpriteRenderer.of(guiGraphics).blitSprite(BG, bounds.getX() + 8, bounds.getY() + bounds.getHeight() - 165, -1);
+        GuiSprites.blit(guiGraphics, BG, bounds.getX() + 8, bounds.getY() + bounds.getHeight() - 165, -1);
         drawRecipes(guiGraphics, bounds, mouse);
     }
 
@@ -88,7 +88,7 @@ public final class StonecuttingEncodingPanel extends EncodingModePanel {
 
             var renderX = bounds.getX() + slotBounds.getX();
             var renderY = bounds.getY() + slotBounds.getY();
-            SpriteRenderer.of(guiGraphics).blitSprite(sprite, renderX, renderY, -1);
+            GuiSprites.blit(guiGraphics, sprite, renderX, renderY, -1);
             ItemStack resultItem = recipe.value().result().create();
 
             if (selected || mouse.isIn(slotBounds)) {

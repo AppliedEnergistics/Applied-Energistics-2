@@ -16,9 +16,9 @@ import appeng.api.stacks.AmountFormat;
 import appeng.client.Point;
 import appeng.client.gui.ICompositeWidget;
 import appeng.client.gui.Tooltip;
+import appeng.client.gui.style.GuiSprites;
 import appeng.client.gui.style.PaletteColor;
 import appeng.client.gui.style.ScreenStyle;
-import appeng.client.gui.style.SpriteRenderer;
 import appeng.core.AppEng;
 import appeng.core.localization.ButtonToolTips;
 import appeng.core.localization.GuiText;
@@ -178,9 +178,8 @@ public class CPUSelectionList implements ICompositeWidget {
     public void drawBackgroundLayer(GuiGraphicsExtractor guiGraphics, Rect2i bounds, Point mouse) {
         var x = bounds.getX() + this.bounds.getX();
         var y = bounds.getY() + this.bounds.getY();
-        var renderer = SpriteRenderer.of(guiGraphics);
-        renderer.blitSprite(LIST_SPRITE, x + 7, y + 18, BUTTON_WIDTH + 2, this.bounds.getHeight() - 25, -1);
-        renderer.blitSprite(LIST_GRID_SPRITE, x + 8, y + 19, BUTTON_WIDTH, this.bounds.getHeight() - 27, -1);
+        GuiSprites.blit(guiGraphics, LIST_SPRITE, x + 7, y + 18, BUTTON_WIDTH + 2, this.bounds.getHeight() - 25, -1);
+        GuiSprites.blit(guiGraphics, LIST_GRID_SPRITE, x + 8, y + 19, BUTTON_WIDTH, this.bounds.getHeight() - 27, -1);
 
         // Move to first button
         x += 8;
@@ -194,9 +193,9 @@ public class CPUSelectionList implements ICompositeWidget {
                 Math.clamp(scrollbar.getCurrentScroll() + ROWS, 0, menu.cpuList.cpus().size()));
         for (var cpu : cpus) {
             if (cpu.serial() == menu.getSelectedCpuSerial()) {
-                renderer.blitSprite(BUTTON_SELECTED_SPRITE, x, y, -1);
+                GuiSprites.blit(guiGraphics, BUTTON_SELECTED_SPRITE, x, y, -1);
             } else {
-                renderer.blitSprite(BUTTON_SPRITE, x, y, -1);
+                GuiSprites.blit(guiGraphics, BUTTON_SPRITE, x, y, -1);
             }
 
             var name = getCpuName(cpu);

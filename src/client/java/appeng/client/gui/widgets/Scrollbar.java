@@ -33,7 +33,7 @@ import net.minecraft.resources.Identifier;
 import appeng.client.Point;
 import appeng.client.gui.ICompositeWidget;
 import appeng.client.gui.style.Blitter;
-import appeng.client.gui.style.SpriteRenderer;
+import appeng.client.gui.style.GuiSprites;
 import appeng.core.AppEng;
 
 /**
@@ -109,7 +109,7 @@ public class Scrollbar implements IScrollSource, ICompositeWidget {
         if (trackSprite != null) {
             var x = bounds.getX() + displayX + (style.handleWidth() - style.trackWidth()) / 2;
             var y = bounds.getY() + displayY - 1;
-            SpriteRenderer.of(guiGraphics).blitSprite(trackSprite, x, y, style.trackWidth(), height + 2, -1);
+            GuiSprites.blit(guiGraphics, trackSprite, x, y, style.trackWidth(), height + 2, -1);
         }
     }
 

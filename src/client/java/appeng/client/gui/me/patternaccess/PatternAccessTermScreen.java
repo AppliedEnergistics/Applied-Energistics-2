@@ -62,9 +62,9 @@ import appeng.api.crafting.PatternDetailsHelper;
 import appeng.api.implementations.blockentities.PatternContainerGroup;
 import appeng.api.storage.ILinkStatus;
 import appeng.client.gui.AEBaseScreen;
+import appeng.client.gui.style.GuiSprites;
 import appeng.client.gui.style.PaletteColor;
 import appeng.client.gui.style.ScreenStyle;
-import appeng.client.gui.style.SpriteRenderer;
 import appeng.client.gui.widgets.AETextField;
 import appeng.client.gui.widgets.PanelBlitter;
 import appeng.client.gui.widgets.Scrollbar;
@@ -387,13 +387,11 @@ public class PatternAccessTermScreen<C extends PatternAccessTermMenu> extends AE
             int mouseY, float partialTicks) {
         super.drawBG(guiGraphics, offsetX, offsetY, mouseX, mouseY, partialTicks);
 
-        var renderer = SpriteRenderer.of(guiGraphics);
-
         // The frame of the scrollable area
         var areaX = offsetX + GUI_PADDING_X - 1;
         var areaY = offsetY + GUI_HEADER_HEIGHT;
         var areaHeight = this.visibleRows * ROW_HEIGHT;
-        renderer.blitSprite(SCROLL_AREA_SPRITE, areaX, areaY, COLUMNS * SLOT_SIZE, areaHeight, -1);
+        GuiSprites.blit(guiGraphics, SCROLL_AREA_SPRITE, areaX, areaY, COLUMNS * SLOT_SIZE, areaHeight, -1);
 
         // The slot backgrounds of the visible inventory rows. Their surrounding gap is clipped to the inside
         // of the frame.
@@ -402,7 +400,7 @@ public class PatternAccessTermScreen<C extends PatternAccessTermMenu> extends AE
         for (int i = 0; i < this.visibleRows && scrollLevel + i < this.rows.size(); ++i) {
             if (this.rows.get(scrollLevel + i) instanceof SlotsRow slotsRow) {
                 for (int col = 0; col < slotsRow.slots; col++) {
-                    renderer.blitSprite(SLOT_SPRITE, areaX + col * SLOT_SIZE, areaY + i * ROW_HEIGHT, -1);
+                    GuiSprites.blit(guiGraphics, SLOT_SPRITE, areaX + col * SLOT_SIZE, areaY + i * ROW_HEIGHT, -1);
                 }
             }
         }

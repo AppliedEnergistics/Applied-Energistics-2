@@ -37,7 +37,6 @@ import appeng.client.gui.Rects;
 import appeng.client.gui.Tooltip;
 import appeng.client.gui.style.SlotBackground;
 import appeng.client.gui.style.SlotBackgroundRenderer;
-import appeng.client.gui.style.SpriteRenderer;
 import appeng.menu.slot.AppEngSlot;
 
 /**
@@ -135,14 +134,13 @@ public final class UpgradesPanel implements ICompositeWidget {
 
     @Override
     public void drawBackgroundLayer(GuiGraphicsExtractor guiGraphics, Rect2i bounds, Point mouse) {
-        var renderer = SpriteRenderer.of(guiGraphics);
         var slotBackgrounds = new SlotBackgroundRenderer();
         for (var slot : slots) {
             if (slot.isActive()) {
-                slotBackgrounds.add(renderer, SlotBackground.DEFAULT, slot.x, slot.y, 1);
+                slotBackgrounds.add(SlotBackground.DEFAULT, slot.x, slot.y, 1);
             }
         }
-        slotBackgrounds.render(renderer, bounds.getX(), bounds.getY());
+        slotBackgrounds.render(guiGraphics, bounds.getX(), bounds.getY());
     }
 
     @Override

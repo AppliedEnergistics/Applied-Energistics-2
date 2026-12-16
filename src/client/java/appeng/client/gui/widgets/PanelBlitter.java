@@ -22,15 +22,21 @@ import java.util.ArrayList;
 import java.util.List;
 
 import org.jetbrains.annotations.Nullable;
+import org.joml.Matrix3x2f;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
+import net.minecraft.client.gui.render.TextureSetup;
 import net.minecraft.client.renderer.Rect2i;
+import net.minecraft.client.renderer.state.gui.BlitRenderState;
+import net.minecraft.client.renderer.state.gui.TiledBlitRenderState;
 import net.minecraft.client.resources.metadata.gui.GuiSpriteScaling;
 import net.minecraft.resources.Identifier;
 
 import guideme.document.LytRect;
 
-import appeng.client.gui.style.SpriteRenderer;
+import appeng.client.gui.style.GuiSprites;
 import appeng.client.gui.util.RectangleMerger;
 import appeng.core.AppEng;
 
@@ -128,31 +134,31 @@ public final class PanelBlitter {
     }
 
     public void blit(GuiGraphicsExtractor guiGraphics, int xOffset, int yOffset) {
-        render(SpriteRenderer.of(guiGraphics), xOffset, yOffset, -1);
+        blit(guiGraphics, xOffset, yOffset, -1);
     }
 
-    public void render(SpriteRenderer renderer, int xOffset, int yOffset, int color) {
-        var window = getNineSlice(renderer, windowSprite);
-        var inner = getNineSlice(renderer, innerSprite);
+    public void blit(GuiGraphicsExtractor guiGraphics, int xOffset, int yOffset, int color) {
+        var window = getNineSlice(windowSprite);
+        var inner = getNineSlice(innerSprite);
         if (window == null || inner == null) {
             // A resource pack replaced the sprites with something we cannot handle, fall back to drawing
             // each rectangle on its own.
             for (var rect : RectangleMerger.merge(rects)) {
-                renderer.blitSprite(windowSprite, xOffset + rect.x(), yOffset + rect.y(), rect.width(),
+                GuiSprites.blit(guiGraphics, windowSprite, xOffset + rect.x(), yOffset + rect.y(), rect.width(),
                         rect.height(), color);
             }
             return;
         }
 
-        var context = new RenderContext(renderer, windowSprite, window, innerSprite, inner, xOffset, yOffset, color);
+        var context = new RenderContext(guiGraphics, windowSprite, window, innerSprite, inner, xOffset, yOffset, color);
         for (var rect : getProcessedRects()) {
             renderRect(context, rect);
         }
     }
 
     @Nullable
-    private static GuiSpriteScaling.NineSlice getNineSlice(SpriteRenderer renderer, Identifier sprite) {
-        if (renderer.getSprite(sprite).scaling() instanceof GuiSpriteScaling.NineSlice nineSlice) {
+    private static GuiSpriteScaling.NineSlice getNineSlice(Identifier sprite) {
+        if (GuiSprites.getScaling(sprite) instanceof GuiSpriteScaling.NineSlice nineSlice) {
             return nineSlice;
         }
         return null;
@@ -337,7 +343,7 @@ public final class PanelBlitter {
     private record Slice(boolean inner, int index) {
     }
 
-    private record RenderContext(SpriteRenderer renderer,
+    private record RenderContext(GuiGraphicsExtractor guiGraphics,
             Identifier windowSprite,
             GuiSpriteScaling.NineSlice window,
             Identifier innerSprite,
@@ -389,7 +395,7 @@ public final class PanelBlitter {
 
             // Corners are never tiled, while edges and the center are unless the sprite asks for stretching
             boolean tile = (col == 1 || row == 1) && !nineSlice.stretchInner();
-            renderer.blitRegion(
+            blitRegion(guiGraphics,
                     slice.inner ? innerSprite : windowSprite,
                     srcX, srcY, srcWidth, srcHeight,
                     xOffset + x, yOffset + y, width, height,
@@ -544,6 +550,60 @@ public final class PanelBlitter {
             }
             edges.clear();
             edges.addAll(newEdges);
+        }
+    }
+
+    /**
+     * Draws a sub-region of a GUI sprite into the destination rectangle. Unlike Vanilla, this can also stretch or tile
+     * a part of a sprite, which is needed to draw the individual slices of the window sprites. The region is given in
+     * the logical coordinate space of the sprite (see {@link GuiSprites#getWidth}).
+     *
+     * @param tile If true, the region is repeated to fill the destination rectangle, otherwise it is stretched.
+     */
+    private static void blitRegion(GuiGraphicsExtractor guiGraphics, Identifier sprite,
+            int srcX, int srcY, int srcWidth, int srcHeight,
+            int x, int y, int width, int height,
+            boolean tile, int color) {
+        if (width <= 0 || height <= 0 || srcWidth <= 0 || srcHeight <= 0) {
+            return;
+        }
+
+        var atlasSprite = GuiSprites.getAtlasSprite(sprite);
+        var spriteWidth = (float) GuiSprites.getWidth(sprite);
+        var spriteHeight = (float) GuiSprites.getHeight(sprite);
+        var u0 = atlasSprite.getU(srcX / spriteWidth);
+        var u1 = atlasSprite.getU((srcX + srcWidth) / spriteWidth);
+        var v0 = atlasSprite.getV(srcY / spriteHeight);
+        var v1 = atlasSprite.getV((srcY + srcHeight) / spriteHeight);
+
+        var texture = Minecraft.getInstance().getTextureManager().getTexture(atlasSprite.atlasLocation());
+        var textureSetup = TextureSetup.singleTexture(texture.textureView(), texture.sampler());
+        var pose = new Matrix3x2f(guiGraphics.pose());
+
+        if (tile && (width > srcWidth || height > srcHeight)) {
+            guiGraphics.submitGuiElementRenderState(new TiledBlitRenderState(
+                    GuiPipeline.TEXTURED,
+                    textureSetup,
+                    pose,
+                    srcWidth, srcHeight,
+                    x, y, x + width, y + height,
+                    u0, u1, v0, v1,
+                    color,
+                    guiGraphics.peekScissorStack()));
+        } else {
+            if (tile) {
+                // Crop the region instead of stretching it if the destination is smaller
+                u1 = atlasSprite.getU((srcX + Math.min(width, srcWidth)) / spriteWidth);
+                v1 = atlasSprite.getV((srcY + Math.min(height, srcHeight)) / spriteHeight);
+            }
+            guiGraphics.submitGuiElementRenderState(new BlitRenderState(
+                    GuiPipeline.TEXTURED,
+                    textureSetup,
+                    pose,
+                    x, y, x + width, y + height,
+                    u0, u1, v0, v1,
+                    color,
+                    guiGraphics.peekScissorStack()));
         }
     }
 }

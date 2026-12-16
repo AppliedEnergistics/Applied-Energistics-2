@@ -24,8 +24,8 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 
+import appeng.client.gui.style.GuiSprites;
 import appeng.client.gui.style.ScreenStyle;
-import appeng.client.gui.style.SpriteRenderer;
 import appeng.client.gui.widgets.CommonButtons;
 import appeng.client.gui.widgets.ProgressBar;
 import appeng.client.gui.widgets.ProgressBar.Direction;
@@ -70,10 +70,9 @@ public class VibrationChamberScreen extends UpgradeableScreen<VibrationChamberMe
         if (this.menu.getRemainingBurnTime() > 0) {
             // Same as the lit progress of the vanilla furnace (see AbstractFurnaceScreen)
             int f = Mth.ceil(this.menu.getRemainingBurnTime() / 100f * (BURN_PROGRESS_HEIGHT - 1)) + 1;
-            SpriteRenderer.of(guiGraphics).blitRegion(BURN_PROGRESS,
+            GuiSprites.blitRegion(guiGraphics, BURN_PROGRESS,
                     0, BURN_PROGRESS_HEIGHT - f, BURN_PROGRESS_WIDTH, f,
-                    81, 20 + BURN_PROGRESS_HEIGHT - f, BURN_PROGRESS_WIDTH, f,
-                    false, -1);
+                    81, 20 + BURN_PROGRESS_HEIGHT - f, -1);
         }
     }
 

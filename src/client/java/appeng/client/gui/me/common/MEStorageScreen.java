@@ -76,7 +76,6 @@ import appeng.client.gui.style.PaletteColor;
 import appeng.client.gui.style.ScreenStyle;
 import appeng.client.gui.style.SlotBackground;
 import appeng.client.gui.style.SlotBackgroundRenderer;
-import appeng.client.gui.style.SpriteRenderer;
 import appeng.client.gui.style.TerminalStyle;
 import appeng.client.gui.widgets.AETextField;
 import appeng.client.gui.widgets.ActionButton;
@@ -600,7 +599,6 @@ public class MEStorageScreen<C extends MEStorageMenu>
         super.drawBG(guiGraphics, offsetX, offsetY, mouseX, mouseY, partialTicks);
 
         // Draw the backgrounds of the network inventory slots. To draw the first/last row, we need to at least draw 2.
-        var renderer = SpriteRenderer.of(guiGraphics);
         var slotBackgrounds = new SlotBackgroundRenderer();
         int rowsToDraw = Math.max(2, this.rows);
         for (int row = 0; row < rowsToDraw; row++) {
@@ -608,10 +606,10 @@ public class MEStorageScreen<C extends MEStorageMenu>
             var background = row == 0 && repo.hasPinnedRow() ? PINNED_SLOT_BACKGROUND : SlotBackground.DEFAULT;
             for (int col = 0; col < style.getSlotsPerRow(); col++) {
                 var pos = style.getSlotPos(row, col);
-                slotBackgrounds.add(renderer, background, pos.getX(), pos.getY(), 1);
+                slotBackgrounds.add(background, pos.getX(), pos.getY(), 1);
             }
         }
-        slotBackgrounds.render(renderer, offsetX, offsetY);
+        slotBackgrounds.render(guiGraphics, offsetX, offsetY);
 
         if (this.searchField != null) {
             this.searchField.extractRenderState(guiGraphics);

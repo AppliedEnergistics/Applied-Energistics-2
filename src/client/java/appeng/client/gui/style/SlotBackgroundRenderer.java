@@ -21,6 +21,7 @@ package appeng.client.gui.style;
 import java.util.ArrayList;
 import java.util.List;
 
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
@@ -37,15 +38,15 @@ public final class SlotBackgroundRenderer {
      * @param y       The y position of the slot's item area.
      * @param opacity The opacity of the background. The border is always opaque.
      */
-    public void add(SpriteRenderer renderer, SlotBackground background, int x, int y, float opacity) {
+    public void add(SlotBackground background, int x, int y, float opacity) {
         if (!background.isVisible()) {
             return;
         }
 
         var sprite = background.getSprite();
-        var info = renderer.getSprite(sprite);
-        var bounds = new Rect2i(x + 8 - info.width() / 2, y + 8 - info.height() / 2, info.width(),
-                info.height());
+        var width = GuiSprites.getWidth(sprite);
+        var height = GuiSprites.getHeight(sprite);
+        var bounds = new Rect2i(x + 8 - width / 2, y + 8 - height / 2, width, height);
         entries.add(new Entry(sprite, bounds, ARGB.white(opacity), background.hasBorder()));
     }
 
@@ -53,15 +54,16 @@ public final class SlotBackgroundRenderer {
         return entries.isEmpty();
     }
 
-    public void render(SpriteRenderer renderer, int xOffset, int yOffset) {
+    public void render(GuiGraphicsExtractor guiGraphics, int xOffset, int yOffset) {
         for (var entry : entries) {
             var bounds = entry.bounds;
-            renderer.blitSprite(entry.sprite, xOffset + bounds.getX(), yOffset + bounds.getY(), bounds.getWidth(),
+            GuiSprites.blit(guiGraphics, entry.sprite, xOffset + bounds.getX(), yOffset + bounds.getY(),
+                    bounds.getWidth(),
                     bounds.getHeight(), entry.color);
         }
 
         for (var group : getBorderGroups()) {
-            renderer.blitSprite(SlotBackground.BORDER_SPRITE, xOffset + group.getX(), yOffset + group.getY(),
+            GuiSprites.blit(guiGraphics, SlotBackground.BORDER_SPRITE, xOffset + group.getX(), yOffset + group.getY(),
                     group.getWidth(), group.getHeight(), -1);
         }
     }
