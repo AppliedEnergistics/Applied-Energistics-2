@@ -21,6 +21,7 @@ package appeng.client.gui;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.inventory.SlotWidget;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.inventory.Slot;
 
 import appeng.menu.slot.ResizableSlot;
@@ -34,7 +35,7 @@ public class AESlotWidget extends SlotWidget {
     private final AEBaseScreen<?> screen;
 
     public AESlotWidget(AEBaseScreen<?> screen, Slot slot, Minecraft minecraft, int containerWidth, int leftPos,
-            int topPos) {
+                        int topPos) {
         super(slot, minecraft, containerWidth, leftPos, topPos, SlotWidget.defaultTooltip(minecraft));
         this.screen = screen;
         updatePosition(leftPos, topPos);
@@ -63,6 +64,38 @@ public class AESlotWidget extends SlotWidget {
             screen.extractSlot(graphics, this);
         } finally {
             graphics.pose().popMatrix();
+        }
+    }
+
+    @Override
+    public void extractSlotHighlight(GuiGraphicsExtractor graphics, Identifier highlightSprite) {
+        boolean keyboardFocused = this.isFocused() && this.minecraft.getLastInputType().isKeyboard();
+        if (!keyboardFocused && !this.isHovered()) {
+            return;
+        }
+
+        if (!this.slot().isHighlightable()) {
+            return;
+        }
+
+        int x = slot().x + screen.getGuiLeft();
+        int y = slot().y + screen.getGuiTop();
+        int w, h;
+        if (slot() instanceof ResizableSlot resizableSlot) {
+            w = resizableSlot.getWidth();
+            h = resizableSlot.getHeight();
+        } else {
+            w = 16;
+            h = 16;
+        }
+
+        if (highlightSprite == SLOT_HIGHLIGHT_BACK_SPRITE) {
+            graphics.fillGradient(x, y, x + w, y + h, 0x669cd3ff, 0x669cd3ff);
+        } else if (highlightSprite == SLOT_HIGHLIGHT_FRONT_SPRITE) {
+            graphics.horizontalLine(x, x + w, y - 1, 0xFFdaffff);
+            graphics.horizontalLine(x - 1, x + w, y + h, 0xFFdaffff);
+            graphics.verticalLine(x - 1, y - 2, y + h, 0xFFdaffff);
+            graphics.verticalLine(x + w, y - 2, y + h, 0xFFdaffff);
         }
     }
 
