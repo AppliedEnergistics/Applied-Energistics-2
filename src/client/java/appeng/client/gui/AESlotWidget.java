@@ -77,8 +77,7 @@ public class AESlotWidget extends SlotWidget {
 
     public void extractSlotHighlight(GuiGraphicsExtractor graphics, Identifier highlightSprite,
             boolean relativeToScreen) {
-        boolean keyboardFocused = this.isFocused() && this.minecraft.getLastInputType().isKeyboard();
-        if (!keyboardFocused && !this.isHovered()) {
+        if (!isHighlighted()) {
             return;
         }
 
