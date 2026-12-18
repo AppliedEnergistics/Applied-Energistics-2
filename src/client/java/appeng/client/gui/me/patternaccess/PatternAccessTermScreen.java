@@ -147,6 +147,11 @@ public class PatternAccessTermScreen<C extends PatternAccessTermMenu> extends AE
 
     private int visibleRows = 0;
 
+    /**
+     * The slots for the pattern container rows currently scrolled into view. These are also part of the menu slots.
+     */
+    private List<PatternSlot> patternSlots = new ArrayList<>();
+
     private final ServerSettingToggleButton<ShowPatternProviders> showPatternProviders;
 
     public PatternAccessTermScreen(C menu, Inventory playerInventory,
@@ -190,39 +195,28 @@ public class PatternAccessTermScreen<C extends PatternAccessTermMenu> extends AE
     public void drawFG(GuiGraphicsExtractor guiGraphics, int offsetX, int offsetY, int mouseX,
             int mouseY) {
 
-        this.menu.slots.removeIf(slot -> slot instanceof PatternSlot);
-
         int textColor = style.getColor(PaletteColor.DEFAULT_TEXT_COLOR).toARGB();
+
+        // Indicate invalid patterns
+        var level = menu.getPlayer().level();
+        for (var slot : this.patternSlots) {
+            var pattern = slot.getItem();
+            if (!pattern.isEmpty() && PatternDetailsHelper.decodePattern(pattern, level) == null) {
+                guiGraphics.fill(
+                        slot.x,
+                        slot.y,
+                        slot.x + 16,
+                        slot.y + 16,
+                        style.getColor(PaletteColor.INVALID_PATTERN_OVERLAY).toARGB());
+            }
+        }
 
         final int scrollLevel = scrollbar.getCurrentScroll();
         int i = 0;
         for (; i < this.visibleRows; ++i) {
             if (scrollLevel + i < this.rows.size()) {
                 var row = this.rows.get(scrollLevel + i);
-                if (row instanceof SlotsRow(PatternContainerRecord container, int offset, int slots)) {
-                    // Note: We have to shift everything after the header up by 1 to avoid black line duplication.
-                    for (int col = 0; col < slots; col++) {
-                        var slot = new PatternSlot(
-                                container,
-                                offset + col,
-                                col * SLOT_SIZE + GUI_PADDING_X,
-                                (i + 1) * SLOT_SIZE);
-                        this.menu.slots.add(slot);
-
-                        // Indicate invalid patterns
-                        var pattern = container.getInventory().getStackInSlot(offset + col);
-
-                        var level = menu.getPlayer().level();
-                        if (!pattern.isEmpty() && PatternDetailsHelper.decodePattern(pattern, level) == null) {
-                            guiGraphics.fill(
-                                    slot.x,
-                                    slot.y,
-                                    slot.x + 16,
-                                    slot.y + 16,
-                                    style.getColor(PaletteColor.INVALID_PATTERN_OVERLAY).toARGB());
-                        }
-                    }
-                } else if (row instanceof GroupHeaderRow(PatternContainerGroup group)) {
+                if (row instanceof GroupHeaderRow(PatternContainerGroup group)) {
                     if (group.icon() != null) {
                         var renderContext = new SimpleRenderContext(LytRect.empty(), guiGraphics);
                         renderContext.renderItem(
@@ -458,7 +452,50 @@ public class PatternAccessTermScreen<C extends PatternAccessTermMenu> extends AE
 
     @Override
     public void updateBeforeRender() {
+        super.updateBeforeRender();
         this.showPatternProviders.set(this.menu.getShownProviders());
+        this.updatePatternSlots();
+    }
+
+    /**
+     * Creates the slots for the pattern container rows that are currently scrolled into view. Since Vanilla renders and
+     * interacts with slots through slot widgets, which are created from the menu slots, the slot widgets have to be
+     * rebuilt whenever the visible pattern slots change.
+     */
+    private void updatePatternSlots() {
+        var scrollLevel = scrollbar.getCurrentScroll();
+        var desiredSlots = new ArrayList<PatternSlot>();
+        var changed = false;
+        for (int i = 0; i < this.visibleRows && scrollLevel + i < this.rows.size(); ++i) {
+            if (this.rows.get(
+                    scrollLevel + i) instanceof SlotsRow(PatternContainerRecord container, int offset, int slots)) {
+                for (int col = 0; col < slots; col++) {
+                    // Note: We have to shift everything after the header up by 1 to avoid black line duplication.
+                    var x = col * SLOT_SIZE + GUI_PADDING_X;
+                    var y = (i + 1) * SLOT_SIZE;
+                    var slotIndex = offset + col;
+
+                    var idx = desiredSlots.size();
+                    var existing = idx < patternSlots.size() ? patternSlots.get(idx) : null;
+                    if (existing != null && existing.getMachineInv() == container
+                            && existing.getSlotIndex() == slotIndex && existing.x == x && existing.y == y) {
+                        desiredSlots.add(existing);
+                    } else {
+                        desiredSlots.add(new PatternSlot(container, slotIndex, x, y));
+                        changed = true;
+                    }
+                }
+            }
+        }
+
+        if (!changed && desiredSlots.size() == patternSlots.size()) {
+            return;
+        }
+
+        this.menu.slots.removeIf(slot -> slot instanceof PatternSlot);
+        this.menu.slots.addAll(desiredSlots);
+        this.patternSlots = desiredSlots;
+        updateSlotWidgets();
     }
 
     /**
