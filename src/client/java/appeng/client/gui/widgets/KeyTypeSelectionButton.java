@@ -6,6 +6,7 @@ import java.util.function.Supplier;
 import java.util.stream.Collectors;
 
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 
 import appeng.api.stacks.AEKeyType;
 import appeng.api.storage.ISubMenuHost;
@@ -13,7 +14,7 @@ import appeng.client.gui.AEBaseScreen;
 import appeng.client.gui.implementations.KeyTypeSelectionScreen;
 import appeng.menu.AEBaseMenu;
 import appeng.menu.interfaces.KeyTypeSelectionMenu;
-import appeng.util.Icon;
+import appeng.util.Icons;
 
 public class KeyTypeSelectionButton extends IconButton {
     public static <C extends AEBaseMenu & KeyTypeSelectionMenu, P extends AEBaseScreen<C>> KeyTypeSelectionButton create(
@@ -100,7 +101,7 @@ public class KeyTypeSelectionButton extends IconButton {
     }
 
     @Override
-    protected Icon getIcon() {
-        return Icon.TYPE_FILTER_ALL;
+    protected Identifier getIcon() {
+        return Icons.TYPE_FILTER_ALL;
     }
 }

@@ -20,7 +20,7 @@ import appeng.client.gui.widgets.AECheckbox;
 import appeng.client.gui.widgets.TabButton;
 import appeng.menu.AEBaseMenu;
 import appeng.menu.interfaces.KeyTypeSelectionMenu;
-import appeng.util.Icon;
+import appeng.util.Icons;
 
 public class KeyTypeSelectionScreen<C extends AEBaseMenu & KeyTypeSelectionMenu, P extends AEBaseScreen<C>>
         extends AESubScreen<C, P> {
@@ -39,7 +39,7 @@ public class KeyTypeSelectionScreen<C extends AEBaseMenu & KeyTypeSelectionMenu,
     private void addBackButton(ISubMenuHost subMenuHost) {
         var icon = subMenuHost.getMainMenuIcon();
         var label = icon.getHoverName();
-        TabButton button = new TabButton(Icon.BACK, label, btn -> returnToParent());
+        TabButton button = new TabButton(Icons.BACK, label, btn -> returnToParent());
         widgets.add("back", button);
     }
 

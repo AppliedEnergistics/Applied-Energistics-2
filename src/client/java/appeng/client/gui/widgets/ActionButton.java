@@ -24,14 +24,15 @@ import java.util.regex.Pattern;
 import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 
 import appeng.api.config.ActionItems;
 import appeng.core.localization.ButtonToolTips;
-import appeng.util.Icon;
+import appeng.util.Icons;
 
 public class ActionButton extends IconButton {
     private static final Pattern PATTERN_NEW_LINE = Pattern.compile("\\n", Pattern.LITERAL);
-    private final Icon icon;
+    private final Identifier icon;
 
     public ActionButton(ActionItems action, Runnable onPress) {
         this(action, a -> onPress.run());
@@ -44,57 +45,57 @@ public class ActionButton extends IconButton {
         ButtonToolTips displayValue;
         switch (action) {
             case COG -> {
-                icon = Icon.COG;
+                icon = Icons.COG;
                 displayName = ButtonToolTips.PartitionStorage;
                 displayValue = ButtonToolTips.PartitionStorageHint;
             }
             case CLOSE -> {
-                icon = Icon.CLEAR;
+                icon = Icons.CLEAR;
                 displayName = ButtonToolTips.Clear;
                 displayValue = ButtonToolTips.ClearSettings;
             }
             case S_CLOSE -> {
-                icon = Icon.S_CLEAR;
+                icon = Icons.S_CLEAR;
                 displayName = ButtonToolTips.Clear;
                 displayValue = ButtonToolTips.ClearSettings;
             }
             case STASH -> {
-                icon = Icon.ARROW_UP;
+                icon = Icons.ARROW_UP;
                 displayName = ButtonToolTips.Stash;
                 displayValue = ButtonToolTips.StashDesc;
             }
             case S_STASH -> {
-                icon = Icon.S_ARROW_UP;
+                icon = Icons.S_ARROW_UP;
                 displayName = ButtonToolTips.Stash;
                 displayValue = ButtonToolTips.StashDesc;
             }
             case STASH_TO_PLAYER_INV -> {
-                icon = Icon.ARROW_DOWN;
+                icon = Icons.ARROW_DOWN;
                 displayName = ButtonToolTips.StashToPlayer;
                 displayValue = ButtonToolTips.StashToPlayerDesc;
             }
             case S_STASH_TO_PLAYER_INV -> {
-                icon = Icon.S_ARROW_DOWN;
+                icon = Icons.S_ARROW_DOWN;
                 displayName = ButtonToolTips.StashToPlayer;
                 displayValue = ButtonToolTips.StashToPlayerDesc;
             }
             case ENCODE -> {
-                icon = Icon.WHITE_ARROW_DOWN;
+                icon = Icons.WHITE_ARROW_DOWN;
                 displayName = ButtonToolTips.Encode;
                 displayValue = ButtonToolTips.EncodeDescription;
             }
             case CYCLE_PROCESSING_OUTPUT -> {
-                icon = Icon.SCHEDULING_DEFAULT;
+                icon = Icons.SCHEDULING_DEFAULT;
                 displayName = ButtonToolTips.CycleProcessingOutput;
                 displayValue = ButtonToolTips.CycleProcessingOutputTooltip;
             }
             case S_CYCLE_PROCESSING_OUTPUT -> {
-                icon = Icon.S_CYCLE;
+                icon = Icons.S_CYCLE;
                 displayName = ButtonToolTips.CycleProcessingOutput;
                 displayValue = ButtonToolTips.CycleProcessingOutputTooltip;
             }
             case TERMINAL_SETTINGS -> {
-                icon = Icon.COG;
+                icon = Icons.COG;
                 displayName = ButtonToolTips.TerminalSettings;
                 displayValue = null;
             }
@@ -105,7 +106,7 @@ public class ActionButton extends IconButton {
     }
 
     @Override
-    protected Icon getIcon() {
+    protected Identifier getIcon() {
         return icon;
     }
 

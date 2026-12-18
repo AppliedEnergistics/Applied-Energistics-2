@@ -104,7 +104,7 @@ import appeng.menu.SlotSemantics;
 import appeng.menu.me.common.GridInventoryEntry;
 import appeng.menu.me.common.MEStorageMenu;
 import appeng.menu.me.crafting.CraftingStatusMenu;
-import appeng.util.Icon;
+import appeng.util.Icons;
 import appeng.util.Platform;
 import appeng.util.prioritylist.IPartitionList;
 
@@ -173,7 +173,7 @@ public class MEStorageScreen<C extends MEStorageMenu>
         }
 
         if (this.style.isSupportsAutoCrafting()) {
-            this.craftingStatusBtn = new TabButton(Icon.CRAFT_HAMMER,
+            this.craftingStatusBtn = new TabButton(Icons.CRAFT_HAMMER,
                     GuiText.CraftingStatus.text(), btn -> showCraftingStatus());
             this.widgets.add("craftingStatus", this.craftingStatusBtn);
         }

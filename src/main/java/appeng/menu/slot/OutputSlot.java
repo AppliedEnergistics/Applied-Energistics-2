@@ -18,14 +18,14 @@
 
 package appeng.menu.slot;
 
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 
 import appeng.api.inventories.InternalInventory;
-import appeng.util.Icon;
 
 public class OutputSlot extends AppEngSlot {
 
-    public OutputSlot(InternalInventory inv, int invSlot, Icon icon) {
+    public OutputSlot(InternalInventory inv, int invSlot, Identifier icon) {
         super(inv, invSlot);
         this.setIcon(icon);
     }

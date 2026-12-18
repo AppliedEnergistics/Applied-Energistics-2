@@ -52,7 +52,7 @@ import appeng.core.localization.GuiText;
 import appeng.core.network.ServerboundPacket;
 import appeng.core.network.serverbound.SwitchGuisPacket;
 import appeng.menu.implementations.PriorityMenu;
-import appeng.util.Icon;
+import appeng.util.Icons;
 
 /**
  * This utility class helps with positioning commonly used Minecraft {@link AbstractWidget} instances on a screen
@@ -341,7 +341,7 @@ public class WidgetContainer {
      * Adds a button named "openPriority" that opens the priority GUI for the current menu host.
      */
     public void addOpenPriorityButton() {
-        add("openPriority", new TabButton(Icon.PRIORITY, GuiText.Priority.text(),
+        add("openPriority", new TabButton(Icons.PRIORITY, GuiText.Priority.text(),
                 btn -> openPriorityGui()));
     }
 

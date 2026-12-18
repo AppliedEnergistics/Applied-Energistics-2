@@ -30,7 +30,7 @@ import appeng.core.AppEng;
 import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.AEItems;
 import appeng.core.localization.ButtonToolTips;
-import appeng.util.Icon;
+import appeng.util.Icons;
 
 class CondenserCategory implements IRecipeCategory<CondenserOutput> {
 
@@ -55,8 +55,8 @@ class CondenserCategory implements IRecipeCategory<CondenserOutput> {
         this.arrow = guiHelper.getRecipeArrow();
 
         // This is shown on the "input slot" for condenser operations to indicate that any item can be used
-        this.iconTrash = new IconDrawable(Icon.BACKGROUND_TRASH);
-        this.iconButton = new IconDrawable(Icon.TOOLBAR_BUTTON_BACKGROUND);
+        this.iconTrash = new IconDrawable(Icons.BACKGROUND_TRASH);
+        this.iconButton = new IconDrawable(Icons.TOOLBAR_BUTTON_BACKGROUND);
 
         Identifier location = AppEng.makeId("textures/guis/jei.png");
         this.progress = guiHelper.createDrawable(location, 72, 0, 6, 18);
@@ -68,9 +68,9 @@ class CondenserCategory implements IRecipeCategory<CondenserOutput> {
         this.buttonIcons = new EnumMap<>(CondenserOutput.class);
 
         this.buttonIcons.put(CondenserOutput.MATTER_BALLS,
-                new IconDrawable(Icon.CONDENSER_OUTPUT_MATTER_BALL, 78, 26));
+                new IconDrawable(Icons.CONDENSER_OUTPUT_MATTER_BALL, 78, 26));
         this.buttonIcons.put(CondenserOutput.SINGULARITY,
-                new IconDrawable(Icon.CONDENSER_OUTPUT_SINGULARITY, 78, 26));
+                new IconDrawable(Icons.CONDENSER_OUTPUT_SINGULARITY, 78, 26));
     }
 
     private ItemStack getOutput(CondenserOutput recipe) {

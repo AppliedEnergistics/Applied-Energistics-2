@@ -2,12 +2,12 @@ package appeng.client.gui.me.items;
 
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 
 import appeng.client.Point;
 import appeng.client.gui.ICompositeWidget;
 import appeng.client.gui.WidgetContainer;
 import appeng.menu.me.items.PatternEncodingTermMenu;
-import appeng.util.Icon;
 
 public abstract class EncodingModePanel implements ICompositeWidget {
     protected final PatternEncodingTermScreen<?> screen;
@@ -26,7 +26,7 @@ public abstract class EncodingModePanel implements ICompositeWidget {
     // TODO (Rid): Replaced the ItemStack and an Icon
 //    abstract ItemStack getTabIconItem();
 
-    abstract Icon getIcon();
+    abstract Identifier getIcon();
 
     abstract Component getTabTooltip();
 

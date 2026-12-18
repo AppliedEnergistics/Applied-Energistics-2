@@ -6,13 +6,13 @@ import java.util.List;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.ItemLike;
 
 import appeng.api.stacks.AEItemKey;
 import appeng.api.stacks.AEKey;
 import appeng.client.api.AEKeyRendering;
 import appeng.client.gui.style.Blitter;
-import appeng.util.Icon;
 
 public class InfoBar {
     private final List<Widget> widgets = new ArrayList<>();
@@ -39,7 +39,7 @@ public class InfoBar {
     }
 
     // TODO (RID): Added xPos and yPos to give me better control over render, but the code below might need refactoring
-    void add(Icon icon, float scale, int xPos, int yPos) {
+    void add(Identifier icon, float scale, int xPos, int yPos) {
         widgets.add(new IconWidget(icon, scale, xPos, yPos));
     }
 
@@ -85,7 +85,7 @@ public class InfoBar {
         }
     }
 
-    private record IconWidget(Icon icon, float scale, int xPos, int yPos) implements Widget {
+    private record IconWidget(Identifier icon, float scale, int xPos, int yPos) implements Widget {
         @Override
         public int getWidth() {
             return Math.round(16 * scale);
@@ -102,7 +102,7 @@ public class InfoBar {
             poseStack.pushMatrix();
             poseStack.translate(xPos, yPos);
             poseStack.scale(scale);
-            Blitter.icon(icon)
+            Blitter.guiSprite(icon)
                     .dest(0, 0)
                     .blit(guiGraphics);
             poseStack.popMatrix();

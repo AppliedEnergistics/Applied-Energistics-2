@@ -28,11 +28,12 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
 import appeng.client.gui.style.Blitter;
-import appeng.util.Icon;
+import appeng.util.Icons;
 
 public abstract class IconButton extends Button implements ITooltip {
 
@@ -77,12 +78,12 @@ public abstract class IconButton extends Button implements ITooltip {
 
             if (this.halfSize) {
                 if (!disableBackground) {
-                    Blitter.icon(Icon.TOOLBAR_BUTTON_BACKGROUND).dest(getX(), getY()).blit(guiGraphics);
+                    Blitter.guiSprite(Icons.TOOLBAR_BUTTON_BACKGROUND).dest(getX(), getY()).blit(guiGraphics);
                 }
                 if (item != null) {
                     guiGraphics.item(new ItemStack(item), getX(), getY());
                 } else if (icon != null) {
-                    Blitter blitter = Blitter.icon(icon);
+                    Blitter blitter = Blitter.guiSprite(icon);
                     if (!this.active) {
                         blitter.opacity(0.5f);
                     }
@@ -90,23 +91,23 @@ public abstract class IconButton extends Button implements ITooltip {
                 }
             } else {
                 if (!disableBackground) {
-                    Icon bgIcon = isHovered() ? Icon.TOOLBAR_BUTTON_BACKGROUND_HOVER
-                            : isFocused() ? Icon.TOOLBAR_BUTTON_BACKGROUND_FOCUS : Icon.TOOLBAR_BUTTON_BACKGROUND;
+                    Identifier bgIcon = isHovered() ? Icons.TOOLBAR_BUTTON_BACKGROUND_HOVER
+                            : isFocused() ? Icons.TOOLBAR_BUTTON_BACKGROUND_FOCUS : Icons.TOOLBAR_BUTTON_BACKGROUND;
 
-                    Blitter.icon(bgIcon)
+                    Blitter.guiSprite(bgIcon)
                             .dest(getX() - 1, getY() + yOffset, 18, 20)
                             .blit(guiGraphics);
                 }
                 if (item != null) {
                     guiGraphics.item(new ItemStack(item), getX(), getY() + 1 + yOffset);
                 } else if (icon != null) {
-                    Blitter.icon(icon).dest(getX(), getY() + 1 + yOffset).blit(guiGraphics);
+                    Blitter.guiSprite(icon).dest(getX(), getY() + 1 + yOffset).blit(guiGraphics);
                 }
             }
         }
     }
 
-    protected abstract Icon getIcon();
+    protected abstract Identifier getIcon();
 
     /**
      * Prioritized over {@link #getIcon()} if not null.

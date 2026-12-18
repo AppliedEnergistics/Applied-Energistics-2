@@ -23,7 +23,7 @@ import appeng.core.localization.ButtonToolTips;
 import appeng.core.localization.GuiText;
 import appeng.crafting.RecipeAccess;
 import appeng.menu.SlotSemantics;
-import appeng.util.Icon;
+import appeng.util.Icons;
 
 public class SmithingTableEncodingPanel extends EncodingModePanel {
     private static final Identifier BG = AppEng.makeId("background/pattern_mode_smithing_table");
@@ -47,8 +47,8 @@ public class SmithingTableEncodingPanel extends EncodingModePanel {
     }
 
     @Override
-    Icon getIcon() {
-        return Icon.TAB_SMITHING;
+    Identifier getIcon() {
+        return Icons.TAB_SMITHING;
     }
 
     @Override
@@ -58,8 +58,8 @@ public class SmithingTableEncodingPanel extends EncodingModePanel {
 
     private ToggleButton createSubstitutionButton(WidgetContainer widgets) {
         var button = new ToggleButton(
-                Icon.S_SUBSTITUTION_ENABLED,
-                Icon.S_SUBSTITUTION_DISABLED,
+                Icons.S_SUBSTITUTION_ENABLED,
+                Icons.S_SUBSTITUTION_DISABLED,
                 menu::setSubstitute);
         button.setHalfSize(true);
         button.setDisableBackground(true);

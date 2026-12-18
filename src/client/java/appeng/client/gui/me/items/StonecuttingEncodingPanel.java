@@ -24,7 +24,7 @@ import appeng.client.gui.widgets.Scrollbar;
 import appeng.core.AppEng;
 import appeng.core.localization.GuiText;
 import appeng.menu.SlotSemantics;
-import appeng.util.Icon;
+import appeng.util.Icons;
 
 /**
  * Implements the panel for encoding stonecutting recipes.
@@ -160,8 +160,8 @@ public final class StonecuttingEncodingPanel extends EncodingModePanel {
     }
 
     @Override
-    Icon getIcon() {
-        return Icon.TAB_STONECUTTING;
+    Identifier getIcon() {
+        return Icons.TAB_STONECUTTING;
     }
 
     @Override

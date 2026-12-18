@@ -24,7 +24,7 @@ import appeng.core.localization.ButtonToolTips;
 import appeng.core.localization.GuiText;
 import appeng.core.localization.Tooltips;
 import appeng.menu.me.crafting.CraftingStatusMenu;
-import appeng.util.Icon;
+import appeng.util.Icons;
 
 public class CPUSelectionList implements ICompositeWidget {
 
@@ -210,12 +210,12 @@ public class CPUSelectionList implements ICompositeWidget {
             var currentJob = cpu.currentJob();
             if (currentJob != null) {
                 // Show what was initially requested
-                infoBar.add(Icon.S_CRAFT, 1f, x + 2, y + 9);
+                infoBar.add(Icons.S_CRAFT, 1f, x + 2, y + 9);
                 var craftAmt = currentJob.what().formatAmount(currentJob.amount(), AmountFormat.SLOT);
                 infoBar.add(craftAmt, getTextColor(), 0.666f, x + 14, y + 13);
                 infoBar.add(currentJob.what(), 0.666f, x + 55, y + 9);
                 if (cpu.isSuspended())
-                    infoBar.add(Icon.S_SUSPENDED, 0.7f, x + 58, y + 1);
+                    infoBar.add(Icons.S_SUSPENDED, 0.7f, x + 58, y + 1);
 
                 // Draw a bar at the bottom of the button to indicate job progress
                 var progress = (int) (cpu.progress() * (BUTTON_WIDTH - 1));
@@ -232,20 +232,20 @@ public class CPUSelectionList implements ICompositeWidget {
                 guiGraphics.pose().popMatrix();
 
             } else {
-                infoBar.add(Icon.S_STORAGE, 1f, x + 27, y + 9);
+                infoBar.add(Icons.S_STORAGE, 1f, x + 27, y + 9);
 
                 String storageAmount = formatStorage(cpu);
                 infoBar.add(storageAmount, getTextColor(), 0.666f, x + 39, y + 13);
 
                 if (cpu.coProcessors() > 0) {
-                    infoBar.add(Icon.S_PROCESSOR, 1f, x + 2, y + 9);
+                    infoBar.add(Icons.S_PROCESSOR, 1f, x + 2, y + 9);
                     String coProcessorCount = String.valueOf(cpu.coProcessors());
                     infoBar.add(coProcessorCount, getTextColor(), 0.666f, x + 14, y + 13);
                 }
 
                 switch (cpu.mode()) {
-                    case PLAYER_ONLY -> infoBar.add(Icon.S_TERMINAL, 1f, x + 55, y + 9);
-                    case MACHINE_ONLY -> infoBar.add(Icon.S_MACHINE, 1f, x + 55, y + 9);
+                    case PLAYER_ONLY -> infoBar.add(Icons.S_TERMINAL, 1f, x + 55, y + 9);
+                    case MACHINE_ONLY -> infoBar.add(Icons.S_MACHINE, 1f, x + 55, y + 9);
                 }
             }
 

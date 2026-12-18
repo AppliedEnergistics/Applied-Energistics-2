@@ -26,8 +26,9 @@ import org.jetbrains.annotations.Nullable;
 import net.minecraft.client.gui.ComponentPath;
 import net.minecraft.client.gui.navigation.FocusNavigationEvent;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 
-import appeng.util.Icon;
+import appeng.util.Icons;
 
 /**
  * Displays a small icon that shows validation errors for some input control.
@@ -62,8 +63,8 @@ public class ValidationIcon extends IconButton {
     }
 
     @Override
-    protected Icon getIcon() {
-        return Icon.INVALID;
+    protected Identifier getIcon() {
+        return Icons.INVALID;
     }
 
     @Nullable

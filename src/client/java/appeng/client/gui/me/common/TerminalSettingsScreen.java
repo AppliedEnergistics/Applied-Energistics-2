@@ -9,7 +9,7 @@ import appeng.core.localization.GuiText;
 import appeng.integration.abstraction.ItemListMod;
 import appeng.menu.SlotSemantics;
 import appeng.menu.me.common.MEStorageMenu;
-import appeng.util.Icon;
+import appeng.util.Icons;
 
 public class TerminalSettingsScreen<C extends MEStorageMenu> extends AESubScreen<C, MEStorageScreen<C>> {
 
@@ -94,7 +94,7 @@ public class TerminalSettingsScreen<C extends MEStorageMenu> extends AESubScreen
 
     private void addBackButton() {
         var label = menu.getHost().getMainMenuIcon().getHoverName();
-        TabButton button = new TabButton(Icon.BACK, label, btn -> returnToParent());
+        TabButton button = new TabButton(Icons.BACK, label, btn -> returnToParent());
         widgets.add("back", button);
     }
 

@@ -6,6 +6,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 
 import appeng.api.config.LockCraftingMode;
 import appeng.api.stacks.AmountFormat;
@@ -16,7 +17,7 @@ import appeng.client.gui.style.Blitter;
 import appeng.client.gui.style.PaletteColor;
 import appeng.core.localization.GuiText;
 import appeng.core.localization.InGameTooltip;
-import appeng.util.Icon;
+import appeng.util.Icons;
 
 public class PatternProviderLockReason implements ICompositeWidget {
     protected boolean visible = false;
@@ -57,20 +58,20 @@ public class PatternProviderLockReason implements ICompositeWidget {
     public void drawForegroundLayer(GuiGraphicsExtractor guiGraphics, Rect2i bounds, Point mouse) {
         var menu = screen.getMenu();
 
-        Icon icon;
+        Identifier icon;
         Component lockStatusText;
         PaletteColor lockStatusColor;
         if (menu.getCraftingLockedReason() == LockCraftingMode.NONE) {
-            icon = Icon.UNLOCKED;
+            icon = Icons.UNLOCKED;
             lockStatusText = GuiText.CraftingLockIsUnlocked.text();
             lockStatusColor = PaletteColor.PATTERN_PROVIDER_UNLOCKED_TEXT;
         } else {
-            icon = Icon.LOCKED;
+            icon = Icons.LOCKED;
             lockStatusText = GuiText.CraftingLockIsLocked.text();
             lockStatusColor = PaletteColor.PATTERN_PROVIDER_LOCKED_TEXT;
         }
 
-        Blitter.icon(icon).dest(x, y).blit(guiGraphics);
+        Blitter.guiSprite(icon).dest(x, y).blit(guiGraphics);
         guiGraphics.text(Minecraft.getInstance().font, lockStatusText, x + 15, y + 5,
                 screen.getStyle().getColor(lockStatusColor).toARGB(), false);
     }

@@ -39,7 +39,7 @@ import appeng.menu.guisync.GuiSync;
 import appeng.menu.interfaces.IProgressProvider;
 import appeng.menu.slot.AppEngSlot;
 import appeng.menu.slot.OutputSlot;
-import appeng.util.Icon;
+import appeng.util.Icons;
 
 /**
  * @see appeng.client.gui.implementations.InscriberScreen
@@ -73,19 +73,19 @@ public class InscriberMenu extends UpgradeableMenu<InscriberBlockEntity> impleme
         var inv = host.getInternalInventory();
 
         var top = new AppEngSlot(inv, 0);
-        top.setIcon(Icon.BACKGROUND_PLATE);
+        top.setIcon(Icons.BACKGROUND_PLATE);
         top.setEmptyTooltip(
                 () -> separateSides == YesNo.YES ? Tooltips.inputSlot(Side.TOP) : Tooltips.inputSlot(Side.ANY));
         this.top = this.addSlot(top, SlotSemantics.INSCRIBER_PLATE_TOP);
 
         var bottom = new AppEngSlot(inv, 1);
-        bottom.setIcon(Icon.BACKGROUND_PLATE);
+        bottom.setIcon(Icons.BACKGROUND_PLATE);
         bottom.setEmptyTooltip(
                 () -> separateSides == YesNo.YES ? Tooltips.inputSlot(Side.BOTTOM) : Tooltips.inputSlot(Side.ANY));
         this.bottom = this.addSlot(bottom, SlotSemantics.INSCRIBER_PLATE_BOTTOM);
 
         var middle = new AppEngSlot(inv, 2);
-        middle.setIcon(Icon.BACKGROUND_INGOT);
+        middle.setIcon(Icons.BACKGROUND_INGOT);
         middle.setEmptyTooltip(
                 () -> separateSides == YesNo.YES ? Tooltips.inputSlot(Side.LEFT, Side.RIGHT, Side.BACK, Side.FRONT)
                         : Tooltips.inputSlot(Side.ANY));

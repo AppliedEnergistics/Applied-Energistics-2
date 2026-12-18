@@ -23,6 +23,7 @@ import java.util.List;
 
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
 
 import appeng.api.config.FuzzyMode;
@@ -35,7 +36,7 @@ import appeng.core.definitions.AEItems;
 import appeng.core.localization.ButtonToolTips;
 import appeng.menu.SlotSemantics;
 import appeng.menu.implementations.InterfaceMenu;
-import appeng.util.Icon;
+import appeng.util.Icons;
 
 public class InterfaceScreen<C extends InterfaceMenu> extends UpgradeableScreen<C> {
 
@@ -86,8 +87,8 @@ public class InterfaceScreen<C extends InterfaceMenu> extends UpgradeableScreen<
         }
 
         @Override
-        protected Icon getIcon() {
-            return isHovered() || isFocused() ? Icon.COG : Icon.COG_DISABLED;
+        protected Identifier getIcon() {
+            return isHovered() || isFocused() ? Icons.COG : Icons.COG_DISABLED;
         }
     }
 }

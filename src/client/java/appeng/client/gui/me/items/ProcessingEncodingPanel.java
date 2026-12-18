@@ -14,7 +14,7 @@ import appeng.client.gui.widgets.Scrollbar;
 import appeng.core.AppEng;
 import appeng.core.localization.GuiText;
 import appeng.menu.SlotSemantics;
-import appeng.util.Icon;
+import appeng.util.Icons;
 
 public class ProcessingEncodingPanel extends EncodingModePanel {
     private static final Identifier BG = AppEng.makeId("background/pattern_mode_processing");
@@ -88,8 +88,8 @@ public class ProcessingEncodingPanel extends EncodingModePanel {
     }
 
     @Override
-    Icon getIcon() {
-        return Icon.TAB_PROCESSING;
+    Identifier getIcon() {
+        return Icons.TAB_PROCESSING;
     }
 
     @Override

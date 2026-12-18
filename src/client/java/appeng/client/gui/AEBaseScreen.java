@@ -1015,7 +1015,7 @@ public abstract class AEBaseScreen<T extends AEBaseMenu> extends AbstractContain
         // If the slot has a background icon, render it, but only if the slot is empty
         // or it requests the icon to be always drawn
         if ((s.renderIconWithItem() || is.isEmpty()) && s.isSlotEnabled() && s.getIcon() != null) {
-            Blitter.icon(s.getIcon())
+            Blitter.guiSprite(s.getIcon())
                     .dest(s.x, s.y)
                     .opacity(s.getOpacityOfIcon())
                     .blit(guiGraphics);

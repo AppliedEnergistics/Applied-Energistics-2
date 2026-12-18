@@ -19,7 +19,7 @@ import appeng.core.AppEng;
 import appeng.core.localization.ButtonToolTips;
 import appeng.core.localization.GuiText;
 import appeng.menu.SlotSemantics;
-import appeng.util.Icon;
+import appeng.util.Icons;
 
 public class CraftingEncodingPanel extends EncodingModePanel {
     private static final Identifier BG = AppEng.makeId("background/pattern_mode_crafting");
@@ -42,8 +42,8 @@ public class CraftingEncodingPanel extends EncodingModePanel {
     }
 
     @Override
-    Icon getIcon() {
-        return Icon.TAB_CRAFTING;
+    Identifier getIcon() {
+        return Icons.TAB_CRAFTING;
     }
 
     @Override
@@ -53,8 +53,8 @@ public class CraftingEncodingPanel extends EncodingModePanel {
 
     private ToggleButton createCraftingSubstitutionButton(WidgetContainer widgets) {
         var button = new ToggleButton(
-                Icon.S_SUBSTITUTION_ENABLED,
-                Icon.S_SUBSTITUTION_DISABLED,
+                Icons.S_SUBSTITUTION_ENABLED,
+                Icons.S_SUBSTITUTION_DISABLED,
                 menu::setSubstitute);
         button.setHalfSize(true);
         button.setDisableBackground(true);
@@ -70,8 +70,8 @@ public class CraftingEncodingPanel extends EncodingModePanel {
 
     private ToggleButton createCraftingFluidSubstitutionButton(WidgetContainer widgets) {
         var button = new ToggleButton(
-                Icon.S_FLUID_SUBSTITUTION_ENABLED,
-                Icon.S_FLUID_SUBSTITUTION_DISABLED,
+                Icons.S_FLUID_SUBSTITUTION_ENABLED,
+                Icons.S_FLUID_SUBSTITUTION_DISABLED,
                 menu::setSubstituteFluids);
         button.setHalfSize(true);
         button.setDisableBackground(true);

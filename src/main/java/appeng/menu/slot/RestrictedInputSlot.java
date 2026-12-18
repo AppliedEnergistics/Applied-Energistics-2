@@ -19,6 +19,7 @@
 package appeng.menu.slot;
 
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
@@ -40,7 +41,7 @@ import appeng.blockentity.misc.InscriberRecipes;
 import appeng.blockentity.qnb.QuantumBridgeBlockEntity;
 import appeng.core.definitions.AEItems;
 import appeng.crafting.pattern.EncodedPatternItem;
-import appeng.util.Icon;
+import appeng.util.Icons;
 import appeng.util.Platform;
 
 /**
@@ -208,46 +209,46 @@ public class RestrictedInputSlot extends AppEngSlot {
     }
 
     public enum PlacableItemType {
-        STORAGE_CELLS(Icon.BACKGROUND_STORAGE_CELL),
-        ORE(Icon.BACKGROUND_ORE),
-        STORAGE_COMPONENT(Icon.BACKGROUND_STORAGE_COMPONENT),
+        STORAGE_CELLS(Icons.BACKGROUND_STORAGE_CELL),
+        ORE(Icons.BACKGROUND_ORE),
+        STORAGE_COMPONENT(Icons.BACKGROUND_STORAGE_COMPONENT),
         /**
          * Only allows items that have a registered {@link IGridLinkableHandler}.
          */
-        GRID_LINKABLE_ITEM(Icon.BACKGROUND_WIRELESS_TERM),
-        TRASH(Icon.BACKGROUND_TRASH),
+        GRID_LINKABLE_ITEM(Icons.BACKGROUND_WIRELESS_TERM),
+        TRASH(Icons.BACKGROUND_TRASH),
         /**
          * Accepts {@link AEItems#CRAFTING_PATTERN}, {@link AEItems#PROCESSING_PATTERN},
          * {@link AEItems#SMITHING_TABLE_PATTERN} or {@link AEItems#STONECUTTING_PATTERN}.
          */
-        ENCODED_AE_PATTERN(Icon.BACKGROUND_ENCODED_PATTERN),
+        ENCODED_AE_PATTERN(Icons.BACKGROUND_ENCODED_PATTERN),
         /**
          * Only accepts {@link AEItems#CRAFTING_PATTERN} and {@link AEItems#STONECUTTING_PATTERN}.
          */
-        MOLECULAR_ASSEMBLER_PATTERN(Icon.BACKGROUND_BLANK_PATTERN),
+        MOLECULAR_ASSEMBLER_PATTERN(Icons.BACKGROUND_BLANK_PATTERN),
         /**
          * An encoded pattern from any mod (AE2 or otherwise). Delegates to AE2 API to identify such items.
          */
-        PROVIDER_PATTERN(Icon.BACKGROUND_BLANK_PATTERN),
-        ENCODED_PATTERN(Icon.BACKGROUND_ENCODED_PATTERN),
-        PATTERN(Icon.BACKGROUND_BLANK_PATTERN),
-        BLANK_PATTERN(Icon.BACKGROUND_BLANK_PATTERN),
-        POWERED_TOOL(Icon.BACKGROUND_CHARGABLE),
-        RANGE_BOOSTER(Icon.BACKGROUND_WIRELESS_BOOSTER),
-        QE_SINGULARITY(Icon.BACKGROUND_SINGULARITY),
-        SPATIAL_STORAGE_CELLS(Icon.BACKGROUND_SPATIAL_CELL),
-        SPATIAL_STORAGE_CELLS_NO_SHADOW(Icon.BACKGROUND_SPATIAL_CELL_NO_SHADOW),
-        FUEL(Icon.BACKGROUND_FUEL),
-        UPGRADES(Icon.BACKGROUND_UPGRADE),
-        WORKBENCH_CELL(Icon.BACKGROUND_STORAGE_CELL),
-        VIEW_CELL(Icon.BACKGROUND_VIEW_CELL),
-        INSCRIBER_PLATE(Icon.BACKGROUND_PLATE),
-        INSCRIBER_INPUT(Icon.BACKGROUND_INGOT),
-        METAL_INGOTS(Icon.BACKGROUND_INGOT);
+        PROVIDER_PATTERN(Icons.BACKGROUND_BLANK_PATTERN),
+        ENCODED_PATTERN(Icons.BACKGROUND_ENCODED_PATTERN),
+        PATTERN(Icons.BACKGROUND_BLANK_PATTERN),
+        BLANK_PATTERN(Icons.BACKGROUND_BLANK_PATTERN),
+        POWERED_TOOL(Icons.BACKGROUND_CHARGABLE),
+        RANGE_BOOSTER(Icons.BACKGROUND_WIRELESS_BOOSTER),
+        QE_SINGULARITY(Icons.BACKGROUND_SINGULARITY),
+        SPATIAL_STORAGE_CELLS(Icons.BACKGROUND_SPATIAL_CELL),
+        SPATIAL_STORAGE_CELLS_NO_SHADOW(Icons.BACKGROUND_SPATIAL_CELL_NO_SHADOW),
+        FUEL(Icons.BACKGROUND_FUEL),
+        UPGRADES(Icons.BACKGROUND_UPGRADE),
+        WORKBENCH_CELL(Icons.BACKGROUND_STORAGE_CELL),
+        VIEW_CELL(Icons.BACKGROUND_VIEW_CELL),
+        INSCRIBER_PLATE(Icons.BACKGROUND_PLATE),
+        INSCRIBER_INPUT(Icons.BACKGROUND_INGOT),
+        METAL_INGOTS(Icons.BACKGROUND_INGOT);
 
-        public final Icon icon;
+        public final Identifier icon;
 
-        PlacableItemType(Icon o) {
+        PlacableItemType(Identifier o) {
             this.icon = o;
         }
     }

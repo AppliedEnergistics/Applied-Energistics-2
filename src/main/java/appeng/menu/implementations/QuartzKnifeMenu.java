@@ -20,6 +20,7 @@ package appeng.menu.implementations;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Prediction;
 import net.minecraft.world.entity.player.Inventory;
@@ -38,7 +39,6 @@ import appeng.menu.SlotSemantics;
 import appeng.menu.guisync.ClientActionKey;
 import appeng.menu.slot.OutputSlot;
 import appeng.menu.slot.RestrictedInputSlot;
-import appeng.util.Icon;
 import appeng.util.inv.AppEngInternalInventory;
 
 /**
@@ -85,7 +85,7 @@ public class QuartzKnifeMenu extends AEBaseMenu {
     }
 
     private class QuartzKniveSlot extends OutputSlot {
-        QuartzKniveSlot(InternalInventory inv, int invSlot, Icon icon) {
+        QuartzKniveSlot(InternalInventory inv, int invSlot, Identifier icon) {
             super(inv, invSlot, icon);
         }
 

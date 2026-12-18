@@ -35,7 +35,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
 
 import appeng.core.AppEng;
-import appeng.util.Icon;
 
 /**
  * Utility class for drawing rectangular textures in the UI.
@@ -134,18 +133,14 @@ public final class Blitter {
                         sprite.contents().height() - top - bottom);
     }
 
+    /**
+     * Creates a blitter for the given GUI sprite, resolved for the current UI theme. Since the theme and the GUI atlas
+     * can change at any time, do not store the result.
+     */
     public static Blitter guiSprite(Identifier resourceLocation) {
         var sprites = Minecraft.getInstance().getAtlasManager().getAtlasOrThrow(AtlasIds.GUI);
         var sprite = sprites.getSprite(Theme.resolveGuiSprite(resourceLocation));
         return sprite(sprite);
-    }
-
-    /**
-     * Creates a blitter for the GUI sprite of the given icon, resolved for the current UI theme. Since the theme and
-     * the GUI atlas can change at any time, do not store the result.
-     */
-    public static Blitter icon(Icon icon) {
-        return guiSprite(icon.getSprite());
     }
 
     public Blitter copy() {

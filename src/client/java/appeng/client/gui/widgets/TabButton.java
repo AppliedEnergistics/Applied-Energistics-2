@@ -26,14 +26,15 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 
 import appeng.client.gui.style.Blitter;
-import appeng.util.Icon;
+import appeng.util.Icons;
 
 public class TabButton extends Button implements ITooltip {
     private Style style = Style.BOX;
-    private Icon icon = null;
+    private Identifier icon = null;
     private ItemStack item;
 
     private boolean selected;
@@ -46,7 +47,7 @@ public class TabButton extends Button implements ITooltip {
         HORIZONTAL
     }
 
-    public TabButton(Icon ico, Component message, OnPress onPress) {
+    public TabButton(Identifier ico, Component message, OnPress onPress) {
         super(0, 0, 22, 22, message, onPress, Button.DEFAULT_NARRATION);
 
         this.icon = ico;
@@ -72,20 +73,20 @@ public class TabButton extends Button implements ITooltip {
             // Selects the button border from the sprite-sheet, where each type occupies a
             // 2x2 slot
             var backdrop = switch (this.style) {
-                case CORNER -> this.isFocused() ? Icon.TAB_BUTTON_BACKGROUND_BORDERLESS_FOCUS
-                        : Icon.TAB_BUTTON_BACKGROUND_BORDERLESS;
-                case BOX -> this.isFocused() ? Icon.TAB_BUTTON_BACKGROUND_FOCUS : Icon.TAB_BUTTON_BACKGROUND;
+                case CORNER -> this.isFocused() ? Icons.TAB_BUTTON_BACKGROUND_BORDERLESS_FOCUS
+                        : Icons.TAB_BUTTON_BACKGROUND_BORDERLESS;
+                case BOX -> this.isFocused() ? Icons.TAB_BUTTON_BACKGROUND_FOCUS : Icons.TAB_BUTTON_BACKGROUND;
                 case HORIZONTAL -> {
                     if (this.isFocused()) {
-                        yield Icon.HORIZONTAL_TAB_FOCUS;
+                        yield Icons.HORIZONTAL_TAB_FOCUS;
                     } else if (this.selected) {
-                        yield Icon.HORIZONTAL_TAB_SELECTED;
+                        yield Icons.HORIZONTAL_TAB_SELECTED;
                     }
-                    yield Icon.HORIZONTAL_TAB;
+                    yield Icons.HORIZONTAL_TAB;
                 }
             };
             if (!disableBackground) {
-                Blitter.icon(backdrop).dest(getX(), getY()).blit(guiGraphics);
+                Blitter.guiSprite(backdrop).dest(getX(), getY()).blit(guiGraphics);
             }
 
             var iconX = switch (this.style) {
@@ -100,7 +101,7 @@ public class TabButton extends Button implements ITooltip {
             };
 
             if (this.icon != null) {
-                Blitter.icon(this.icon).dest(getX() + iconX, getY() + iconY - 1).blit(guiGraphics);
+                Blitter.guiSprite(this.icon).dest(getX() + iconX, getY() + iconY - 1).blit(guiGraphics);
             }
 
             if (this.item != null) {
