@@ -255,8 +255,6 @@ public enum GuiText implements LocalizationEnum {
     ToCraft("To Craft: %s"),
     TransformTypeExplode("Explode"),
     TransformTypeThrowInFluid("Throw in %s"),
-    TransparentFacades("Transparent Facades"),
-    TransparentFacadesHint("Controls visibility of facades while the network tool is on your toolbar."),
     Types("Types"),
     Unattached("Unattached"),
     Unformatted("Unformatted"),
