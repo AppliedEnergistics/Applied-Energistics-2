@@ -70,14 +70,22 @@ public class TabButton extends Button implements ITooltip {
         int y = guiGraphics.mouseY();
         float partial = guiGraphics.partialTicks();
         if (this.visible) {
-            // Selects the button border from the sprite-sheet, where each type occupies a
-            // 2x2 slot
+            var highlighted = this.isHovered() || this.isFocused();
+            // Only the box style has a "pressed" sprite, which is drawn 1px lower
+            var pressed = this.style == Style.BOX && this.isHovered();
             var backdrop = switch (this.style) {
-                case CORNER -> this.isFocused() ? Icons.TAB_BUTTON_BACKGROUND_BORDERLESS_FOCUS
+                case CORNER -> highlighted ? Icons.TAB_BUTTON_BACKGROUND_BORDERLESS_FOCUS
                         : Icons.TAB_BUTTON_BACKGROUND_BORDERLESS;
-                case BOX -> this.isFocused() ? Icons.TAB_BUTTON_BACKGROUND_FOCUS : Icons.TAB_BUTTON_BACKGROUND;
+                case BOX -> {
+                    if (pressed) {
+                        yield Icons.TAB_BUTTON_BACKGROUND_HOVER;
+                    } else if (this.isFocused()) {
+                        yield Icons.TAB_BUTTON_BACKGROUND_FOCUS;
+                    }
+                    yield Icons.TAB_BUTTON_BACKGROUND;
+                }
                 case HORIZONTAL -> {
-                    if (this.isFocused()) {
+                    if (highlighted) {
                         yield Icons.HORIZONTAL_TAB_FOCUS;
                     } else if (this.selected) {
                         yield Icons.HORIZONTAL_TAB_SELECTED;
@@ -98,7 +106,7 @@ public class TabButton extends Button implements ITooltip {
                 case CORNER -> 1;
                 case BOX -> 2;
                 case HORIZONTAL -> 3;
-            };
+            } + (pressed ? 1 : 0);
 
             if (this.icon != null) {
                 Blitter.guiSprite(this.icon).dest(getX() + iconX, getY() + iconY - 1).blit(guiGraphics);

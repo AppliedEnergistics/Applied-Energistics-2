@@ -179,6 +179,7 @@ public final class Icons {
     public static final Identifier TAB_BUTTON_BACKGROUND_BORDERLESS_FOCUS = icon(
             "tab_button_background_borderless_focus");
     public static final Identifier TAB_BUTTON_BACKGROUND_FOCUS = icon("tab_button_background_focus");
+    public static final Identifier TAB_BUTTON_BACKGROUND_HOVER = icon("tab_button_background_hover");
 
     public static final Identifier SCHEDULING_DEFAULT = icon("scheduling_default");
     public static final Identifier SCHEDULING_ROUND_ROBIN = icon("scheduling_round_robin");
