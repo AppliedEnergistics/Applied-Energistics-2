@@ -1,42 +1,44 @@
 package appeng.client.integrations.jei;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.resources.Identifier;
 
 import mezz.jei.api.gui.drawable.IDrawable;
 
 import appeng.client.gui.style.Blitter;
-import appeng.util.Icon;
 
 /**
- * Creates {@link IDrawable} from {@link Icon}
+ * Creates {@link IDrawable} from an icon sprite, such as those in {@link appeng.util.Icons}. The sprite is resolved
+ * when it is drawn, since JEI creates drawables before the GUI atlas is loaded, and the UI theme can change at any
+ * time.
  */
 final class IconDrawable implements IDrawable {
-    private final Blitter blitter;
+    private final Identifier icon;
     private final int x;
     private final int y;
 
-    IconDrawable(Icon icon, int x, int y) {
-        this.blitter = Blitter.icon(icon);
+    IconDrawable(Identifier icon, int x, int y) {
+        this.icon = icon;
         this.x = x;
         this.y = y;
     }
 
-    IconDrawable(Icon icon) {
+    IconDrawable(Identifier icon) {
         this(icon, 0, 0);
     }
 
     @Override
     public int getWidth() {
-        return blitter.getSrcWidth();
+        return Blitter.guiSprite(icon).getSrcWidth();
     }
 
     @Override
     public int getHeight() {
-        return blitter.getSrcHeight();
+        return Blitter.guiSprite(icon).getSrcHeight();
     }
 
     @Override
     public void draw(GuiGraphicsExtractor guiGraphics, int xOffset, int yOffset) {
-        blitter.dest(x + xOffset, y + yOffset).blit(guiGraphics);
+        Blitter.guiSprite(icon).dest(x + xOffset, y + yOffset).blit(guiGraphics);
     }
 }

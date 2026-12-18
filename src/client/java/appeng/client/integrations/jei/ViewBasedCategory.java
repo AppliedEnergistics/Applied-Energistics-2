@@ -8,6 +8,7 @@ import com.google.common.cache.CacheLoader;
 import com.google.common.cache.LoadingCache;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.resources.Identifier;
 
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.builder.ITooltipBuilder;
@@ -21,7 +22,6 @@ import mezz.jei.api.recipe.category.IRecipeCategory;
 import appeng.client.integrations.jei.widgets.View;
 import appeng.client.integrations.jei.widgets.Widget;
 import appeng.client.integrations.jei.widgets.WidgetFactory;
-import appeng.util.Icon;
 import appeng.util.Platform;
 
 public abstract class ViewBasedCategory<T> implements IRecipeCategory<T> {
@@ -88,10 +88,8 @@ public abstract class ViewBasedCategory<T> implements IRecipeCategory<T> {
         }
     }
 
-    protected final IDrawable getIconDrawable(Icon icon) {
-        return guiHelper.drawableBuilder(Icon.TEXTURE, icon.x, icon.y, icon.width, icon.height)
-                .setTextureSize(Icon.TEXTURE_WIDTH, Icon.TEXTURE_HEIGHT)
-                .build();
+    protected final IDrawable getIconDrawable(Identifier icon) {
+        return new IconDrawable(icon);
     }
 
     private List<Widget> getWidgets(CachedView cachedView) {

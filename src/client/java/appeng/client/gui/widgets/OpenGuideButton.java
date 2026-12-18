@@ -3,9 +3,10 @@ package appeng.client.gui.widgets;
 import java.util.List;
 
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 
 import appeng.core.localization.ButtonToolTips;
-import appeng.util.Icon;
+import appeng.util.Icons;
 
 public class OpenGuideButton extends IconButton {
     public OpenGuideButton(OnPress onPress) {
@@ -20,7 +21,7 @@ public class OpenGuideButton extends IconButton {
     }
 
     @Override
-    protected Icon getIcon() {
-        return Icon.HELP;
+    protected Identifier getIcon() {
+        return Icons.HELP;
     }
 }

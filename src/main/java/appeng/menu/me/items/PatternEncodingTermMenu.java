@@ -68,7 +68,7 @@ import appeng.menu.slot.RestrictedInputSlot;
 import appeng.parts.encoding.EncodingMode;
 import appeng.parts.encoding.PatternEncodingLogic;
 import appeng.util.ConfigInventory;
-import appeng.util.Icon;
+import appeng.util.Icons;
 
 /**
  * Can only be used with a host that implements {@link PatternEncodingLogic}.
@@ -165,7 +165,7 @@ public class PatternEncodingTermMenu extends MEStorageMenu {
             this.addSlot(this.processingOutputSlots[i] = new FakeSlot(encodedOutputs, i),
                     SlotSemantics.PROCESSING_OUTPUTS);
         }
-        this.processingOutputSlots[0].setIcon(Icon.BACKGROUND_PRIMARY_OUTPUT);
+        this.processingOutputSlots[0].setIcon(Icons.BACKGROUND_PRIMARY_OUTPUT);
 
         // Input for stonecutting pattern encoding
         this.addSlot(this.stonecuttingInputSlot = new FakeSlot(encodedInputs, 0),

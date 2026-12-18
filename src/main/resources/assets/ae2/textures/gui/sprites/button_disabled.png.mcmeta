@@ -4,7 +4,12 @@
             "type": "nine_slice",
             "width": 200,
             "height": 20,
-            "border": 3
+            "border": {
+                "left": 3,
+                "top": 4,
+                "right": 3,
+                "bottom": 3
+            }
         }
     }
 }

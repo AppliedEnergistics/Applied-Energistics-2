@@ -35,7 +35,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
 
 import appeng.core.AppEng;
-import appeng.util.Icon;
 
 /**
  * Utility class for drawing rectangular textures in the UI.
@@ -134,15 +133,14 @@ public final class Blitter {
                         sprite.contents().height() - top - bottom);
     }
 
+    /**
+     * Creates a blitter for the given GUI sprite, resolved for the current UI theme. Since the theme and the GUI atlas
+     * can change at any time, do not store the result.
+     */
     public static Blitter guiSprite(Identifier resourceLocation) {
         var sprites = Minecraft.getInstance().getAtlasManager().getAtlasOrThrow(AtlasIds.GUI);
-        var sprite = sprites.getSprite(resourceLocation);
+        var sprite = sprites.getSprite(Theme.resolveGuiSprite(resourceLocation));
         return sprite(sprite);
-    }
-
-    public static Blitter icon(Icon icon) {
-        return Blitter.texture(Icon.TEXTURE, Icon.TEXTURE_WIDTH, Icon.TEXTURE_HEIGHT)
-                .src(icon.x, icon.y, icon.width, icon.height);
     }
 
     public Blitter copy() {
@@ -323,7 +321,8 @@ public final class Blitter {
         }
 
         var pipeline = blending ? GuiPipeline.TEXTURED : GuiPipeline.OPAQUE_TEXTURED_BACKGROUND;
-        var texture = Minecraft.getInstance().getTextureManager().getTexture(this.texture);
+        // Resolve the texture when drawing to allow the UI theme to be switched at any time
+        var texture = Minecraft.getInstance().getTextureManager().getTexture(Theme.resolveTexture(this.texture));
         guiGraphics.submitGuiElementRenderState(new BlitRenderState(
                 pipeline,
                 TextureSetup.singleTexture(texture.textureView(), texture.sampler()),

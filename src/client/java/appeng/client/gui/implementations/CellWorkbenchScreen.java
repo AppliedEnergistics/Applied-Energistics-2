@@ -40,7 +40,7 @@ import appeng.client.gui.widgets.ToggleButton;
 import appeng.core.definitions.AEItems;
 import appeng.core.localization.GuiText;
 import appeng.menu.implementations.CellWorkbenchMenu;
-import appeng.util.Icon;
+import appeng.util.Icons;
 
 public class CellWorkbenchScreen extends UpgradeableScreen<CellWorkbenchMenu> {
 
@@ -56,7 +56,7 @@ public class CellWorkbenchScreen extends UpgradeableScreen<CellWorkbenchMenu> {
                 new SettingToggleButton<>(Settings.FUZZY_MODE, FuzzyMode.IGNORE_ALL, this::toggleFuzzyMode));
         this.addToLeftToolbar(new ActionButton(ActionItems.COG, act -> menu.partition()));
         this.addToLeftToolbar(new ActionButton(ActionItems.CLOSE, act -> menu.clear()));
-        this.copyMode = this.addToLeftToolbar(new ToggleButton(Icon.COPY_MODE_ON, Icon.COPY_MODE_OFF,
+        this.copyMode = this.addToLeftToolbar(new ToggleButton(Icons.COPY_MODE_ON, Icons.COPY_MODE_OFF,
                 GuiText.CopyMode.text(), GuiText.CopyModeDesc.text(), act -> menu.nextWorkBenchCopyMode()));
     }
 

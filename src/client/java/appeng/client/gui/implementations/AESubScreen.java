@@ -28,7 +28,7 @@ import appeng.client.gui.widgets.TabButton;
 import appeng.core.network.ServerboundPacket;
 import appeng.core.network.serverbound.SwitchGuisPacket;
 import appeng.menu.ISubMenu;
-import appeng.util.Icon;
+import appeng.util.Icons;
 
 /**
  * Utility class for sub-screens of other menus that allow returning to the primary menu UI.
@@ -46,7 +46,7 @@ public final class AESubScreen {
         if (label == null) {
             label = subMenu.getHost().getMainMenuIcon().getHoverName();
         }
-        TabButton button = new TabButton(Icon.BACK, label,
+        TabButton button = new TabButton(Icons.BACK, label,
                 btn -> {
                     goBack();
                 });

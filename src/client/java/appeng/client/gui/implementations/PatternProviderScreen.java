@@ -34,7 +34,7 @@ import appeng.core.localization.GuiText;
 import appeng.core.network.ServerboundPacket;
 import appeng.core.network.serverbound.ConfigButtonPacket;
 import appeng.menu.implementations.PatternProviderMenu;
-import appeng.util.Icon;
+import appeng.util.Icons;
 
 public class PatternProviderScreen<C extends PatternProviderMenu> extends AEBaseScreen<C> {
 
@@ -55,8 +55,8 @@ public class PatternProviderScreen<C extends PatternProviderMenu> extends AEBase
 
         widgets.addOpenPriorityButton();
 
-        this.showInPatternAccessTerminalButton = new ToggleButton(Icon.PATTERN_ACCESS_SHOW,
-                Icon.PATTERN_ACCESS_HIDE,
+        this.showInPatternAccessTerminalButton = new ToggleButton(Icons.PATTERN_ACCESS_SHOW,
+                Icons.PATTERN_ACCESS_HIDE,
                 GuiText.PatternAccessTerminal.text(), GuiText.PatternAccessTerminalHint.text(),
                 btn -> selectNextPatternProviderMode());
         this.addToLeftToolbar(this.showInPatternAccessTerminalButton);

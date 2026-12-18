@@ -31,7 +31,7 @@ import appeng.client.gui.widgets.TabButton;
 import appeng.core.localization.GuiText;
 import appeng.menu.SlotSemantics;
 import appeng.menu.me.items.PatternEncodingTermMenu;
-import appeng.util.Icon;
+import appeng.util.Icons;
 
 /**
  * Allows precisely setting the amount to use for a processing pattern slot.
@@ -58,7 +58,7 @@ public class SetProcessingPatternAmountScreen<C extends PatternEncodingTermMenu>
         widgets.addButton("save", GuiText.Set.text(), this::confirm);
 
         var icon = getMenu().getHost().getMainMenuIcon();
-        var button = new TabButton(Icon.BACK, icon.getHoverName(), btn -> {
+        var button = new TabButton(Icons.BACK, icon.getHoverName(), btn -> {
             returnToParent();
         });
         widgets.add("back", button);
