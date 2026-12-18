@@ -112,10 +112,6 @@ public final class PanelBlitter {
         return addBounds(rect.getX(), rect.getY(), rect.getWidth(), rect.getHeight());
     }
 
-    public PanelBlitter addBounds(LytRect rect) {
-        return addBounds(rect.x(), rect.y(), rect.width(), rect.height());
-    }
-
     public PanelBlitter addBounds(int x, int y, int width, int height) {
         if (width > 0 && height > 0) {
             rects.add(new LytRect(x, y, width, height));
