@@ -22,8 +22,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 
-import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.renderer.Rect2i;
@@ -31,8 +29,6 @@ import net.minecraft.client.renderer.Rect2i;
 import appeng.client.Point;
 import appeng.client.gui.AEBaseScreen;
 import appeng.client.gui.ICompositeWidget;
-import appeng.client.gui.style.Theme;
-import appeng.core.AppEng;
 
 /**
  * A stacked button panel on the left or right side of our UIs.
@@ -42,6 +38,8 @@ public class VerticalButtonBar implements ICompositeWidget {
     private static final int VERTICAL_SPACING = 6;
     // The margin between the right side of the buttons and the GUI
     private static final int MARGIN = 2;
+    // Horizontal distance between the buttons and the outer edge of the background panel (incl. its border)
+    private static final int PANEL_PADDING = 4;
     private final List<Button> buttons = new ArrayList<>();
     // The origin of the last initialized screen in window coordinates
     private Point screenOrigin = Point.ZERO;
@@ -123,12 +121,20 @@ public class VerticalButtonBar implements ICompositeWidget {
     }
 
     @Override
-    public void drawBackgroundLayer(GuiGraphicsExtractor guiGraphics, Rect2i bounds, Point mouse) {
-        guiGraphics.blitSprite(GuiPipeline.TEXTURED,
-                Theme.resolveGuiSprite(AppEng.makeId("vertical_buttons_bg")),
-                bounds.getX() + this.bounds.getX() - 2,
-                bounds.getY() + this.bounds.getY() - 1,
-                this.bounds.getWidth() + 1,
-                this.bounds.getHeight() + 4);
+    public void addBackgroundPanels(PanelBlitter panels) {
+        if (bounds.getWidth() == 0) {
+            return;
+        }
+
+        // The buttons span [bounds.x + MARGIN, bounds.right - MARGIN). Pad them equally on the left and right, so
+        // the buttons stay fully inside the panel even where the bar extends past the bottom of the screen.
+        // On the right, the padding overlaps the screen's window border, so both merge into a single window.
+        int buttonsLeft = bounds.getX() + MARGIN;
+        int buttonsWidth = bounds.getWidth() - 2 * MARGIN;
+        panels.addBounds(
+                buttonsLeft - PANEL_PADDING,
+                bounds.getY() - 1,
+                buttonsWidth + 2 * PANEL_PADDING,
+                bounds.getHeight() + PANEL_PADDING);
     }
 }
