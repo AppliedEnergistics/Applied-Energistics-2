@@ -19,6 +19,7 @@
 package appeng.datagen;
 
 import net.minecraft.core.registries.Registries;
+import net.minecraft.server.packs.PackType;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
@@ -88,6 +89,7 @@ public class AE2DataGenerators {
 
         // Models
         event.addProvider(AE2ModelProvider.create(
+                event.getResourceManager(PackType.CLIENT_RESOURCES),
                 BlockModelProvider::new,
                 DecorationModelProvider::new,
                 ItemModelProvider::new,

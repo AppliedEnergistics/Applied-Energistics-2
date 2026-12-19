@@ -54,6 +54,13 @@ public class ItemTagsProvider extends net.neoforged.neoforge.common.data.ItemTag
 
     @Override
     protected void addTags(HolderLookup.Provider registries) {
+        addItemTags();
+
+        // Items copied from block tags are covered by the block tags provider
+        SkyStoneTags.addItemVariants(builders);
+    }
+
+    private void addItemTags() {
         copyBlockTags();
 
         // Allow the annihilation plane to be enchanted with silk touch, fortune, efficiency & unbreaking
@@ -186,6 +193,18 @@ public class ItemTagsProvider extends net.neoforged.neoforge.common.data.ItemTag
         tag(ConventionTags.INTERFACE)
                 .add(AEParts.INTERFACE.asItem())
                 .add(AEBlocks.INTERFACE.asItem());
+
+        // The sky stone variants are added automatically
+        tag(ConventionTags.ENERGY_CELL).add(AEBlocks.ENERGY_CELL.asItem());
+        tag(ConventionTags.DENSE_ENERGY_CELL).add(AEBlocks.DENSE_ENERGY_CELL.asItem());
+        tag(ConventionTags.ME_CHEST).add(AEBlocks.ME_CHEST.asItem());
+        tag(ConventionTags.TERMINAL).add(AEParts.TERMINAL.asItem());
+        tag(ConventionTags.CRAFTING_TERMINAL).add(AEParts.CRAFTING_TERMINAL.asItem());
+        tag(ConventionTags.ENERGY_ACCEPTOR).add(AEBlocks.ENERGY_ACCEPTOR.asItem());
+        tag(ConventionTags.DRIVE).add(AEBlocks.DRIVE.asItem());
+        tag(ConventionTags.IO_PORT).add(AEBlocks.IO_PORT.asItem());
+        tag(ConventionTags.STORAGE_MONITOR).add(AEParts.STORAGE_MONITOR.asItem());
+        tag(ConventionTags.CABLE_ANCHOR).add(AEParts.CABLE_ANCHOR.asItem());
 
         tag(ConventionTags.ILLUMINATED_PANEL)
                 .add(AEParts.MONITOR.asItem())

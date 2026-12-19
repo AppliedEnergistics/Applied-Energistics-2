@@ -1,0 +1,6 @@
+{
+  "parent": "ae2:block/condenser",
+  "textures": {
+    "all": "ae2:block/sky_stone/condenser"
+  }
+}

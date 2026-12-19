@@ -46,7 +46,9 @@ import net.neoforged.neoforge.client.model.quad.QuadTransforms;
 
 import appeng.api.client.StorageCellModels;
 import appeng.api.orientation.BlockOrientation;
+import appeng.block.AEBaseBlock;
 import appeng.blockentity.storage.MEChestBlockEntity;
+import appeng.client.render.SkyStoneModels;
 import appeng.util.Platform;
 
 /**
@@ -101,6 +103,9 @@ public class MEChestRenderer implements BlockEntityRenderer<MEChestBlockEntity, 
         var cellModelKey = StorageCellModels.standaloneModel(cellItem);
         if (cellModelKey == null) {
             cellModelKey = StorageCellModels.getDefaultStandaloneModel();
+        }
+        if (AEBaseBlock.isSkyStoneVariant(be.getBlockState())) {
+            cellModelKey = SkyStoneModels.getCellModel(cellModelKey);
         }
         var model = modelManager.getStandaloneModel(cellModelKey);
         var blockAndTintGetter = (BlockAndTintGetter) be.getLevel();

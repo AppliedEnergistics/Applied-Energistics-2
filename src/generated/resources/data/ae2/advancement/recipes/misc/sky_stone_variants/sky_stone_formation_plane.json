@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_formation_plane": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ae2:formation_plane"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "ae2:sky_stone_variants/sky_stone_formation_plane"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_formation_plane"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "ae2:sky_stone_variants/sky_stone_formation_plane"
+    ]
+  }
+}

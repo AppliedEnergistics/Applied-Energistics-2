@@ -43,6 +43,7 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.DyedItemColor;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 
@@ -58,6 +59,7 @@ import appeng.api.inventories.InternalInventory;
 import appeng.api.upgrades.IUpgradeableObject;
 import appeng.api.util.IConfigurableObject;
 import appeng.core.ConventionTags;
+import appeng.core.definitions.SkyStoneVariants;
 import appeng.core.localization.GuiText;
 import appeng.core.localization.InGameTooltip;
 import appeng.core.localization.PlayerMessages;
@@ -74,6 +76,15 @@ public class MemoryCardItem extends AEBaseItem implements IMemoryCard {
 
     public MemoryCardItem(Properties properties) {
         super(properties);
+    }
+
+    /**
+     * The name stored on a memory card to identify which kind of machine its settings were exported from. Settings are
+     * only fully imported into machines with the same name. Styled variants of a machine (i.e. sky stone variants) use
+     * the name of their base variant, so settings can be copied between them.
+     */
+    public static Component getSettingsSourceName(ItemLike item) {
+        return SkyStoneVariants.getBase(item).getDefaultInstance().getItemName();
     }
 
     public static void exportGenericSettings(Object exportFrom, DataComponentMap.Builder builder) {

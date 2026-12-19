@@ -1,0 +1,8 @@
+{
+  "parent": "ae2:item/storage_bus",
+  "textures": {
+    "back": "ae2:part/sky_stone/storage_bus_back",
+    "front": "ae2:part/sky_stone/storage_bus",
+    "sides": "ae2:part/sky_stone/storage_bus_sides"
+  }
+}

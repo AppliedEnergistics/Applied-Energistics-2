@@ -1,7 +1,7 @@
 {
   "type": "minecraft:crafting_shaped",
   "key": {
-    "a": "ae2:energy_cell",
+    "a": "#ae2:energy_cell",
     "b": "ae2:calculation_processor"
   },
   "pattern": [

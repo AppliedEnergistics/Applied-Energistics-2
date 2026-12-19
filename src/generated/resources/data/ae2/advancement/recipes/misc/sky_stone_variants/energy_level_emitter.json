@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_sky_stone_energy_level_emitter": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ae2:sky_stone_energy_level_emitter"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "ae2:sky_stone_variants/energy_level_emitter"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_sky_stone_energy_level_emitter"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "ae2:sky_stone_variants/energy_level_emitter"
+    ]
+  }
+}

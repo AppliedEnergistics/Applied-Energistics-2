@@ -72,6 +72,8 @@ import appeng.api.util.AECableType;
 import appeng.api.util.AEColor;
 import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.AEParts;
+import appeng.core.definitions.SkyStoneVariants;
+import appeng.helpers.SkyStoneVariantConversion;
 import appeng.items.tools.MemoryCardItem;
 import appeng.parts.automation.PartModelData;
 import appeng.util.IDebugExportable;
@@ -340,7 +342,8 @@ public abstract class AEBasePart
             return false;
         }
 
-        Item partItem = getPartItem().asItem();
+        // Sky stone variants share the settings of their base variant
+        Item partItem = SkyStoneVariants.getBase(getPartItem());
 
         // Blocks and parts share the same soul!
         if (AEParts.INTERFACE.asItem() == partItem) {
@@ -349,7 +352,7 @@ public abstract class AEBasePart
             partItem = AEBlocks.PATTERN_PROVIDER.asItem();
         }
 
-        var name = partItem.getDefaultInstance().getItemName();
+        var name = MemoryCardItem.getSettingsSourceName(partItem);
 
         if (InteractionUtil.isInAlternateUseMode(player)) {
             var settings = exportSettings(SettingsFrom.MEMORY_CARD);
@@ -372,6 +375,9 @@ public abstract class AEBasePart
 
     @Override
     public boolean onUseItemOn(ItemStack heldItem, Player player, InteractionHand hand, Vec3 pos) {
+        if (SkyStoneVariantConversion.tryConvertPart(this, heldItem, player)) {
+            return true;
+        }
         if (useMemoryCard(heldItem, player)) {
             return true;
         }

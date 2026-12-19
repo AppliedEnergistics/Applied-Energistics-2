@@ -1,0 +1,10 @@
+{
+  "parent": "ae2:part/pattern_provider_base",
+  "textures": {
+    "back": "ae2:part/sky_stone/pattern_provider_back",
+    "front": "ae2:part/sky_stone/pattern_provider",
+    "particle": "ae2:part/sky_stone/pattern_provider_back",
+    "sides": "ae2:part/sky_stone/pattern_provider_sides",
+    "sidesStatus": "ae2:part/sky_stone/monitor_sides_status"
+  }
+}

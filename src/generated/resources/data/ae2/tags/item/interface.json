@@ -1,6 +1,8 @@
 {
   "values": [
     "ae2:cable_interface",
-    "ae2:interface"
+    "ae2:interface",
+    "ae2:sky_stone_cable_interface",
+    "ae2:sky_stone_interface"
   ]
 }

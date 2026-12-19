@@ -184,7 +184,7 @@ public class BlockModelProvider extends ModelSubProvider {
     }
 
     private void drive() {
-        var driveUnbaked = new DriveModel.Unbaked(new SpinnableVariant(makeId("drive_base")));
+        var driveUnbaked = new DriveModel.Unbaked(new SpinnableVariant(makeId("block/drive_base")), false);
         var driveModel = customBlockStateModel(driveUnbaked);
         blockStateOutput.accept(
                 MultiVariantGenerator.dispatch(AEBlocks.DRIVE.block(), driveModel)

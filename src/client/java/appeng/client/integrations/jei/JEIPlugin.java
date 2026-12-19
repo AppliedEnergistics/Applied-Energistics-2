@@ -120,12 +120,15 @@ public class JEIPlugin implements IModPlugin {
                 subTypeInterpreterForIngredientList(AEComponents.STORED_ENERGY));
         subtypeRegistry.registerSubtypeInterpreter(AEItems.WIRELESS_CRAFTING_TERMINAL.asItem(),
                 subTypeInterpreterForIngredientList(AEComponents.STORED_ENERGY));
-        subtypeRegistry.registerSubtypeInterpreter(AEBlocks.ENERGY_CELL.asItem(),
-                subTypeInterpreterForIngredientList(AEComponents.STORED_ENERGY));
-        subtypeRegistry.registerSubtypeInterpreter(AEBlocks.DENSE_ENERGY_CELL.asItem(),
-                subTypeInterpreterForIngredientList(AEComponents.STORED_ENERGY));
-        subtypeRegistry.registerSubtypeInterpreter(AEParts.ANNIHILATION_PLANE.asItem(),
-                subTypeInterpreterForIngredientList(DataComponents.ENCHANTMENTS));
+        for (var energyCell : List.of(AEBlocks.ENERGY_CELL, AEBlocks.SKY_STONE_ENERGY_CELL,
+                AEBlocks.DENSE_ENERGY_CELL, AEBlocks.SKY_STONE_DENSE_ENERGY_CELL)) {
+            subtypeRegistry.registerSubtypeInterpreter(energyCell.asItem(),
+                    subTypeInterpreterForIngredientList(AEComponents.STORED_ENERGY));
+        }
+        for (var plane : List.of(AEParts.ANNIHILATION_PLANE, AEParts.SKY_STONE_ANNIHILATION_PLANE)) {
+            subtypeRegistry.registerSubtypeInterpreter(plane.asItem(),
+                    subTypeInterpreterForIngredientList(DataComponents.ENCHANTMENTS));
+        }
         subtypeRegistry.registerSubtypeInterpreter(AEItems.PORTABLE_ITEM_CELL1K.asItem(),
                 subTypeInterpreterForIngredientList(AEComponents.STORED_ENERGY));
         subtypeRegistry.registerSubtypeInterpreter(AEItems.PORTABLE_ITEM_CELL4K.asItem(),

@@ -138,6 +138,7 @@ import appeng.client.render.AEColorItemTintSource;
 import appeng.client.render.AERenderPipelines;
 import appeng.client.render.ColorableBlockEntityBlockColor;
 import appeng.client.render.FacadeItemModel;
+import appeng.client.render.SkyStoneModels;
 import appeng.client.render.StaticBlockColor;
 import appeng.client.render.StorageCellClientTooltipComponent;
 import appeng.client.render.cablebus.CableBusModel;
@@ -680,6 +681,8 @@ public class AppEngClient extends AppEngBase {
     private void registerStandaloneModels(ModelEvent.RegisterStandalone event) {
         event.register(CrankRenderer.HANDLE_MODEL,
                 SimpleUnbakedStandaloneModel.simpleModelWrapper(CrankRenderer.HANDLE_MODEL_ID));
+        event.register(CrankRenderer.SKY_STONE_HANDLE_MODEL,
+                SimpleUnbakedStandaloneModel.simpleModelWrapper(CrankRenderer.SKY_STONE_HANDLE_MODEL_ID));
 
         // For rendering the ME chest we require the original storage cell models as standalone models
         for (var cellModelKey : StorageCellModels.standaloneModels().values()) {
@@ -689,12 +692,19 @@ public class AppEngClient extends AppEngBase {
         }
         event.register(StorageCellModels.getDefaultStandaloneModel(), SimpleUnbakedStandaloneModel
                 .blockStateModel(Identifier.parse(StorageCellModels.getDefaultStandaloneModel().getName())));
+        // ... and the sky stone versions of AE2's own cell models for sky stone ME chests
+        for (var cellModelKey : SkyStoneModels.getSkyStoneCellStandaloneModels()) {
+            event.register(cellModelKey,
+                    SimpleUnbakedStandaloneModel.blockStateModel(Identifier.parse(cellModelKey.getName())));
+        }
     }
 
     public void registerBlockTintSources(RegisterColorHandlersEvent.BlockTintSources event) {
-        event.register(StaticBlockColor.createTintSources(AEColor.TRANSPARENT), AEBlocks.WIRELESS_ACCESS_POINT.block());
+        event.register(StaticBlockColor.createTintSources(AEColor.TRANSPARENT), AEBlocks.WIRELESS_ACCESS_POINT.block(),
+                AEBlocks.SKY_STONE_WIRELESS_ACCESS_POINT.block());
         event.register(CableBusColor.TINT_SOURCES, AEBlocks.CABLE_BUS.block());
-        event.register(ColorableBlockEntityBlockColor.TINT_SOURCES, AEBlocks.ME_CHEST.block());
+        event.register(ColorableBlockEntityBlockColor.TINT_SOURCES, AEBlocks.ME_CHEST.block(),
+                AEBlocks.SKY_STONE_ME_CHEST.block());
     }
 
     private void receiveRecipes(RecipesReceivedEvent event) {

@@ -1,0 +1,7 @@
+{
+  "parent": "ae2:block/molecular_assembler",
+  "textures": {
+    "base": "ae2:block/sky_stone/molecular_assembler",
+    "particle": "ae2:block/sky_stone/molecular_assembler"
+  }
+}

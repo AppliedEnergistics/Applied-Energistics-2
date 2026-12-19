@@ -1,7 +1,8 @@
 package appeng.init;
 
 import java.util.Optional;
-import java.util.Set;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 import com.google.common.collect.ImmutableSet;
 
@@ -78,7 +79,10 @@ public class InitVillager {
     public static final ResourceKey<VillagerTrade> L5_BUY_SLIME_BALL = tradeKey("fluix_researcher/5/buy_slime_ball");
 
     public static PoiType POI_TYPE = new PoiType(
-            Set.copyOf(AEBlocks.CHARGER.block().getStateDefinition().getPossibleStates()), 1, 1);
+            Stream.of(AEBlocks.CHARGER, AEBlocks.SKY_STONE_CHARGER)
+                    .flatMap(charger -> charger.block().getStateDefinition().getPossibleStates().stream())
+                    .collect(Collectors.toUnmodifiableSet()),
+            1, 1);
     public static final ResourceKey<PoiType> POI_KEY = ResourceKey.create(Registries.POINT_OF_INTEREST_TYPE, ID);
 
     public static final VillagerProfession PROFESSION = new VillagerProfession(

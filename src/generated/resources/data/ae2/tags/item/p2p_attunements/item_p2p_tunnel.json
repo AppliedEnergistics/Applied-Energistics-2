@@ -6,6 +6,9 @@
     "minecraft:hopper",
     "minecraft:chest",
     "minecraft:trapped_chest",
-    "#ae2:interface"
+    "#ae2:interface",
+    "ae2:sky_stone_storage_bus",
+    "ae2:sky_stone_export_bus",
+    "ae2:sky_stone_import_bus"
   ]
 }
