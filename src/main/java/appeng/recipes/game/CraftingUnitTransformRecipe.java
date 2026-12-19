@@ -19,6 +19,7 @@ import net.minecraft.world.item.crafting.display.RecipeDisplay;
 import net.minecraft.world.item.crafting.display.SlotDisplay;
 import net.minecraft.world.level.block.Block;
 
+import appeng.core.definitions.SkyStoneVariants;
 import appeng.recipes.AERecipeTypes;
 import appeng.recipes.MechanicsRecipe;
 
@@ -82,8 +83,10 @@ public class CraftingUnitTransformRecipe extends MechanicsRecipe<RecipeInput> {
      * Search for the resulting upgraded block when upgrading a crafting unit with the given upgrade item.
      */
     public static Block getUpgradedBlock(ServerLevel level, ItemStack upgradeItem) {
+        // Sky stone variants of upgrade items (i.e. the storage monitor) can be used too
+        var baseUpgradeItem = SkyStoneVariants.getBase(upgradeItem.getItem());
         for (var holder : level.recipeAccess().recipeMap().byType(AERecipeTypes.CRAFTING_UNIT_TRANSFORM)) {
-            if (upgradeItem.is(holder.value().getUpgradeItem())) {
+            if (upgradeItem.is(holder.value().getUpgradeItem()) || baseUpgradeItem == holder.value().getUpgradeItem()) {
                 return holder.value().upgradedBlock;
             }
         }

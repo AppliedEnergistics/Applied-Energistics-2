@@ -1,0 +1,7 @@
+{
+  "parent": "ae2:item/wireless_access_point",
+  "textures": {
+    "base": "ae2:block/sky_stone/wireless_access_point",
+    "particle": "ae2:block/sky_stone/wireless_access_point"
+  }
+}

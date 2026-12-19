@@ -138,6 +138,11 @@ public class AEBaseBlockEntity extends BlockEntity
     }
 
     protected Item getItemFromBlockEntity() {
+        // Block entity types can be shared by several blocks (i.e. sky stone variants), prefer the actual block's item
+        var item = getBlockState().getBlock().asItem();
+        if (item != Items.AIR) {
+            return item;
+        }
         return REPRESENTATIVE_ITEMS.getOrDefault(getType(), Items.AIR);
     }
 
@@ -343,7 +348,7 @@ public class AEBaseBlockEntity extends BlockEntity
         if (mode == SettingsFrom.MEMORY_CARD) {
             MemoryCardItem.exportGenericSettings(this, builder);
             builder.set(AEComponents.EXPORTED_SETTINGS_SOURCE,
-                    getItemFromBlockEntity().getDefaultInstance().getItemName());
+                    MemoryCardItem.getSettingsSourceName(getItemFromBlockEntity()));
         }
     }
 

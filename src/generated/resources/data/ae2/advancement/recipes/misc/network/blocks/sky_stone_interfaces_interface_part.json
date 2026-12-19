@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_sky_stone_interface": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ae2:sky_stone_interface"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "ae2:network/blocks/sky_stone_interfaces_interface_part"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_sky_stone_interface"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "ae2:network/blocks/sky_stone_interfaces_interface_part"
+    ]
+  }
+}

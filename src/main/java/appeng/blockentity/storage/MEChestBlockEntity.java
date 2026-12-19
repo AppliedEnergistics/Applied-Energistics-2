@@ -77,7 +77,6 @@ import appeng.api.util.KeyTypeSelection;
 import appeng.api.util.KeyTypeSelectionHost;
 import appeng.blockentity.ServerTickingBlockEntity;
 import appeng.blockentity.grid.AENetworkedPoweredBlockEntity;
-import appeng.core.definitions.AEBlocks;
 import appeng.core.localization.GuiText;
 import appeng.core.localization.PlayerMessages;
 import appeng.helpers.IPriorityHost;
@@ -724,7 +723,7 @@ public class MEChestBlockEntity extends AENetworkedPoweredBlockEntity
 
     @Override
     public ItemStack getMainMenuIcon() {
-        return AEBlocks.ME_CHEST.stack();
+        return new ItemStack(getItemFromBlockEntity());
     }
 
     @Override

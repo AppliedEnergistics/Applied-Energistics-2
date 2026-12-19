@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "ae2:sky_stone_cable_interface"
+  ],
+  "result": {
+    "id": "ae2:sky_stone_interface"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "parent": "ae2:item/cable_pattern_provider",
+  "textures": {
+    "back": "ae2:part/sky_stone/pattern_provider_back",
+    "front": "ae2:part/sky_stone/pattern_provider",
+    "particle": "ae2:part/sky_stone/pattern_provider",
+    "sides": "ae2:part/sky_stone/pattern_provider_sides"
+  }
+}

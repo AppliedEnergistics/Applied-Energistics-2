@@ -194,7 +194,7 @@ public abstract class AEBaseEntityBlock<T extends AEBaseBlockEntity> extends AEB
             } else {
                 var savedName = heldItem.get(AEComponents.EXPORTED_SETTINGS_SOURCE);
 
-                if (this.getName().equals(savedName)) {
+                if (MemoryCardItem.getSettingsSourceName(this).equals(savedName)) {
                     blockEntity.importSettings(SettingsFrom.MEMORY_CARD, heldItem.getComponents(), player);
                     memoryCard.notifyUser(player, MemoryCardMessages.SETTINGS_LOADED);
                 } else {

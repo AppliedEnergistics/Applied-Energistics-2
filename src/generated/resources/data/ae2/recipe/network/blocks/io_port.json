@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "key": {
     "a": "#c:glass_blocks/cheap",
-    "b": "ae2:drive",
+    "b": "#ae2:drive",
     "c": "ae2:fluix_glass_cable",
     "d": "#c:ingots/iron",
     "e": "ae2:logic_processor"

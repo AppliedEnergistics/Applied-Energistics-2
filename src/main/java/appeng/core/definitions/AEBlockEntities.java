@@ -21,7 +21,9 @@ package appeng.core.definitions;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Objects;
 import java.util.concurrent.atomic.AtomicReference;
+import java.util.stream.Stream;
 
 import com.google.common.base.Preconditions;
 
@@ -225,7 +227,10 @@ public final class AEBlockEntities {
             BlockEntityType.BlockEntitySupplier<T> supplier = (blockPos, blockState) -> factory.create(typeHolder.get(),
                     blockPos, blockState);
 
+            // Sky stone variants of blocks share the block entity type of their base block
             var blocks = Arrays.stream(blockDefinitions)
+                    .flatMap(def -> Stream.of(def, SkyStoneVariants.getSkyStoneBlock(def)))
+                    .filter(Objects::nonNull)
                     .map(BlockDefinition::block)
                     .toArray(AEBaseEntityBlock[]::new);
 

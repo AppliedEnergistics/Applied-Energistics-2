@@ -1,6 +1,8 @@
 {
   "values": [
     "ae2:cable_pattern_provider",
-    "ae2:pattern_provider"
+    "ae2:pattern_provider",
+    "ae2:sky_stone_cable_pattern_provider",
+    "ae2:sky_stone_pattern_provider"
   ]
 }

@@ -50,6 +50,7 @@ import appeng.api.storage.IPatternAccessTermMenuHost;
 import appeng.blockentity.crafting.IMolecularAssemblerSupportedPattern;
 import appeng.core.AELog;
 import appeng.core.definitions.AEBlocks;
+import appeng.core.definitions.SkyStoneVariants;
 import appeng.core.network.clientbound.ClearPatternAccessTerminalPacket;
 import appeng.core.network.clientbound.PatternAccessTerminalPacket;
 import appeng.core.network.clientbound.SetLinkStatusPacket;
@@ -317,7 +318,8 @@ public class PatternAccessTermMenu extends AEBaseMenu implements LinkStatusAware
             if (inv != null && isVisible(inv.container)) {
                 var icon = inv.group.icon();
                 // Keep molecular assembler iff pattern is supported by molecular assembler
-                boolean molecularAssembler = icon != null && icon.is(AEBlocks.MOLECULAR_ASSEMBLER);
+                boolean molecularAssembler = icon != null
+                        && SkyStoneVariants.getBase(icon.getItem()) == AEBlocks.MOLECULAR_ASSEMBLER.asItem();
                 if (molecularAssemblerPattern == molecularAssembler) {
                     targets.add(inv);
                 }

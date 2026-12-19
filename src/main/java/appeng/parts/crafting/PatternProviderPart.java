@@ -36,7 +36,6 @@ import appeng.api.parts.IPartCollisionHelper;
 import appeng.api.parts.IPartItem;
 import appeng.api.stacks.AEItemKey;
 import appeng.api.util.AECableType;
-import appeng.core.definitions.AEParts;
 import appeng.helpers.patternprovider.PatternProviderLogic;
 import appeng.helpers.patternprovider.PatternProviderLogicHost;
 import appeng.menu.locator.MenuLocators;
@@ -155,6 +154,6 @@ public class PatternProviderPart extends AEBasePart implements PatternProviderLo
 
     @Override
     public ItemStack getMainMenuIcon() {
-        return AEParts.PATTERN_PROVIDER.stack();
+        return new ItemStack(getPartItem());
     }
 }

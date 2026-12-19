@@ -1,0 +1,6 @@
+{
+  "parent": "ae2:block/energy_acceptor",
+  "textures": {
+    "all": "ae2:block/sky_stone/energy_acceptor"
+  }
+}

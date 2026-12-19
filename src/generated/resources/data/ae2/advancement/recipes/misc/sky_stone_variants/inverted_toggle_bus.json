@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_sky_stone_inverted_toggle_bus": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ae2:sky_stone_inverted_toggle_bus"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "ae2:sky_stone_variants/inverted_toggle_bus"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_sky_stone_inverted_toggle_bus"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "ae2:sky_stone_variants/inverted_toggle_bus"
+    ]
+  }
+}

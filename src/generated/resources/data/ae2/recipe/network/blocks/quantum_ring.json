@@ -4,7 +4,7 @@
     "a": "#c:ingots/iron",
     "b": "ae2:logic_processor",
     "c": "ae2:engineering_processor",
-    "d": "ae2:energy_cell",
+    "d": "#ae2:energy_cell",
     "e": "#ae2:smart_dense_cable"
   },
   "pattern": [

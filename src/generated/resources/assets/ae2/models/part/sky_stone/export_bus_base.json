@@ -1,0 +1,10 @@
+{
+  "parent": "ae2:part/export_bus_base",
+  "textures": {
+    "back": "ae2:part/sky_stone/monitor_back_no_status",
+    "front": "ae2:part/sky_stone/export_bus",
+    "particle": "ae2:part/sky_stone/monitor_back",
+    "sides": "ae2:part/sky_stone/export_bus_sides",
+    "sidesStatus": "ae2:part/sky_stone/monitor_sides_status"
+  }
+}
