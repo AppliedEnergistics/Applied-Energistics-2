@@ -26,16 +26,16 @@ class JeiItemListModAdapter implements ItemListModAdapter {
 
     @Override
     public String getSearchText() {
-        return Strings.nullToEmpty(this.runtime.getIngredientFilter().getFilterText());
+        return Strings.nullToEmpty(this.runtime.getGuiRuntime().getIngredientFilter().getFilterText());
     }
 
     @Override
     public void setSearchText(String text) {
-        this.runtime.getIngredientFilter().setFilterText(text);
+        this.runtime.getGuiRuntime().getIngredientFilter().setFilterText(text);
     }
 
     @Override
     public boolean hasSearchFocus() {
-        return this.runtime.getIngredientListOverlay().hasKeyboardFocus();
+        return this.runtime.getGuiRuntime().getIngredientListOverlay().hasKeyboardFocus();
     }
 }
