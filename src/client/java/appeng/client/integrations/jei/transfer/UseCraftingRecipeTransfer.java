@@ -12,7 +12,6 @@ import java.util.Optional;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -24,9 +23,11 @@ import net.minecraft.world.item.crafting.ShapedRecipe;
 import mezz.jei.api.constants.RecipeTypes;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import mezz.jei.api.recipe.RecipeIngredientRole;
+import mezz.jei.api.recipe.transfer.IRecipeTransferContext;
 import mezz.jei.api.recipe.transfer.IRecipeTransferError;
 import mezz.jei.api.recipe.transfer.IRecipeTransferHandler;
 import mezz.jei.api.recipe.transfer.IRecipeTransferHandlerHelper;
+import mezz.jei.api.recipe.transfer.RecipeTransferResult;
 import mezz.jei.api.recipe.types.IRecipeType;
 
 import appeng.client.integrations.jei.JEIPlugin;
@@ -65,9 +66,11 @@ public class UseCraftingRecipeTransfer<T extends CraftingTermMenu>
     }
 
     @Override
-    public IRecipeTransferError transferRecipe(T menu, RecipeHolder<CraftingRecipe> holder, IRecipeSlotsView display,
-            Player player,
-            boolean maxTransfer, boolean doTransfer) {
+    public IRecipeTransferError transferRecipe(IRecipeTransferContext<RecipeHolder<CraftingRecipe>, T> context,
+            boolean doTransfer) {
+        var menu = context.getContainer();
+        var holder = context.getRecipe();
+        var display = context.getRecipeSlots();
         var recipe = holder.value();
         if (recipe.getType() != RecipeType.CRAFTING) {
             return helper.createInternalError();
@@ -107,6 +110,7 @@ public class UseCraftingRecipeTransfer<T extends CraftingTermMenu>
             }
         } else {
             CraftingHelper.performTransfer(menu, holder.id(), recipe, craftMissing);
+            context.completeRecipeTransfer(RecipeTransferResult.SUCCESS);
         }
 
         // No error
