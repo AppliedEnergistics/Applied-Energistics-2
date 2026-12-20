@@ -880,6 +880,10 @@ public abstract class AEBaseScreen<T extends AEBaseMenu> extends AbstractContain
             guiGraphics.fill(s.x, s.y, 16 + s.x, 16 + s.y, 0x66ff6666);
         }
 
+        if (s == this.hoveredSlot) {
+            renderSlotHighlightBack(guiGraphics, s);
+        }
+
         super.extractSlot(guiGraphics, s, mouseX, mouseY);
     }
 
@@ -1009,33 +1013,59 @@ public abstract class AEBaseScreen<T extends AEBaseMenu> extends AbstractContain
     }
 
     /**
-     * Renders a highlight for the given slot to indicate the mouse is currently hovering over it.
+     * Renders the part of the hover highlight for the hovered slot that is drawn below the slot contents, replacing the
+     * vanilla sprite-based highlight. The pose is relative to the screen origin.
      */
-    // TODO 1.21.8 Unused
-    protected void renderSlotHighlight(GuiGraphicsExtractor guiGraphics, Slot slot, int mouseX, int mouseY,
-            float partialTick) {
+    @Override
+    protected void extractSlotHighlightBack(GuiGraphicsExtractor guiGraphics) {
+        var slot = this.hoveredSlot;
+        // AE slots draw their background icon in renderAppEngSlot, which would cover the highlight,
+        // so they draw the back highlight themselves after the icon.
+        if (slot == null || slot instanceof AppEngSlot) {
+            return;
+        }
+        renderSlotHighlightBack(guiGraphics, slot);
+    }
+
+    private void renderSlotHighlightBack(GuiGraphicsExtractor guiGraphics, Slot slot) {
         if (!slot.isHighlightable()) {
             return;
         }
 
         int x = slot.x;
         int y = slot.y;
-        int w, h;
-        if (slot instanceof ResizableSlot resizableSlot) {
-            w = resizableSlot.getWidth();
-            h = resizableSlot.getHeight();
-        } else {
-            w = 16;
-            h = 16;
+        int w = getSlotWidth(slot);
+        int h = getSlotHeight(slot);
+        guiGraphics.fill(x, y, x + w, y + h, 0x669cd3ff);
+    }
+
+    /**
+     * Renders the part of the hover highlight for the hovered slot that is drawn on top of the slot contents, replacing
+     * the vanilla sprite-based highlight. The pose is relative to the screen origin.
+     */
+    @Override
+    protected void extractSlotHighlightFront(GuiGraphicsExtractor guiGraphics) {
+        var slot = this.hoveredSlot;
+        if (slot == null || !slot.isHighlightable()) {
+            return;
         }
 
-        // Same as the Vanilla method, just with dynamic width and height
-        // Added a custom slot highlight effect - RID
+        int x = slot.x;
+        int y = slot.y;
+        int w = getSlotWidth(slot);
+        int h = getSlotHeight(slot);
         guiGraphics.horizontalLine(x, x + w, y - 1, 0xFFdaffff);
         guiGraphics.horizontalLine(x - 1, x + w, y + h, 0xFFdaffff);
         guiGraphics.verticalLine(x - 1, y - 2, y + h, 0xFFdaffff);
         guiGraphics.verticalLine(x + w, y - 2, y + h, 0xFFdaffff);
-        guiGraphics.fillGradient(x, y, x + w, y + h, 0x669cd3ff, 0x669cd3ff);
+    }
+
+    private static int getSlotWidth(Slot slot) {
+        return slot instanceof ResizableSlot resizableSlot ? resizableSlot.getWidth() : 16;
+    }
+
+    private static int getSlotHeight(Slot slot) {
+        return slot instanceof ResizableSlot resizableSlot ? resizableSlot.getHeight() : 16;
     }
 
     public final void switchToScreen(AEBaseScreen<?> screen) {
