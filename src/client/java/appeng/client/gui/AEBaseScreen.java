@@ -1013,11 +1013,11 @@ public abstract class AEBaseScreen<T extends AEBaseMenu> extends AbstractContain
     }
 
     /**
-     * Renders the part of the hover highlight for the hovered slot that is drawn below the slot contents. Replaces the
-     * vanilla sprite-based highlight (see {@link appeng.mixins.client.AbstractContainerScreenMixin}) and must be called
-     * with the pose being relative to the screen origin.
+     * Renders the part of the hover highlight for the hovered slot that is drawn below the slot contents, replacing the
+     * vanilla sprite-based highlight. The pose is relative to the screen origin.
      */
-    public void renderSlotHighlightBack(GuiGraphicsExtractor guiGraphics) {
+    @Override
+    protected void extractSlotHighlightBack(GuiGraphicsExtractor guiGraphics) {
         var slot = this.hoveredSlot;
         // AE slots draw their background icon in renderAppEngSlot, which would cover the highlight,
         // so they draw the back highlight themselves after the icon.
@@ -1040,11 +1040,11 @@ public abstract class AEBaseScreen<T extends AEBaseMenu> extends AbstractContain
     }
 
     /**
-     * Renders the part of the hover highlight for the hovered slot that is drawn on top of the slot contents. Replaces
-     * the vanilla sprite-based highlight (see {@link appeng.mixins.client.AbstractContainerScreenMixin}) and must be
-     * called with the pose being relative to the screen origin.
+     * Renders the part of the hover highlight for the hovered slot that is drawn on top of the slot contents, replacing
+     * the vanilla sprite-based highlight. The pose is relative to the screen origin.
      */
-    public void renderSlotHighlightFront(GuiGraphicsExtractor guiGraphics) {
+    @Override
+    protected void extractSlotHighlightFront(GuiGraphicsExtractor guiGraphics) {
         var slot = this.hoveredSlot;
         if (slot == null || !slot.isHighlightable()) {
             return;
