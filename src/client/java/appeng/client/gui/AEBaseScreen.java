@@ -880,6 +880,10 @@ public abstract class AEBaseScreen<T extends AEBaseMenu> extends AbstractContain
             guiGraphics.fill(s.x, s.y, 16 + s.x, 16 + s.y, 0x66ff6666);
         }
 
+        if (s == this.hoveredSlot) {
+            renderSlotHighlightBack(guiGraphics, s);
+        }
+
         super.extractSlot(guiGraphics, s, mouseX, mouseY);
     }
 
@@ -1015,7 +1019,16 @@ public abstract class AEBaseScreen<T extends AEBaseMenu> extends AbstractContain
      */
     public void renderSlotHighlightBack(GuiGraphicsExtractor guiGraphics) {
         var slot = this.hoveredSlot;
-        if (slot == null || !slot.isHighlightable()) {
+        // AE slots draw their background icon in renderAppEngSlot, which would cover the highlight,
+        // so they draw the back highlight themselves after the icon.
+        if (slot == null || slot instanceof AppEngSlot) {
+            return;
+        }
+        renderSlotHighlightBack(guiGraphics, slot);
+    }
+
+    private void renderSlotHighlightBack(GuiGraphicsExtractor guiGraphics, Slot slot) {
+        if (!slot.isHighlightable()) {
             return;
         }
 
