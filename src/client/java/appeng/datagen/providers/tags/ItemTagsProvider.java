@@ -66,6 +66,8 @@ public class ItemTagsProvider extends net.neoforged.neoforge.common.data.ItemTag
         // Provide empty blacklist tags
         tag(AETags.ANNIHILATION_PLANE_ITEM_BLACKLIST);
 
+        tag(AETags.CRAFTING_PATTERN_CONTAINERS).add(AEBlocks.MOLECULAR_ASSEMBLER.asItem());
+
         tag(ConventionTags.BUDDING_BLOCKS)
                 .add(AEBlocks.FLAWLESS_BUDDING_QUARTZ.asItem())
                 .add(AEBlocks.FLAWED_BUDDING_QUARTZ.asItem())
