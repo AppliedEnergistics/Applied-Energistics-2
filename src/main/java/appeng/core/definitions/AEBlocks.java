@@ -171,11 +171,14 @@ public final class AEBlocks {
             (block, props) -> new AEBaseBlockItem(block, props.dispensed(InitDispenserBehavior.TINY_TNT)));
 
     public static final BlockDefinition<QuantumRingBlock> QUANTUM_RING = block("ME Quantum Ring", AEBlockIds.QUANTUM_RING, QuantumRingBlock::new);
+    public static final BlockDefinition<QuantumRingBlock> SKY_STONE_QUANTUM_RING = skyStoneVariant(QUANTUM_RING, QuantumRingBlock::new);
     public static final BlockDefinition<QuantumLinkChamberBlock> QUANTUM_LINK = block("ME Quantum Link Chamber", AEBlockIds.QUANTUM_LINK, QuantumLinkChamberBlock::new);
     public static final BlockDefinition<SpatialPylonBlock> SPATIAL_PYLON = block("Spatial Pylon", AEBlockIds.SPATIAL_PYLON, SpatialPylonBlock::new);
+    public static final BlockDefinition<SpatialPylonBlock> SKY_STONE_SPATIAL_PYLON = skyStoneVariant(SPATIAL_PYLON, SpatialPylonBlock::new);
     public static final BlockDefinition<SpatialIOPortBlock> SPATIAL_IO_PORT = block("Spatial IO Port", AEBlockIds.SPATIAL_IO_PORT, SpatialIOPortBlock::new);
     public static final BlockDefinition<SpatialIOPortBlock> SKY_STONE_SPATIAL_IO_PORT = skyStoneVariant(SPATIAL_IO_PORT, SpatialIOPortBlock::new);
     public static final BlockDefinition<ControllerBlock> CONTROLLER = block("ME Controller", AEBlockIds.CONTROLLER, ControllerBlock::new);
+    public static final BlockDefinition<ControllerBlock> SKY_STONE_CONTROLLER = skyStoneVariant(CONTROLLER, ControllerBlock::new);
     public static final BlockDefinition<DriveBlock> DRIVE = block("ME Drive", AEBlockIds.DRIVE, DriveBlock::new);
     public static final BlockDefinition<DriveBlock> SKY_STONE_DRIVE = skyStoneVariant(DRIVE, DriveBlock::new);
     public static final BlockDefinition<MEChestBlock> ME_CHEST = block("ME Chest", AEBlockIds.ME_CHEST, MEChestBlock::new);
@@ -205,13 +208,21 @@ public final class AEBlocks {
     public static final BlockDefinition<CreativeEnergyCellBlock> SKY_STONE_CREATIVE_ENERGY_CELL = skyStoneVariant(CREATIVE_ENERGY_CELL, CreativeEnergyCellBlock::new);
 
     public static final BlockDefinition<CraftingUnitBlock> CRAFTING_UNIT = block("Crafting Unit", AEBlockIds.CRAFTING_UNIT, p -> new CraftingUnitBlock(p, CraftingUnitType.UNIT));
+    public static final BlockDefinition<CraftingUnitBlock> SKY_STONE_CRAFTING_UNIT = skyStoneVariant(CRAFTING_UNIT, p -> new CraftingUnitBlock(p, CraftingUnitType.UNIT));
     public static final BlockDefinition<CraftingUnitBlock> CRAFTING_ACCELERATOR = craftingBlock("Crafting Co-Processing Unit", AEBlockIds.CRAFTING_ACCELERATOR, p -> new CraftingUnitBlock(p, CraftingUnitType.ACCELERATOR));
+    public static final BlockDefinition<CraftingUnitBlock> SKY_STONE_CRAFTING_ACCELERATOR = skyStoneVariant(CRAFTING_ACCELERATOR, p -> new CraftingUnitBlock(p, CraftingUnitType.ACCELERATOR), CraftingBlockItem::new);
     public static final BlockDefinition<CraftingUnitBlock> CRAFTING_STORAGE_1K = craftingBlock("1k Crafting Storage", AEBlockIds.CRAFTING_STORAGE_1K, p -> new CraftingUnitBlock(p, CraftingUnitType.STORAGE_1K));
+    public static final BlockDefinition<CraftingUnitBlock> SKY_STONE_CRAFTING_STORAGE_1K = skyStoneVariant(CRAFTING_STORAGE_1K, p -> new CraftingUnitBlock(p, CraftingUnitType.STORAGE_1K), CraftingBlockItem::new);
     public static final BlockDefinition<CraftingUnitBlock> CRAFTING_STORAGE_4K = craftingBlock("4k Crafting Storage", AEBlockIds.CRAFTING_STORAGE_4K, p -> new CraftingUnitBlock(p, CraftingUnitType.STORAGE_4K));
+    public static final BlockDefinition<CraftingUnitBlock> SKY_STONE_CRAFTING_STORAGE_4K = skyStoneVariant(CRAFTING_STORAGE_4K, p -> new CraftingUnitBlock(p, CraftingUnitType.STORAGE_4K), CraftingBlockItem::new);
     public static final BlockDefinition<CraftingUnitBlock> CRAFTING_STORAGE_16K = craftingBlock("16k Crafting Storage", AEBlockIds.CRAFTING_STORAGE_16K, p -> new CraftingUnitBlock(p, CraftingUnitType.STORAGE_16K));
+    public static final BlockDefinition<CraftingUnitBlock> SKY_STONE_CRAFTING_STORAGE_16K = skyStoneVariant(CRAFTING_STORAGE_16K, p -> new CraftingUnitBlock(p, CraftingUnitType.STORAGE_16K), CraftingBlockItem::new);
     public static final BlockDefinition<CraftingUnitBlock> CRAFTING_STORAGE_64K = craftingBlock("64k Crafting Storage", AEBlockIds.CRAFTING_STORAGE_64K, p -> new CraftingUnitBlock(p, CraftingUnitType.STORAGE_64K));
+    public static final BlockDefinition<CraftingUnitBlock> SKY_STONE_CRAFTING_STORAGE_64K = skyStoneVariant(CRAFTING_STORAGE_64K, p -> new CraftingUnitBlock(p, CraftingUnitType.STORAGE_64K), CraftingBlockItem::new);
     public static final BlockDefinition<CraftingUnitBlock> CRAFTING_STORAGE_256K = craftingBlock("256k Crafting Storage", AEBlockIds.CRAFTING_STORAGE_256K, p -> new CraftingUnitBlock(p, CraftingUnitType.STORAGE_256K));
+    public static final BlockDefinition<CraftingUnitBlock> SKY_STONE_CRAFTING_STORAGE_256K = skyStoneVariant(CRAFTING_STORAGE_256K, p -> new CraftingUnitBlock(p, CraftingUnitType.STORAGE_256K), CraftingBlockItem::new);
     public static final BlockDefinition<CraftingMonitorBlock> CRAFTING_MONITOR = craftingBlock("Crafting Monitor", AEBlockIds.CRAFTING_MONITOR, p -> new CraftingMonitorBlock(p, CraftingUnitType.MONITOR));
+    public static final BlockDefinition<CraftingMonitorBlock> SKY_STONE_CRAFTING_MONITOR = skyStoneVariant(CRAFTING_MONITOR, p -> new CraftingMonitorBlock(p, CraftingUnitType.MONITOR), CraftingBlockItem::new);
 
     private static <T extends Block> BlockDefinition<T> craftingBlock(String englishName, Identifier id, Function<Properties, T> blockSupplier) {
         return block(englishName, id, blockSupplier, CraftingBlockItem::new);

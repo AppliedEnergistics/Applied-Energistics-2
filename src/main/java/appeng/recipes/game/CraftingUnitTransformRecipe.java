@@ -69,9 +69,11 @@ public class CraftingUnitTransformRecipe extends MechanicsRecipe<RecipeInput> {
      */
     public static ItemStack getRemovedUpgrade(ServerLevel level, Block upgradedBlock) {
         var recipeManager = level.recipeAccess();
+        // The sky stone variants of crafting blocks use the recipes of their base block
+        var baseBlock = SkyStoneVariants.getBaseBlock(upgradedBlock);
 
         for (var holder : recipeManager.recipeMap().byType(AERecipeTypes.CRAFTING_UNIT_TRANSFORM)) {
-            if (holder.value().upgradedBlock == upgradedBlock) {
+            if (holder.value().upgradedBlock == baseBlock) {
                 return holder.value().upgradeItem.getDefaultInstance();
             }
         }

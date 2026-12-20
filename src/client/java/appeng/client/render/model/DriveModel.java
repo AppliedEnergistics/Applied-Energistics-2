@@ -162,10 +162,9 @@ public class DriveModel implements DynamicBlockStateModel {
      */
     public record Unbaked(SpinnableVariant variant, boolean skyStoneCells) implements CustomUnbakedBlockStateModel {
         public static final Identifier ID = AppEng.makeId("drive");
-        public static final String SKY_STONE_CELLS_FIELD = "sky_stone_cells";
         public static final MapCodec<Unbaked> MAP_CODEC = RecordCodecBuilder.mapCodec(builder -> builder.group(
                 SpinnableVariant.MAP_CODEC.forGetter(Unbaked::variant),
-                Codec.BOOL.optionalFieldOf(SKY_STONE_CELLS_FIELD, false).forGetter(Unbaked::skyStoneCells))
+                Codec.BOOL.optionalFieldOf(SkyStoneModels.SKY_STONE_FIELD, false).forGetter(Unbaked::skyStoneCells))
                 .apply(builder, Unbaked::new));
 
         @Override

@@ -8,8 +8,11 @@ categories:
 - network infrastructure
 item_ids:
 - ae2:energy_cell
+- ae2:sky_stone_energy_cell
 - ae2:dense_energy_cell
+- ae2:sky_stone_dense_energy_cell
 - ae2:creative_energy_cell
+- ae2:sky_stone_creative_energy_cell
 ---
 
 # Energy Cells
@@ -20,6 +23,14 @@ item_ids:
   <BlockImage id="dense_energy_cell" scale="8" p:fullness="4" />
 
   <BlockImage id="creative_energy_cell" scale="8" />
+</Row>
+
+<Row gap="20">
+  <BlockImage id="sky_stone_energy_cell" scale="8" p:fullness="4" />
+
+  <BlockImage id="sky_stone_dense_energy_cell" scale="8" p:fullness="4" />
+
+  <BlockImage id="sky_stone_creative_energy_cell" scale="8" />
 </Row>
 
 Energy cells give a network more [energy](../ae2-mechanics/energy.md) storage. Some amount of energy buffer helps to smooth

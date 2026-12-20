@@ -8,11 +8,15 @@ categories:
 - machines
 item_ids:
 - ae2:molecular_assembler
+- ae2:sky_stone_molecular_assembler
 ---
 
 # The Molecular Assembler
 
+<Row gap="20">
 <BlockImage id="molecular_assembler" scale="8" />
+<BlockImage id="sky_stone_molecular_assembler" scale="8" />
+</Row>
 
 The molecular assembler takes items input into it and carries out the operation defined by an adjacent <ItemLink id="pattern_provider" />,
 or the inserted <ItemLink id="crafting_pattern" />, <ItemLink id="smithing_table_pattern" />, or <ItemLink id="stonecutting_pattern" />,

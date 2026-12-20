@@ -43,6 +43,7 @@ import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.BlockHitResult;
 
+import appeng.core.definitions.SkyStoneVariants;
 import appeng.api.ids.AEComponents;
 import appeng.api.implementations.items.IMemoryCard;
 import appeng.api.implementations.items.MemoryCardMessages;
@@ -263,5 +264,14 @@ public abstract class AEBaseEntityBlock<T extends AEBaseBlockEntity> extends AEB
             }
         }
         return drops;
+    }
+
+    /**
+     * Keeps the block entity when converting between the regular and sky stone variant of this block, so the block
+     * entity, its content and its grid node are not affected by the change in style.
+     */
+    @Override
+    protected boolean shouldChangedStateKeepBlockEntity(BlockState oldState) {
+        return SkyStoneVariants.areStyleVariants(oldState.getBlock(), this);
     }
 }

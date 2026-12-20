@@ -8,11 +8,15 @@ categories:
 - network infrastructure
 item_ids:
 - ae2:spatial_anchor
+- ae2:sky_stone_spatial_anchor
 ---
 
 # The Spatial Anchor
 
+<Row gap="20">
 <BlockImage id="spatial_anchor" p:powered="true" scale="8"/>
+<BlockImage id="sky_stone_spatial_anchor" p:powered="true" scale="8"/>
+</Row>
 
 An AE2 network needs to be chunkloaded for any of its [devices](../ae2-mechanics/devices.md) to be able to function,
 and if only some of the network is loaded, it may not function correctly.

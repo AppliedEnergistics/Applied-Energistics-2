@@ -8,13 +8,19 @@ categories:
 - devices
 item_ids:
 - ae2:storage_bus
+- ae2:sky_stone_storage_bus
 ---
 
 # The Storage Bus
 
+<Row gap="20">
 <GameScene zoom="8" background="transparent">
 <ImportStructure src="../assets/blocks/storage_bus.snbt" />
 </GameScene>
+<GameScene zoom="8" background="transparent">
+<ImportStructure src="../assets/blocks/sky_stone_storage_bus.snbt" />
+</GameScene>
+</Row>
 
 Ever wanted to *keep* your chest monster instead of replacing it with something sensible? We present the storage bus!
 

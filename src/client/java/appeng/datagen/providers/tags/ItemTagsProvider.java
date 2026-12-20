@@ -205,6 +205,7 @@ public class ItemTagsProvider extends net.neoforged.neoforge.common.data.ItemTag
         tag(ConventionTags.IO_PORT).add(AEBlocks.IO_PORT.asItem());
         tag(ConventionTags.STORAGE_MONITOR).add(AEParts.STORAGE_MONITOR.asItem());
         tag(ConventionTags.CABLE_ANCHOR).add(AEParts.CABLE_ANCHOR.asItem());
+        tag(ConventionTags.SPATIAL_PYLON).add(AEBlocks.SPATIAL_PYLON.asItem());
 
         tag(ConventionTags.ILLUMINATED_PANEL)
                 .add(AEParts.MONITOR.asItem())

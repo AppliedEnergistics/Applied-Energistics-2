@@ -5,6 +5,7 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.function.BiConsumer;
 
 import com.google.gson.JsonArray;
@@ -26,7 +27,10 @@ import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.world.level.block.Block;
 
 import appeng.client.api.model.parts.ClientPart;
+import appeng.client.model.QnbFormedModel;
+import appeng.client.model.SpatialPylonModel;
 import appeng.client.render.SkyStoneModels;
+import appeng.client.render.crafting.CraftingCubeModel;
 import appeng.client.render.model.DriveModel;
 import appeng.core.AppEng;
 
@@ -43,6 +47,12 @@ import appeng.core.AppEng;
  * are then copied with all references to such models and textures replaced by their sky stone versions.
  */
 final class SkyStoneModelGenerator {
+    private static final Set<Identifier> CUSTOM_MODELS_WITH_SKY_STONE_FLAG = Set.of(
+            DriveModel.Unbaked.ID,
+            CraftingCubeModel.Unbaked.ID,
+            SpatialPylonModel.Unbaked.ID,
+            QnbFormedModel.Unbaked.ID);
+
     private final ResourceManager resources;
     private final Map<Identifier, ModelInstance> generatedModels;
     private final BiConsumer<Identifier, ModelInstance> modelOutput;
@@ -117,10 +127,10 @@ final class SkyStoneModelGenerator {
             for (var entry : object.entrySet()) {
                 result.add(entry.getKey(), remap(entry.getValue()));
             }
-            // The drive model also renders the cells inserted into it, which use sky stone models too
-            if (object.get("type") instanceof JsonPrimitive type && DriveModel.Unbaked.ID.toString().equals(
-                    type.getAsString())) {
-                result.addProperty(DriveModel.Unbaked.SKY_STONE_CELLS_FIELD, true);
+            // Custom models that use textures or models not referenced by the definition have a flag for that
+            if (object.get("type") instanceof JsonPrimitive type
+                    && CUSTOM_MODELS_WITH_SKY_STONE_FLAG.contains(Identifier.tryParse(type.getAsString()))) {
+                result.addProperty(SkyStoneModels.SKY_STONE_FIELD, true);
             }
             return result;
         }

@@ -8,7 +8,9 @@ categories:
 - devices
 item_ids:
 - ae2:interface
+- ae2:sky_stone_interface
 - ae2:cable_interface
+- ae2:sky_stone_cable_interface
 ---
 
 # The Interface
@@ -17,6 +19,13 @@ item_ids:
 <BlockImage id="interface" scale="8" />
 <GameScene zoom="8" background="transparent">
   <ImportStructure src="../assets/blocks/cable_interface.snbt" />
+</GameScene>
+</Row>
+
+<Row gap="20">
+<BlockImage id="sky_stone_interface" scale="8" />
+<GameScene zoom="8" background="transparent">
+  <ImportStructure src="../assets/blocks/sky_stone_cable_interface.snbt" />
 </GameScene>
 </Row>
 

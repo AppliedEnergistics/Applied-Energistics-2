@@ -21,6 +21,7 @@ package appeng.client.render.crafting;
 import java.util.EnumSet;
 import java.util.List;
 
+import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
@@ -46,6 +47,7 @@ import appeng.block.crafting.CraftingUnitType;
 import appeng.blockentity.crafting.CraftingCubeModelData;
 import appeng.client.render.CubeBuilder;
 import appeng.client.render.MaterialUtil;
+import appeng.client.render.SkyStoneModels;
 import appeng.core.AppEng;
 import appeng.util.Platform;
 
@@ -262,16 +264,21 @@ public abstract class CraftingCubeModel implements DynamicBlockStateModel {
     // TODO 26.1: Should implement the location aware materialFlags method to return the flags for the actually used
     // materials
 
-    public record Unbaked(CraftingUnitType type) implements CustomUnbakedBlockStateModel {
+    /**
+     * @param skyStone Use the sky stone textures, see {@link SkyStoneModels}.
+     */
+    public record Unbaked(CraftingUnitType type, boolean skyStone) implements CustomUnbakedBlockStateModel {
         public static final Identifier ID = AppEng.makeId("crafting_cube");
         public static final MapCodec<CraftingCubeModel.Unbaked> MAP_CODEC = RecordCodecBuilder
                 .mapCodec(instance -> instance.group(
-                        CraftingUnitType.CODEC.fieldOf("unit_type").forGetter(Unbaked::type))
+                        CraftingUnitType.CODEC.fieldOf("unit_type").forGetter(Unbaked::type),
+                        Codec.BOOL.optionalFieldOf(SkyStoneModels.SKY_STONE_FIELD, false)
+                                .forGetter(Unbaked::skyStone))
                         .apply(instance, CraftingCubeModel.Unbaked::new));
 
         @Override
         public BlockStateModel bake(ModelBaker baker) {
-            var provider = new CraftingUnitModelProvider(type);
+            var provider = new CraftingUnitModelProvider(type, skyStone);
             return provider.bake(baker.materials());
         }
 

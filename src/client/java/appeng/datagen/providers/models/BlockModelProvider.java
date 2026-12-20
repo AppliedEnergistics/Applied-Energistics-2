@@ -305,7 +305,7 @@ public class BlockModelProvider extends ModelSubProvider {
     }
 
     private void quantumBridge() {
-        var formedVariant = customBlockStateModel(new QnbFormedModel.Unbaked());
+        var formedVariant = customBlockStateModel(new QnbFormedModel.Unbaked(false));
         var unformedRingModel = ModelLocationUtils.getModelLocation(AEBlocks.QUANTUM_RING.block());
         var ringDispatch = PropertyDispatch.initial(QuantumRingBlock.FORMED);
         ringDispatch.select(false, plainVariant(unformedRingModel));
@@ -330,7 +330,7 @@ public class BlockModelProvider extends ModelSubProvider {
                 ItemModelUtils.plainModel(
                         ModelTemplates.CUBE_ALL.create(AEBlocks.SPATIAL_PYLON.asItem(),
                                 TextureMapping.cube(makeMaterial("item/spatial_pylon")), modelOutput)));
-        builtInModel(AEBlocks.SPATIAL_PYLON, new SpatialPylonModel.Unbaked(), true);
+        builtInModel(AEBlocks.SPATIAL_PYLON, new SpatialPylonModel.Unbaked(false), true);
     }
 
     private void molecularAssembler() {
@@ -399,7 +399,7 @@ public class BlockModelProvider extends ModelSubProvider {
                                         .generate((formed, facing) -> {
                                             if (formed) {
                                                 return customBlockStateModel(
-                                                        new CraftingCubeModel.Unbaked(CraftingUnitType.MONITOR));
+                                                        new CraftingCubeModel.Unbaked(CraftingUnitType.MONITOR, false));
                                             } else {
                                                 return variant(applyOrientation(plainModel(unformedModel), facing));
                                             }
@@ -614,7 +614,7 @@ public class BlockModelProvider extends ModelSubProvider {
         var unformedModel = ModelTemplates.CUBE_ALL.create(
                 makeId("block/crafting/" + name), TextureMapping.cube(makeMaterial("block/crafting/" + name)),
                 modelOutput);
-        var formedModel = customBlockStateModel(new CraftingCubeModel.Unbaked(type));
+        var formedModel = customBlockStateModel(new CraftingCubeModel.Unbaked(type, false));
 
         blockModels.blockStateOutput
                 .accept(

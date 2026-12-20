@@ -8,11 +8,15 @@ categories:
 - devices
 item_ids:
 - ae2:io_port
+- ae2:sky_stone_io_port
 ---
 
 # The ME I/O Port
 
+<Row gap="20">
 <BlockImage id="io_port" p:powered="true" scale="8" />
+<BlockImage id="sky_stone_io_port" p:powered="true" scale="8" />
+</Row>
 
 The IO Port allows you to rapidly fill or empty [storage cells](../items-blocks-machines/storage_cells.md) to or from
 [network storage](../ae2-mechanics/import-export-storage.md).

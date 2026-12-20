@@ -466,7 +466,7 @@ public class CraftingRecipes extends AE2RecipeProvider {
                 .pattern("aaa")
                 .pattern("bcb")
                 .pattern("ded")
-                .define('a', AEBlocks.SPATIAL_PYLON)
+                .define('a', ConventionTags.SPATIAL_PYLON)
                 .define('b', AEParts.GLASS_CABLE.item(AEColor.TRANSPARENT))
                 .define('c', AEItems.SPATIAL_128_CELL_COMPONENT)
                 .define('d', ConventionTags.IRON_INGOT)
@@ -920,6 +920,22 @@ public class CraftingRecipes extends AE2RecipeProvider {
         skyStoneShapeless(output, "network/parts/toggle_bus_alt", AEParts.TOGGLE_BUS, AEParts.INVERTED_TOGGLE_BUS);
         skyStoneShapeless(output, "network/parts/toggle_bus_inverted_alt", AEParts.INVERTED_TOGGLE_BUS,
                 AEParts.TOGGLE_BUS);
+
+        // Crafting CPU blocks
+        skyStoneShapeless(output, "network/crafting/1k_cpu_crafting_storage", AEBlocks.CRAFTING_STORAGE_1K,
+                AEBlocks.CRAFTING_UNIT, AEItems.CELL_COMPONENT_1K);
+        skyStoneShapeless(output, "network/crafting/4k_cpu_crafting_storage", AEBlocks.CRAFTING_STORAGE_4K,
+                AEBlocks.CRAFTING_UNIT, AEItems.CELL_COMPONENT_4K);
+        skyStoneShapeless(output, "network/crafting/16k_cpu_crafting_storage", AEBlocks.CRAFTING_STORAGE_16K,
+                AEBlocks.CRAFTING_UNIT, AEItems.CELL_COMPONENT_16K);
+        skyStoneShapeless(output, "network/crafting/64k_cpu_crafting_storage", AEBlocks.CRAFTING_STORAGE_64K,
+                AEBlocks.CRAFTING_UNIT, AEItems.CELL_COMPONENT_64K);
+        skyStoneShapeless(output, "network/crafting/256k_cpu_crafting_storage", AEBlocks.CRAFTING_STORAGE_256K,
+                AEBlocks.CRAFTING_UNIT, AEItems.CELL_COMPONENT_256K);
+        skyStoneShapeless(output, "network/crafting/cpu_crafting_accelerator", AEBlocks.CRAFTING_ACCELERATOR,
+                AEBlocks.CRAFTING_UNIT, AEItems.ENGINEERING_PROCESSOR);
+        skyStoneShapeless(output, "network/crafting/cpu_crafting_monitor", AEBlocks.CRAFTING_MONITOR,
+                AEBlocks.CRAFTING_UNIT, ConventionTags.STORAGE_MONITOR);
 
         // Upgrades of parts
         skyStoneShapeless(output, "network/parts/monitors_conversion", AEParts.CONVERSION_MONITOR,

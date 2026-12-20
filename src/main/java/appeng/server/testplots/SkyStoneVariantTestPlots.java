@@ -1,5 +1,7 @@
 package appeng.server.testplots;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 
 import net.minecraft.core.BlockPos;
@@ -9,15 +11,21 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
+import appeng.api.networking.IGridNode;
 import appeng.api.stacks.AEItemKey;
 import appeng.api.stacks.GenericStack;
+import appeng.blockentity.crafting.CraftingBlockEntity;
 import appeng.blockentity.misc.InterfaceBlockEntity;
+import appeng.blockentity.qnb.QuantumBridgeBlockEntity;
+import appeng.blockentity.spatial.SpatialPylonBlockEntity;
 import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.AEItems;
 import appeng.core.definitions.AEParts;
 import appeng.helpers.InterfaceLogicHost;
+import appeng.me.cluster.implementations.CraftingCPUCluster;
 import appeng.helpers.SkyStoneVariantConversion;
 import appeng.parts.misc.InterfacePart;
 import appeng.parts.p2p.P2PTunnelPart;
@@ -31,7 +39,8 @@ public final class SkyStoneVariantTestPlots {
     }
 
     /**
-     * Converts a placed interface block to its sky stone variant and back, checking that its content is kept.
+     * Converts a placed interface block to its sky stone variant and back, checking that its block entity and grid node
+     * are kept.
      */
     @TestPlot("sky_stone_variant_block_conversion")
     public static void blockConversion(PlotBuilder plot) {
@@ -41,10 +50,19 @@ public final class SkyStoneVariantTestPlots {
 
         plot.test(helper -> {
             var player = helper.makeMockPlayer(GameType.SURVIVAL);
+            var original = new Object() {
+                InterfaceBlockEntity blockEntity;
+                IGridNode node;
+            };
 
             helper.startSequence()
+                    .thenWaitUntil(() -> helper.check(
+                            helper.getBlockEntity(origin, InterfaceBlockEntity.class).getMainNode().isReady(),
+                            "grid node is not ready", origin))
                     .thenExecute(() -> {
-                        fillInterface(helper.getBlockEntity(origin, InterfaceBlockEntity.class));
+                        original.blockEntity = helper.getBlockEntity(origin, InterfaceBlockEntity.class);
+                        original.node = original.blockEntity.getMainNode().getNode();
+                        fillInterface(original.blockEntity);
 
                         convertBlock(helper, player, origin, AEItems.SKY_DUST.stack(2));
                         helper.assertBlockPresent(AEBlocks.SKY_STONE_INTERFACE.block(), origin);
@@ -53,13 +71,15 @@ public final class SkyStoneVariantTestPlots {
                     .thenIdle(2)
                     .thenExecute(() -> {
                         var be = helper.getBlockEntity(origin, InterfaceBlockEntity.class);
+                        helper.check(be == original.blockEntity, "block entity was replaced", origin);
+                        helper.check(be.getMainNode().getNode() == original.node, "grid node was replaced", origin);
                         assertInterfaceContent(helper, origin, be);
-                        if (be.getMainNode().getNode() == null) {
-                            throw helper.assertionException(origin, "grid node was not recreated");
-                        }
                         if (!AEBlocks.SKY_STONE_INTERFACE.is(be.getMainMenuIcon())) {
                             throw helper.assertionException(origin, "wrong menu icon " + be.getMainMenuIcon());
                         }
+                        var visual = be.getMainNode().getNode().getVisualRepresentation();
+                        helper.check(visual != null && visual.is(AEBlocks.SKY_STONE_INTERFACE.asItem()),
+                                "wrong grid node visual representation " + visual, origin);
 
                         // Sky stone dust does nothing on a sky stone variant
                         player.setItemInHand(InteractionHand.MAIN_HAND, AEItems.SKY_DUST.stack());
@@ -71,6 +91,8 @@ public final class SkyStoneVariantTestPlots {
 
                         convertBlock(helper, player, origin, AEItems.CERTUS_QUARTZ_DUST.stack());
                         helper.assertBlockPresent(AEBlocks.INTERFACE.block(), origin);
+                        helper.check(helper.getBlockEntity(origin, InterfaceBlockEntity.class) == original.blockEntity,
+                                "block entity was replaced when converting back", origin);
                         assertHeldCount(helper, player, origin, 0);
                         assertInterfaceContent(helper, origin,
                                 helper.getBlockEntity(origin, InterfaceBlockEntity.class));
@@ -117,6 +139,147 @@ public final class SkyStoneVariantTestPlots {
                     })
                     .thenSucceed();
         });
+    }
+
+    /**
+     * Upgrading a sky stone crafting unit in world, and removing the upgrade again, keeps the sky stone style.
+     */
+    @TestPlot("sky_stone_variant_crafting_unit_upgrade")
+    public static void craftingUnitUpgrade(PlotBuilder plot) {
+        var origin = BlockPos.ZERO;
+        plot.block(origin, AEBlocks.SKY_STONE_CRAFTING_UNIT);
+
+        plot.test(helper -> {
+            var player = helper.makeMockPlayer(GameType.SURVIVAL);
+            var absolutePos = helper.absolutePos(origin);
+            var hit = new BlockHitResult(Vec3.atCenterOf(absolutePos), Direction.UP, absolutePos, false);
+
+            helper.startSequence()
+                    .thenExecute(() -> {
+                        player.setItemInHand(InteractionHand.MAIN_HAND, AEItems.CELL_COMPONENT_1K.stack());
+                        helper.getLevel().getBlockState(absolutePos).useItemOn(player.getMainHandItem(),
+                                helper.getLevel(), player, InteractionHand.MAIN_HAND, hit);
+                        helper.assertBlockPresent(AEBlocks.SKY_STONE_CRAFTING_STORAGE_1K.block(), origin);
+                        assertHeldCount(helper, player, origin, 0);
+
+                        player.setShiftKeyDown(true);
+                        helper.getLevel().getBlockState(absolutePos).useWithoutItem(helper.getLevel(), player, hit);
+                        helper.assertBlockPresent(AEBlocks.SKY_STONE_CRAFTING_UNIT.block(), origin);
+                        if (!player.getInventory().contains(AEItems.CELL_COMPONENT_1K.stack())) {
+                            throw helper.assertionException(origin, "the removed upgrade was not returned");
+                        }
+                    })
+                    .thenSucceed();
+        });
+    }
+
+    /**
+     * A quantum bridge can be built from a mix of regular and sky stone quantum rings.
+     */
+    @TestPlot("sky_stone_variant_mixed_quantum_bridge")
+    public static void mixedQuantumBridge(PlotBuilder plot) {
+        var origin = BlockPos.ZERO;
+        plot.creativeEnergyCell(origin.below(2));
+        plot.block(origin, AEBlocks.QUANTUM_LINK);
+        for (var x = -1; x <= 1; x++) {
+            for (var y = -1; y <= 1; y++) {
+                if (x != 0 || y != 0) {
+                    plot.block(origin.offset(x, y, 0),
+                            x == 0 ? AEBlocks.SKY_STONE_QUANTUM_RING : AEBlocks.QUANTUM_RING);
+                }
+            }
+        }
+
+        plot.test(helper -> helper.succeedWhen(() -> {
+            var link = helper.getBlockEntity(origin, QuantumBridgeBlockEntity.class);
+            helper.check(link.isFormed(), "quantum bridge is not formed", origin);
+        }));
+    }
+
+    /**
+     * Converting a block of a formed crafting CPU keeps the CPU, so it would also keep a running job.
+     */
+    @TestPlot("sky_stone_variant_crafting_cpu_conversion")
+    public static void craftingCpuConversion(PlotBuilder plot) {
+        var origin = BlockPos.ZERO;
+        plot.creativeEnergyCell(origin.below());
+        plot.block("[0,1] 0 0", AEBlocks.CRAFTING_STORAGE_1K);
+
+        plot.test(helper -> {
+            var player = helper.makeMockPlayer(GameType.SURVIVAL);
+            var original = new Object() {
+                CraftingCPUCluster cluster;
+            };
+
+            helper.startSequence()
+                    .thenWaitUntil(() -> helper.check(
+                            helper.getBlockEntity(origin, CraftingBlockEntity.class).getCluster() != null,
+                            "crafting CPU is not formed", origin))
+                    .thenExecute(() -> {
+                        original.cluster = helper.getBlockEntity(origin, CraftingBlockEntity.class).getCluster();
+                        convertBlock(helper, player, origin, AEItems.SKY_DUST.stack());
+                        helper.assertBlockPresent(AEBlocks.SKY_STONE_CRAFTING_STORAGE_1K.block(), origin);
+                    })
+                    .thenIdle(5)
+                    .thenExecute(() -> {
+                        for (var pos : List.of(origin, origin.east())) {
+                            var cluster = helper.getBlockEntity(pos, CraftingBlockEntity.class).getCluster();
+                            helper.check(cluster == original.cluster, "crafting CPU was re-formed", pos);
+                            helper.check(!cluster.isDestroyed(), "crafting CPU was destroyed", pos);
+                        }
+                    })
+                    .thenSucceed();
+        });
+    }
+
+    /**
+     * Converting the blocks of a valid spatial pylon structure one by one keeps the structure valid.
+     */
+    @TestPlot(value = "sky_stone_variant_spatial_pylon_conversion", maxTicks = 600)
+    public static void spatialPylonConversion(PlotBuilder plot) {
+        var pylons = new ArrayList<BlockPos>();
+        plot.creativeEnergyCell("0 0 0");
+        for (var i = 1; i <= 3; i++) {
+            pylons.add(new BlockPos(i, 0, 0));
+            pylons.add(new BlockPos(0, i, 0));
+            pylons.add(new BlockPos(0, 0, i));
+        }
+        for (var pos : pylons) {
+            plot.block(pos, AEBlocks.SPATIAL_PYLON);
+        }
+        plot.block(new BlockPos(-1, 0, 0), AEBlocks.SPATIAL_IO_PORT);
+
+        plot.test(helper -> {
+            var player = helper.makeMockPlayer(GameType.CREATIVE);
+            var sequence = helper.startSequence()
+                    .thenWaitUntil(() -> assertPylonsValid(helper, pylons));
+            for (var pos : pylons) {
+                sequence = sequence
+                        .thenExecute(() -> {
+                            var absolutePos = helper.absolutePos(pos);
+                            var level = helper.getLevel();
+                            player.setItemInHand(InteractionHand.MAIN_HAND, AEItems.SKY_DUST.stack());
+                            if (!SkyStoneVariantConversion.tryConvertBlock(player.getMainHandItem(),
+                                    level.getBlockState(absolutePos), level, absolutePos, player)) {
+                                throw helper.assertionException(pos, "pylon was not converted");
+                            }
+                        })
+                        // The structure must become valid again on its own
+                        .thenIdle(40)
+                        .thenExecute(() -> assertPylonsValid(helper, pylons));
+            }
+            sequence.thenSucceed();
+        });
+    }
+
+    private static void assertPylonsValid(PlotTestHelper helper, List<BlockPos> pylons) {
+        for (var pos : pylons) {
+            var pylon = helper.getBlockEntity(pos, SpatialPylonBlockEntity.class);
+            var cluster = pylon.getCluster();
+            helper.check(cluster != null, "pylon is not part of a cluster", pos);
+            helper.check(cluster.isValid(), "pylon structure is not valid", pos);
+            helper.check(pylon.getClientState().online(), "pylon is not shown as online", pos);
+        }
     }
 
     @TestPlot("sky_stone_variant_part_conversion")

@@ -1,0 +1,12 @@
+{
+  "parent": "ae2:block/crafting/monitor",
+  "textures": {
+    "down": "ae2:block/sky_stone/generics/bottom",
+    "east": "ae2:block/sky_stone/crafting/unit",
+    "north": "ae2:block/sky_stone/crafting/monitor",
+    "particle": "ae2:block/sky_stone/crafting/monitor",
+    "south": "ae2:block/sky_stone/crafting/unit",
+    "up": "ae2:block/sky_stone/crafting/unit",
+    "west": "ae2:block/sky_stone/crafting/unit"
+  }
+}

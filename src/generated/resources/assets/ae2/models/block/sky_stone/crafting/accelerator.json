@@ -1,0 +1,6 @@
+{
+  "parent": "ae2:block/crafting/accelerator",
+  "textures": {
+    "all": "ae2:block/sky_stone/crafting/accelerator"
+  }
+}

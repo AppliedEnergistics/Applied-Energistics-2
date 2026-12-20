@@ -26,6 +26,7 @@ import java.util.Objects;
 
 import com.google.common.collect.ImmutableMap;
 import com.mojang.math.Quadrant;
+import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
@@ -47,6 +48,7 @@ import net.neoforged.neoforge.client.model.block.CustomUnbakedBlockStateModel;
 
 import appeng.blockentity.spatial.SpatialPylonBlockEntity;
 import appeng.client.render.CubeBuilder;
+import appeng.client.render.SkyStoneModels;
 import appeng.core.AppEng;
 
 /**
@@ -208,9 +210,14 @@ public class SpatialPylonModel implements DynamicBlockStateModel {
         return DynamicBlockStateModel.super.materialFlags(level, pos, state);
     }
 
-    public record Unbaked() implements CustomUnbakedBlockStateModel {
+    /**
+     * @param skyStone Use the sky stone version of the base textures, see {@link SkyStoneModels}.
+     */
+    public record Unbaked(boolean skyStone) implements CustomUnbakedBlockStateModel {
         public static final Identifier ID = AppEng.makeId("spatial_pylon");
-        public static final MapCodec<Unbaked> MAP_CODEC = MapCodec.unit(Unbaked::new);
+        public static final MapCodec<Unbaked> MAP_CODEC = Codec.BOOL
+                .optionalFieldOf(SkyStoneModels.SKY_STONE_FIELD, false)
+                .xmap(Unbaked::new, Unbaked::skyStone);
 
         @Override
         public BlockStateModel bake(ModelBaker baker) {
@@ -219,7 +226,13 @@ public class SpatialPylonModel implements DynamicBlockStateModel {
                     SpatialPylonTextureType.class);
 
             for (SpatialPylonTextureType type : SpatialPylonTextureType.values()) {
-                pylonTextures.put(type, baker.materials().get(getTexturePath(type), debugName));
+                var material = getTexturePath(type);
+                // The pack only restyles the base of the pylon, not its lights
+                if (type == SpatialPylonTextureType.BASE || type == SpatialPylonTextureType.BASE_END
+                        || type == SpatialPylonTextureType.BASE_SPANNED) {
+                    material = SkyStoneModels.getMaterial(material, skyStone);
+                }
+                pylonTextures.put(type, baker.materials().get(material, debugName));
             }
 
             return new SpatialPylonModel(pylonTextures);

@@ -102,4 +102,10 @@ public abstract class AENetworkedInvBlockEntity extends AEBaseInvBlockEntity
         scheduleInit(); // Required for onReady to be called
     }
 
+
+    @Override
+    protected void onBlockChanged() {
+        super.onBlockChanged();
+        getMainNode().setVisualRepresentation(getItemFromBlockEntity());
+    }
 }

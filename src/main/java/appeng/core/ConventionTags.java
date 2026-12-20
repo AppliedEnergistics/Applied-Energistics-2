@@ -125,6 +125,7 @@ public final class ConventionTags {
     public static final TagKey<Item> IO_PORT = tag("ae2:io_port");
     public static final TagKey<Item> STORAGE_MONITOR = tag("ae2:storage_monitor");
     public static final TagKey<Item> CABLE_ANCHOR = tag("ae2:cable_anchor");
+    public static final TagKey<Item> SPATIAL_PYLON = tag("ae2:spatial_pylon");
     public static final TagKey<Item> ILLUMINATED_PANEL = tag("ae2:illuminated_panel");
     public static final TagKey<Item> INTERFACE = tag("ae2:interface");
     public static final TagKey<Item> PATTERN_PROVIDER = tag("ae2:pattern_provider");

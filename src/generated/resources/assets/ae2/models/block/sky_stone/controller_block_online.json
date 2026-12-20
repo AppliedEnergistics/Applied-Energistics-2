@@ -1,0 +1,7 @@
+{
+  "parent": "ae2:block/controller_block_online",
+  "textures": {
+    "block": "ae2:block/sky_stone/controller_powered",
+    "particle": "ae2:block/sky_stone/controller"
+  }
+}

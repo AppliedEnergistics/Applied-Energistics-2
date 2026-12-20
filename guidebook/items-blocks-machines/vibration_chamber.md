@@ -8,11 +8,15 @@ categories:
 - network infrastructure
 item_ids:
 - ae2:vibration_chamber
+- ae2:sky_stone_vibration_chamber
 ---
 
 # The Vibration Chamber
 
+<Row gap="20">
 <BlockImage id="vibration_chamber" p:active="true" scale="8" />
+<BlockImage id="sky_stone_vibration_chamber" p:active="true" scale="8" />
+</Row>
 
 While the primary intended method of providing [energy](../ae2-mechanics/energy.md) to your network is an
 <ItemLink id="energy_acceptor" />, the vibration chamber can directly generate small to middling amounts of AE.

@@ -8,8 +8,10 @@ import java.util.Map;
 
 import org.jetbrains.annotations.Nullable;
 
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.level.block.Block;
 
 /**
  * Tracks which blocks and parts have a sky stone styled variant. The variants are separate items, but behave exactly
@@ -109,6 +111,29 @@ public final class SkyStoneVariants {
             }
         }
         return base;
+    }
+
+    /**
+     * @return True if the two blocks or items are the regular and sky stone variant of the same block or item.
+     */
+    public static boolean areStyleVariants(ItemLike a, ItemLike b) {
+        var itemA = a.asItem();
+        var itemB = b.asItem();
+        return itemA != itemB && getBase(itemA) == getBase(itemB);
+    }
+
+    /**
+     * Same as {@link #withStyleOf(ItemLike, ItemLike)}, but for blocks.
+     */
+    public static Block blockWithStyleOf(Block block, Block styleOwner) {
+        return withStyleOf(block, styleOwner) instanceof BlockItem blockItem ? blockItem.getBlock() : block;
+    }
+
+    /**
+     * @return The base variant of the given block if it is a sky stone variant, otherwise the block itself.
+     */
+    public static Block getBaseBlock(Block block) {
+        return getBase(block) instanceof BlockItem blockItem ? blockItem.getBlock() : block;
     }
 
     private static Map<Item, Item> getToSkyStone() {

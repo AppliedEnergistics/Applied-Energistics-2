@@ -501,8 +501,15 @@ public class AEBaseBlockEntity extends BlockEntity
     @Override
     public void setBlockState(BlockState state) {
         var previousOrientation = BlockOrientation.get(getBlockState());
+        var previousBlock = getBlockState().getBlock();
 
         super.setBlockState(state);
+
+        // The block itself only changes for blocks that keep their block entity across that change,
+        // see AEBaseEntityBlock#shouldChangedStateKeepBlockEntity
+        if (previousBlock != state.getBlock()) {
+            onBlockChanged();
+        }
 
         // This method is called when the blockstate of an existing block-entity is changed
         // We use this to detect a change to rotation
@@ -510,6 +517,13 @@ public class AEBaseBlockEntity extends BlockEntity
         if (previousOrientation != newOrientation) {
             onOrientationChanged(newOrientation);
         }
+    }
+
+    /**
+     * Called when this block entity was kept while its block changed to a different one, i.e. when it was converted to
+     * its sky stone variant. Use this to update anything derived from the block.
+     */
+    protected void onBlockChanged() {
     }
 
     @Override

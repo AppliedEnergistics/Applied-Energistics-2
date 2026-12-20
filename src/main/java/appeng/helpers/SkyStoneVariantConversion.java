@@ -74,24 +74,10 @@ public final class SkyStoneVariantConversion {
     }
 
     private static void convertBlock(ServerLevel level, BlockPos pos, BlockState state, Block targetBlock) {
-        var registries = level.registryAccess();
-
-        // Save the block entity data and clear its content, so the old block entity doesn't drop it when it is removed
-        var blockEntity = level.getBlockEntity(pos);
-        var data = blockEntity != null ? blockEntity.saveWithoutMetadata(registries) : null;
-        if (blockEntity instanceof AEBaseBlockEntity aeBlockEntity) {
-            aeBlockEntity.clearContent();
-        }
-
+        // The block entity is kept, see AEBaseEntityBlock#shouldChangedStateKeepBlockEntity
         level.setBlock(pos, targetBlock.withPropertiesOf(state), Block.UPDATE_ALL);
-
-        var newBlockEntity = level.getBlockEntity(pos);
-        if (data != null && newBlockEntity != null) {
-            newBlockEntity.loadWithComponents(TagValueInput.create(ProblemReporter.DISCARDING, registries, data));
-            newBlockEntity.setChanged();
-            if (newBlockEntity instanceof AEBaseBlockEntity aeBlockEntity) {
-                aeBlockEntity.markForUpdate();
-            }
+        if (level.getBlockEntity(pos) instanceof AEBaseBlockEntity blockEntity) {
+            blockEntity.setChanged();
         }
     }
 

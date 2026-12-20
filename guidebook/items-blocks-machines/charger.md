@@ -8,11 +8,15 @@ categories:
 - machines
 item_ids:
 - ae2:charger
+- ae2:sky_stone_charger
 ---
 
 # The Charger
 
+<Row gap="20">
 <BlockImage id="charger" scale="8" />
+<BlockImage id="sky_stone_charger" scale="8" />
+</Row>
 
 The Charger provides a way to charge
 supported tools, and <ItemLink id="certus_quartz_crystal" />.

@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Map;
 
 import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
+import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.resources.Identifier;
 import net.neoforged.neoforge.client.model.standalone.StandaloneModelKey;
 
@@ -17,6 +18,12 @@ import appeng.client.AppEngClient;
  */
 public final class SkyStoneModels {
     private static final String SKY_STONE_FOLDER = "sky_stone/";
+
+    /**
+     * The optional field of custom block state models that makes them use sky stone textures. Datagen sets it in the
+     * block state definitions of sky stone variants.
+     */
+    public static final String SKY_STONE_FIELD = "sky_stone";
 
     /**
      * The storage cell models shown in drives and ME chests that have a sky stone version. Cell models of addons don't,
@@ -60,6 +67,13 @@ public final class SkyStoneModels {
             return id.withPath(SKY_STONE_FOLDER + path);
         }
         return id.withPath(path.substring(0, slash + 1) + SKY_STONE_FOLDER + path.substring(slash + 1));
+    }
+
+    /**
+     * @return The sky stone version of the material if skyStone is true, otherwise the material itself.
+     */
+    public static Material getMaterial(Material material, boolean skyStone) {
+        return skyStone ? new Material(getSkyStoneId(material.sprite()), material.forceTranslucent()) : material;
     }
 
     public static List<Identifier> getCellModels() {
