@@ -8,6 +8,7 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -18,6 +19,7 @@ import org.mockito.junit.jupiter.MockitoSettings;
 import org.mockito.quality.Strictness;
 
 import net.minecraft.core.RegistryAccess;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -29,10 +31,14 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.Level;
 
+import appeng.api.config.Actionable;
 import appeng.api.crafting.PatternDetailsHelper;
 import appeng.api.stacks.AEItemKey;
 import appeng.api.stacks.GenericStack;
 import appeng.core.AppEng;
+import appeng.crafting.execution.CraftingCpuHelper;
+import appeng.crafting.execution.InputTemplate;
+import appeng.crafting.inv.ListCraftingInventory;
 import appeng.util.BootstrapMinecraft;
 import appeng.util.LoadTranslations;
 import appeng.util.RecursiveTagReplace;
@@ -136,6 +142,36 @@ class AEProcessingPatternTest {
         stack.getItem().appendHoverText(stack, Item.TooltipContext.EMPTY, TooltipDisplay.DEFAULT, lines::add,
                 TooltipFlag.ADVANCED);
         return lines.stream().map(Component::getString).toList();
+    }
+
+    /**
+     * Inputs of processing patterns only accept exactly the key they were encoded with.
+     */
+    @Test
+    void testValidTemplates() {
+        var torch = AEItemKey.of(Items.TORCH);
+        var encoded = PatternDetailsHelper.encodeProcessingPattern(
+                List.of(new GenericStack(torch, 2), new GenericStack(AEItemKey.of(Items.DIAMOND), 1)),
+                List.of(new GenericStack(AEItemKey.of(Items.STICK), 1)));
+        var pattern = assertInstanceOf(AEProcessingPattern.class,
+                PatternDetailsHelper.decodePattern(AEItemKey.of(encoded), mock(ServerLevel.class)));
+        var torchInput = Arrays.stream(pattern.getInputs())
+                .filter(input -> input.getPossibleInputs()[0].what().equals(torch))
+                .findFirst()
+                .orElseThrow();
+        var level = mock(ServerLevel.class);
+
+        var namedTorch = new ItemStack(Items.TORCH);
+        namedTorch.set(DataComponents.CUSTOM_NAME, Component.literal("Named torch"));
+        var inventory = new ListCraftingInventory(what -> {
+        });
+        inventory.insert(AEItemKey.of(namedTorch), 5, Actionable.MODULATE);
+        inventory.insert(AEItemKey.of(Items.DIAMOND), 5, Actionable.MODULATE);
+        assertThat(CraftingCpuHelper.getValidItemTemplates(inventory, torchInput, level)).isEmpty();
+
+        inventory.insert(torch, 3, Actionable.MODULATE);
+        assertThat(CraftingCpuHelper.getValidItemTemplates(inventory, torchInput, level))
+                .containsExactly(new InputTemplate(torch, 1));
     }
 
     private AEProcessingPattern decode(CompoundTag tag) {

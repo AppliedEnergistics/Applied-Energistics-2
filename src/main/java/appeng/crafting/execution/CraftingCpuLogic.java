@@ -195,19 +195,30 @@ public class CraftingCpuLogic {
             }
 
             var details = task.getKey();
-            var expectedOutputs = new KeyCounter();
-            var expectedContainerItems = new KeyCounter();
-            // Contains the inputs for the pattern.
-            @Nullable
-            var craftingContainer = CraftingCpuHelper.extractPatternInputs(
-                    details, inventory, level, expectedOutputs, expectedContainerItems);
+            // Contains the inputs for the pattern. They are only extracted once a provider that isn't busy has been
+            // found, since they would just be put back afterward otherwise.
+            KeyCounter[] craftingContainer = null;
+            KeyCounter expectedOutputs = null;
+            KeyCounter expectedContainerItems = null;
 
             // Try to push to each provider.
             for (var provider : craftingService.getProviders(details)) {
-                if (craftingContainer == null)
-                    break;
                 if (provider.isBusy())
                     continue;
+
+                if (craftingContainer == null) {
+                    if (expectedOutputs == null) {
+                        expectedOutputs = new KeyCounter();
+                        expectedContainerItems = new KeyCounter();
+                    } else {
+                        expectedOutputs.reset();
+                        expectedContainerItems.reset();
+                    }
+                    craftingContainer = CraftingCpuHelper.extractPatternInputs(
+                            details, inventory, level, expectedOutputs, expectedContainerItems);
+                    if (craftingContainer == null)
+                        break;
+                }
 
                 var patternPower = CraftingCpuHelper.calculatePatternPower(craftingContainer);
 
@@ -247,11 +258,8 @@ public class CraftingCpuLogic {
                         break taskLoop;
                     }
 
-                    // Prepare next inputs.
-                    expectedOutputs.reset();
-                    expectedContainerItems.reset();
-                    craftingContainer = CraftingCpuHelper.extractPatternInputs(details, inventory,
-                            level, expectedOutputs, expectedContainerItems);
+                    // The inputs for the next push are extracted once the next provider that isn't busy is found
+                    craftingContainer = null;
                 }
             }
 
