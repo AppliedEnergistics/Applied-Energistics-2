@@ -2,6 +2,7 @@ package appeng.me.cells;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import java.util.List;
 import java.util.Objects;
 
 import org.junit.jupiter.api.Test;
@@ -13,10 +14,12 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.material.Fluids;
 
 import appeng.api.config.Actionable;
+import appeng.api.ids.AEComponents;
 import appeng.api.networking.security.IActionSource;
 import appeng.api.stacks.AEFluidKey;
 import appeng.api.stacks.AEItemKey;
 import appeng.api.stacks.AEKeyType;
+import appeng.api.stacks.GenericStack;
 import appeng.api.storage.StorageCells;
 import appeng.api.storage.cells.CellState;
 import appeng.core.definitions.AEItems;
@@ -174,6 +177,29 @@ public class BasicInventoryTest {
         assertThat(cell.insert(keys[0], Long.MAX_VALUE, Actionable.MODULATE, SRC)).isEqualTo(Long.MAX_VALUE);
         // Ensure that items that aren't on the cell don't get voided.
         assertThat(cell.insert(rejected, Long.MAX_VALUE, Actionable.MODULATE, SRC)).isZero();
+    }
+
+    /**
+     * A mod update can make two stored stacks equal, for example by dropping a data component that told them apart.
+     * Their amounts have to be added up on load instead of one replacing the other. Regression test for
+     * <a href="https://github.com/AppliedEnergistics/Applied-Energistics-2/issues/9113">#9113</a>
+     */
+    @Test
+    void testDuplicateStoredKeysAreMerged() {
+        var stack = new ItemStack(AEItems.ITEM_CELL_1K.get());
+        var paper = AEItemKey.of(Items.PAPER);
+        stack.set(AEComponents.STORAGE_CELL_INV, List.of(
+                new GenericStack(paper, 1),
+                new GenericStack(paper, 1)));
+
+        var cell = (BasicCellInventory) StorageCells.getCellInventory(stack, null);
+        Objects.requireNonNull(cell);
+
+        assertThat(cell.getStoredItemTypes()).isEqualTo(1);
+        assertThat(cell.getStoredItemCount()).isEqualTo(2);
+        assertThat(cell.getAvailableStacks().get(paper)).isEqualTo(2);
+        assertThat(cell.extract(paper, 2, Actionable.MODULATE, SRC)).isEqualTo(2);
+        assertThat(cell.getAvailableStacks().isEmpty()).isTrue();
     }
 
     private static AEItemKey[] generateDifferentKeys(int count) {
