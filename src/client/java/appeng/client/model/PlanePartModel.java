@@ -27,6 +27,7 @@ import net.neoforged.neoforge.client.model.quad.QuadTransforms;
 import net.neoforged.neoforge.model.data.ModelData;
 
 import appeng.client.api.model.parts.PartModel;
+import appeng.client.api.model.parts.PartModelRemapper;
 import appeng.client.render.CubeBuilder;
 import appeng.core.AppEng;
 import appeng.parts.automation.PartModelData;
@@ -148,6 +149,15 @@ public class PlanePartModel implements PartModel {
                     sidesSprite,
                     backSprite,
                     modelState.transformation());
+        }
+
+        @Override
+        public Unbaked remap(PartModelRemapper remapper) {
+            return new Unbaked(
+                    remapper.remapTexture(frontOnTexture),
+                    remapper.remapTexture(frontOffTexture),
+                    remapper.remapTexture(sidesTexture),
+                    remapper.remapTexture(backTexture));
         }
 
         @Override

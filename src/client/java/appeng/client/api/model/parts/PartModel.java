@@ -49,5 +49,15 @@ public interface PartModel {
         MapCodec<? extends Unbaked> codec();
 
         PartModel bake(ModelBaker baker, ModelState modelState);
+
+        /**
+         * Creates a copy of this model with all referenced models and textures replaced by the given remapper. This is
+         * used during data generation to derive the models of part variants.
+         *
+         * @throws UnsupportedOperationException If this type of model doesn't support remapping.
+         */
+        default Unbaked remap(PartModelRemapper remapper) {
+            throw new UnsupportedOperationException("Remapping is not supported by part model " + this);
+        }
     }
 }

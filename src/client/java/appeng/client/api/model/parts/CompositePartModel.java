@@ -62,6 +62,11 @@ public record CompositePartModel(List<PartModel> models) implements PartModel {
         }
 
         @Override
+        public Unbaked remap(PartModelRemapper remapper) {
+            return new Unbaked(models.stream().<PartModel.Unbaked>map(model -> model.remap(remapper)).toList());
+        }
+
+        @Override
         public void resolveDependencies(Resolver resolver) {
             for (var model : models) {
                 model.resolveDependencies(resolver);

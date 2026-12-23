@@ -8,13 +8,6 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.function.BiConsumer;
 
-import com.google.gson.JsonArray;
-import com.google.gson.JsonElement;
-import com.google.gson.JsonObject;
-import com.google.gson.JsonPrimitive;
-import com.mojang.serialization.Codec;
-import com.mojang.serialization.JsonOps;
-
 import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.client.data.models.blockstates.BlockModelDefinitionGenerator;
@@ -28,6 +21,10 @@ import net.minecraft.client.renderer.block.dispatch.SingleVariant;
 import net.minecraft.client.renderer.block.dispatch.WeightedVariants;
 import net.minecraft.client.renderer.block.dispatch.multipart.Selector;
 import net.minecraft.client.renderer.item.ClientItem;
+import net.minecraft.client.renderer.item.CompositeModel;
+import net.minecraft.client.renderer.item.CuboidItemModelWrapper;
+import net.minecraft.client.renderer.item.ItemModel;
+import net.minecraft.client.renderer.item.RangeSelectItemModel;
 import net.minecraft.client.resources.model.UnbakedModel;
 import net.minecraft.client.resources.model.sprite.TextureSlots;
 import net.minecraft.resources.Identifier;
@@ -36,6 +33,7 @@ import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.client.model.UnbakedModelParser;
 
 import appeng.client.api.model.parts.ClientPart;
+import appeng.client.api.model.parts.PartModelRemapper;
 import appeng.client.model.SpinnableVariant;
 import appeng.client.render.SkyStoneBlockStateModel;
 import appeng.client.render.SkyStoneModels;
@@ -55,7 +53,7 @@ import appeng.core.AppEng;
  * and overrides the textures. Block state definitions, item model definitions and part model definitions of the base
  * are then copied with all references to such models and textures replaced by their sky stone versions.
  */
-final class SkyStoneModelGenerator {
+final class SkyStoneModelGenerator implements PartModelRemapper {
     private final ResourceManager resources;
     private final Map<Identifier, ModelInstance> generatedModels;
     private final BiConsumer<Identifier, ModelInstance> modelOutput;
@@ -92,11 +90,11 @@ final class SkyStoneModelGenerator {
     }
 
     ClientItem createClientItem(ClientItem baseItem) {
-        return remap(ClientItem.CODEC, baseItem);
+        return new ClientItem(remap(baseItem.model()), baseItem.properties());
     }
 
     ClientPart createClientPart(ClientPart basePart) {
-        return remap(ClientPart.CODEC, basePart);
+        return new ClientPart(basePart.model().remap(this), basePart.properties());
     }
 
     private BlockStateModelDispatcher remap(BlockStateModelDispatcher definition) {
@@ -128,6 +126,26 @@ final class SkyStoneModelGenerator {
         };
     }
 
+    private ItemModel.Unbaked remap(ItemModel.Unbaked model) {
+        return switch (model) {
+            case CuboidItemModelWrapper.Unbaked(var modelId, var transformation, var tints) ->
+                new CuboidItemModelWrapper.Unbaked(remapModel(modelId), transformation, tints);
+            case CompositeModel.Unbaked(var models, var transformation) ->
+                new CompositeModel.Unbaked(models.stream().map(this::remap).toList(), transformation);
+            case RangeSelectItemModel.Unbaked(var transformation, var property, var scale, var entries, var fallback) ->
+                new RangeSelectItemModel.Unbaked(
+                        transformation,
+                        property,
+                        scale,
+                        entries.stream()
+                                .map(entry -> new RangeSelectItemModel.Entry(entry.threshold(), remap(entry.model())))
+                                .toList(),
+                        fallback.map(this::remap));
+            default -> throw new IllegalArgumentException(
+                    "Don't know how to create the sky stone version of item model " + model);
+        };
+    }
+
     private SpinnableVariant remap(SpinnableVariant variant) {
         return variant.withModel(remapModel(variant.modelLocation()));
     }
@@ -135,45 +153,18 @@ final class SkyStoneModelGenerator {
     /**
      * @return The sky stone version of the model, or the model itself if it has none.
      */
-    private Identifier remapModel(Identifier model) {
+    @Override
+    public Identifier remapModel(Identifier model) {
         var skyStoneModel = getSkyStoneModel(model);
         return skyStoneModel != null ? skyStoneModel : model;
     }
 
-    private <T> T remap(Codec<T> codec, T value) {
-        var json = codec.encodeStart(JsonOps.INSTANCE, value).getOrThrow();
-        return codec.parse(JsonOps.INSTANCE, remap(json)).getOrThrow();
-    }
-
     /**
-     * Replaces all references to models and textures with their sky stone version, if one exists.
+     * @return The sky stone version of the texture, or the texture itself if it has none.
      */
-    private JsonElement remap(JsonElement element) {
-        if (element instanceof JsonPrimitive primitive && primitive.isString()) {
-            var id = Identifier.tryParse(primitive.getAsString());
-            if (id != null) {
-                var skyStoneModel = getSkyStoneModel(id);
-                if (skyStoneModel != null) {
-                    return new JsonPrimitive(skyStoneModel.toString());
-                } else if (hasSkyStoneTexture(id)) {
-                    return new JsonPrimitive(getSkyStoneId(id).toString());
-                }
-            }
-            return element;
-        } else if (element instanceof JsonArray array) {
-            var result = new JsonArray(array.size());
-            for (var child : array) {
-                result.add(remap(child));
-            }
-            return result;
-        } else if (element instanceof JsonObject object) {
-            var result = new JsonObject();
-            for (var entry : object.entrySet()) {
-                result.add(entry.getKey(), remap(entry.getValue()));
-            }
-            return result;
-        }
-        return element;
+    @Override
+    public Identifier remapTexture(Identifier texture) {
+        return hasSkyStoneTexture(texture) ? getSkyStoneId(texture) : texture;
     }
 
     /**
