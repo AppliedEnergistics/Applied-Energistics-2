@@ -373,6 +373,26 @@ public class WidgetContainer {
     }
 
     /**
+     * Finds the left edge of the closest visible composite widget to the right of a line of text.
+     *
+     * @param pos       The position of the text, relative to the dialog.
+     * @param height    The height of the text.
+     * @param rightEdge Returned if there is no closer widget.
+     */
+    int getCompositeWidgetEdge(Point pos, int height, int rightEdge) {
+        for (var widget : compositeWidgets.values()) {
+            var bounds = widget.getBounds();
+            if (widget.isVisible()
+                    && bounds.getX() > pos.getX()
+                    && bounds.getY() < pos.getY() + height
+                    && bounds.getY() + bounds.getHeight() > pos.getY()) {
+                rightEdge = Math.min(rightEdge, bounds.getX());
+            }
+        }
+        return rightEdge;
+    }
+
+    /**
      * Check if there's any content or compound widget at the given screen-relative mouse position.
      */
     public boolean hitTest(Point mousePos) {
