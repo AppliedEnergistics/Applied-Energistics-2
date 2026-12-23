@@ -39,6 +39,7 @@ import org.slf4j.LoggerFactory;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.ComponentRenderUtils;
 import net.minecraft.client.gui.components.events.GuiEventListener;
@@ -49,8 +50,11 @@ import net.minecraft.client.input.MouseButtonInfo;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.locale.Language;
+import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FontDescription;
+import net.minecraft.network.chat.FormattedText;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -119,6 +123,16 @@ public abstract class AEBaseScreen<T extends AEBaseMenu> extends AbstractContain
      */
     public static final String TEXT_ID_DIALOG_TITLE = "dialog_title";
 
+    /**
+     * The space to leave between a shortened dialog title and whatever is to the right of it.
+     */
+    private static final int TITLE_MARGIN = 4;
+
+    /**
+     * Titles are not shortened to less than this. Widgets that leave less space cover the title on purpose.
+     */
+    private static final int MIN_TITLE_WIDTH = 40;
+
     protected static final ResolvedTextStyle ERROR_TEXT_STYLE = TextStyle.builder()
             .color(SymbolicColor.ERROR_TEXT)
             .font(FontDescription.DEFAULT)
@@ -137,6 +151,11 @@ public abstract class AEBaseScreen<T extends AEBaseMenu> extends AbstractContain
     private Slot bl_clicked;
     private boolean handlingRightClick;
     private final Map<String, TextOverride> textOverrides = new HashMap<>();
+    /**
+     * Set while the dialog title is too long to be shown in full.
+     */
+    @Nullable
+    private ShortenedTitle shortenedTitle;
     private final Set<SlotSemantic> hiddenSlots = new HashSet<>();
     protected final WidgetContainer widgets;
     protected final ScreenStyle style;
@@ -364,6 +383,10 @@ public abstract class AEBaseScreen<T extends AEBaseMenu> extends AbstractContain
 
         // Widget-container uses screen-relative coordinates while the rest uses window-relative
         Tooltip tooltip = this.widgets.getTooltip(mouseX - leftPos, mouseY - topPos);
+        if (tooltip == null && shortenedTitle != null
+                && new Point(mouseX - leftPos, mouseY - topPos).isIn(shortenedTitle.area())) {
+            tooltip = new Tooltip(shortenedTitle.title());
+        }
         if (tooltip != null) {
             drawTooltipWithHeader(guiGraphics, tooltip, mouseX, mouseY);
         }
@@ -430,16 +453,17 @@ public abstract class AEBaseScreen<T extends AEBaseMenu> extends AbstractContain
 
         this.drawFG(guiGraphics, ox, oy, x, y);
 
+        shortenedTitle = null;
         if (style != null) {
             for (var entry : style.getText().entrySet()) {
                 // Process text overrides
                 var override = textOverrides.get(entry.getKey());
-                drawText(guiGraphics, entry.getValue(), override);
+                drawText(guiGraphics, entry.getKey(), entry.getValue(), override);
             }
         }
     }
 
-    private void drawText(GuiGraphicsExtractor guiGraphics, Text text, @Nullable TextOverride override) {
+    private void drawText(GuiGraphicsExtractor guiGraphics, String id, Text text, @Nullable TextOverride override) {
         // Don't draw if the screen decided to hide this
         if (override != null && override.isHidden()) {
             return;
@@ -461,6 +485,9 @@ public abstract class AEBaseScreen<T extends AEBaseMenu> extends AbstractContain
         List<FormattedCharSequence> lines;
         if (text.getMaxWidth() <= 0) {
             var line = content.getVisualOrderText();
+            if (TEXT_ID_DIALOG_TITLE.equals(id) && text.getAlign() == TextAlignment.LEFT) {
+                line = shortenTitle(content, line, pos, scale);
+            }
             lines = List.of(line);
         } else {
             lines = this.font.split(content, text.getMaxWidth());
@@ -495,6 +522,50 @@ public abstract class AEBaseScreen<T extends AEBaseMenu> extends AbstractContain
             }
             y += text.getScale() * this.font.lineHeight;
         }
+    }
+
+    /**
+     * Shortens the dialog title if it would otherwise run into a widget to the right of it, or out of the dialog. The
+     * full title is then shown as a tooltip.
+     */
+    private FormattedCharSequence shortenTitle(Component title, FormattedCharSequence line, Point pos, float scale) {
+        int height = Math.round(font.lineHeight * scale);
+        int freeWidth = getTitleRightEdge(pos, height) - pos.getX();
+        int availableWidth = freeWidth - TITLE_MARGIN;
+        if (availableWidth < MIN_TITLE_WIDTH || font.width(line) * scale <= freeWidth) {
+            return line;
+        }
+
+        shortenedTitle = new ShortenedTitle(title, new Rect2i(pos.getX(), pos.getY(), availableWidth, height));
+
+        int textWidth = (int) (availableWidth / scale) - font.width(CommonComponents.ELLIPSIS);
+        return Language.getInstance().getVisualOrder(FormattedText.composite(
+                font.substrByWidth(title, textWidth), CommonComponents.ELLIPSIS));
+    }
+
+    /**
+     * Finds the left edge of the closest visible widget to the right of the title, or the right edge of the dialog.
+     */
+    private int getTitleRightEdge(Point pos, int height) {
+        int rightEdge = imageWidth;
+        for (var renderable : renderables) {
+            // These are positioned relative to the window
+            if (renderable instanceof AbstractWidget widget && widget.visible) {
+                int x = widget.getX() - leftPos;
+                int y = widget.getY() - topPos;
+                if (x > pos.getX() && y < pos.getY() + height && y + widget.getHeight() > pos.getY()) {
+                    rightEdge = Math.min(rightEdge, x);
+                }
+            }
+        }
+        return widgets.getCompositeWidgetEdge(pos, height, rightEdge);
+    }
+
+    /**
+     * @param title The full title.
+     * @param area  The area occupied by the shortened title, relative to the dialog.
+     */
+    private record ShortenedTitle(Component title, Rect2i area) {
     }
 
     public void drawFG(GuiGraphicsExtractor guiGraphics, int offsetX, int offsetY, int mouseX, int mouseY) {
