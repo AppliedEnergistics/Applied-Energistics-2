@@ -583,10 +583,10 @@ public class AppEngClient extends AppEngBase {
             helper.register(SingleSpinnableVariant.Unbaked.ID, SingleSpinnableVariant.Unbaked.MAP_CODEC);
             helper.register(CableBusModel.Unbaked.ID, CableBusModel.Unbaked.MAP_CODEC);
             helper.register(QuartzGlassModel.Unbaked.ID, QuartzGlassModel.Unbaked.MAP_CODEC);
-            helper.register(AppEng.makeId("drive"), DriveModel.Unbaked.MAP_CODEC);
-            helper.register(AppEng.makeId("spatial_pylon"), SpatialPylonModel.Unbaked.MAP_CODEC);
-            helper.register(AppEng.makeId("paint"), PaintSplotchesModel.Unbaked.MAP_CODEC);
-            helper.register(AppEng.makeId("qnb_formed"), QnbFormedModel.Unbaked.MAP_CODEC);
+            helper.register(DriveModel.Unbaked.ID, DriveModel.Unbaked.MAP_CODEC);
+            helper.register(SpatialPylonModel.Unbaked.ID, SpatialPylonModel.Unbaked.MAP_CODEC);
+            helper.register(PaintSplotchesModel.Unbaked.ID, PaintSplotchesModel.Unbaked.MAP_CODEC);
+            helper.register(QnbFormedModel.Unbaked.ID, QnbFormedModel.Unbaked.MAP_CODEC);
             helper.register(CraftingCubeModel.Unbaked.ID, CraftingCubeModel.Unbaked.MAP_CODEC);
         });
 
