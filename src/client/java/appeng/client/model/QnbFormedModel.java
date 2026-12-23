@@ -246,7 +246,7 @@ public class QnbFormedModel implements DynamicBlockStateModel {
     public record Unbaked(boolean skyStone) implements SkyStoneBlockStateModel {
         public static final Identifier ID = AppEng.makeId("qnb_formed");
         public static final MapCodec<Unbaked> MAP_CODEC = Codec.BOOL
-                .optionalFieldOf(SkyStoneModels.SKY_STONE_FIELD, false)
+                .optionalFieldOf("sky_stone", false)
                 .xmap(Unbaked::new, Unbaked::skyStone);
 
         @Override

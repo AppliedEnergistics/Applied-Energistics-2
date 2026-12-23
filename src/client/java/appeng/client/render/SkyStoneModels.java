@@ -20,12 +20,6 @@ public final class SkyStoneModels {
     private static final String SKY_STONE_FOLDER = "sky_stone/";
 
     /**
-     * The optional field of custom block state models that makes them use sky stone textures. Datagen sets it in the
-     * block state definitions of sky stone variants.
-     */
-    public static final String SKY_STONE_FIELD = "sky_stone";
-
-    /**
      * The storage cell models shown in drives and ME chests that have a sky stone version. Cell models of addons don't,
      * and will keep using their original model.
      */

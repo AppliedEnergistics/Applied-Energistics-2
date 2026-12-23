@@ -272,7 +272,7 @@ public abstract class CraftingCubeModel implements DynamicBlockStateModel {
         public static final MapCodec<CraftingCubeModel.Unbaked> MAP_CODEC = RecordCodecBuilder
                 .mapCodec(instance -> instance.group(
                         CraftingUnitType.CODEC.fieldOf("unit_type").forGetter(Unbaked::type),
-                        Codec.BOOL.optionalFieldOf(SkyStoneModels.SKY_STONE_FIELD, false)
+                        Codec.BOOL.optionalFieldOf("sky_stone", false)
                                 .forGetter(Unbaked::skyStone))
                         .apply(instance, CraftingCubeModel.Unbaked::new));
 
