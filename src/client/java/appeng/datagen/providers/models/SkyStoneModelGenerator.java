@@ -1,17 +1,16 @@
 package appeng.datagen.providers.models;
 
 import java.io.IOException;
+import java.io.StringReader;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Optional;
-import java.util.Set;
 import java.util.function.BiConsumer;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-import com.google.gson.JsonParser;
 import com.google.gson.JsonPrimitive;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.JsonOps;
@@ -20,18 +19,28 @@ import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.client.data.models.blockstates.BlockModelDefinitionGenerator;
 import net.minecraft.client.data.models.model.ModelInstance;
+import net.minecraft.client.data.models.model.ModelTemplate;
+import net.minecraft.client.data.models.model.TextureMapping;
+import net.minecraft.client.data.models.model.TextureSlot;
+import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModelDispatcher;
+import net.minecraft.client.renderer.block.dispatch.SingleVariant;
+import net.minecraft.client.renderer.block.dispatch.WeightedVariants;
+import net.minecraft.client.renderer.block.dispatch.multipart.Selector;
 import net.minecraft.client.renderer.item.ClientItem;
+import net.minecraft.client.resources.model.UnbakedModel;
+import net.minecraft.client.resources.model.sprite.TextureSlots;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.world.level.block.Block;
+import net.neoforged.neoforge.client.model.UnbakedModelParser;
 
 import appeng.client.api.model.parts.ClientPart;
-import appeng.client.model.QnbFormedModel;
-import appeng.client.model.SpatialPylonModel;
+import appeng.client.model.SpinnableVariant;
+import appeng.client.render.SkyStoneBlockStateModel;
 import appeng.client.render.SkyStoneModels;
-import appeng.client.render.crafting.CraftingCubeModel;
 import appeng.client.render.model.DriveModel;
+import appeng.client.render.model.SingleSpinnableVariant;
 import appeng.core.AppEng;
 
 /**
@@ -47,17 +56,11 @@ import appeng.core.AppEng;
  * are then copied with all references to such models and textures replaced by their sky stone versions.
  */
 final class SkyStoneModelGenerator {
-    private static final Set<Identifier> CUSTOM_MODELS_WITH_SKY_STONE_FLAG = Set.of(
-            DriveModel.Unbaked.ID,
-            CraftingCubeModel.Unbaked.ID,
-            SpatialPylonModel.Unbaked.ID,
-            QnbFormedModel.Unbaked.ID);
-
     private final ResourceManager resources;
     private final Map<Identifier, ModelInstance> generatedModels;
     private final BiConsumer<Identifier, ModelInstance> modelOutput;
 
-    private final Map<Identifier, Optional<JsonObject>> modelJsonCache = new HashMap<>();
+    private final Map<Identifier, Optional<UnbakedModel>> unbakedModels = new HashMap<>();
     private final Map<Identifier, Optional<Identifier>> skyStoneModels = new HashMap<>();
     private final Map<Identifier, Boolean> skyStoneTextures = new HashMap<>();
 
@@ -74,7 +77,7 @@ final class SkyStoneModelGenerator {
 
     BlockModelDefinitionGenerator createBlockModelDefinition(Block skyStoneBlock,
             BlockModelDefinitionGenerator baseGenerator) {
-        var definition = remap(BlockStateModelDispatcher.CODEC, baseGenerator.create());
+        var definition = remap(baseGenerator.create());
         return new BlockModelDefinitionGenerator() {
             @Override
             public Block block() {
@@ -94,6 +97,47 @@ final class SkyStoneModelGenerator {
 
     ClientPart createClientPart(ClientPart basePart) {
         return remap(ClientPart.CODEC, basePart);
+    }
+
+    private BlockStateModelDispatcher remap(BlockStateModelDispatcher definition) {
+        if (definition.customDefinition().isPresent()) {
+            throw new IllegalArgumentException("Custom block model definitions are not supported");
+        }
+        return new BlockStateModelDispatcher(
+                definition.simpleModels().map(selectors -> {
+                    var models = new LinkedHashMap<String, BlockStateModel.Unbaked>();
+                    selectors.models().forEach((selector, model) -> models.put(selector, remap(model)));
+                    return new BlockStateModelDispatcher.SimpleModelSelectors(models);
+                }),
+                definition.multiPart().map(multiPart -> new BlockStateModelDispatcher.MultiPartDefinition(
+                        multiPart.selectors().stream()
+                                .map(selector -> new Selector(selector.condition(), remap(selector.variant())))
+                                .toList())));
+    }
+
+    private BlockStateModel.Unbaked remap(BlockStateModel.Unbaked model) {
+        return switch (model) {
+            case SingleVariant.Unbaked(var variant) ->
+                new SingleVariant.Unbaked(variant.withModel(remapModel(variant.modelLocation())));
+            case WeightedVariants.Unbaked(var entries) -> new WeightedVariants.Unbaked(entries.map(this::remap));
+            case SingleSpinnableVariant.Unbaked(var variant) -> new SingleSpinnableVariant.Unbaked(remap(variant));
+            case DriveModel.Unbaked drive -> drive.withVariant(remap(drive.variant())).withSkyStone(true);
+            case SkyStoneBlockStateModel skyStoneModel -> skyStoneModel.withSkyStone(true);
+            default -> throw new IllegalArgumentException(
+                    "Don't know how to create the sky stone version of block state model " + model);
+        };
+    }
+
+    private SpinnableVariant remap(SpinnableVariant variant) {
+        return variant.withModel(remapModel(variant.modelLocation()));
+    }
+
+    /**
+     * @return The sky stone version of the model, or the model itself if it has none.
+     */
+    private Identifier remapModel(Identifier model) {
+        var skyStoneModel = getSkyStoneModel(model);
+        return skyStoneModel != null ? skyStoneModel : model;
     }
 
     private <T> T remap(Codec<T> codec, T value) {
@@ -127,11 +171,6 @@ final class SkyStoneModelGenerator {
             for (var entry : object.entrySet()) {
                 result.add(entry.getKey(), remap(entry.getValue()));
             }
-            // Custom models that use textures or models not referenced by the definition have a flag for that
-            if (object.get("type") instanceof JsonPrimitive type
-                    && CUSTOM_MODELS_WITH_SKY_STONE_FLAG.contains(Identifier.tryParse(type.getAsString()))) {
-                result.addProperty(SkyStoneModels.SKY_STONE_FIELD, true);
-            }
             return result;
         }
         return element;
@@ -150,21 +189,18 @@ final class SkyStoneModelGenerator {
         }
 
         Identifier result = null;
-        if (AppEng.MOD_ID.equals(model.getNamespace()) && getModelJson(model).isPresent()) {
-            var textureOverrides = new JsonObject();
-            for (var entry : resolveTextures(model).entrySet()) {
-                var skyStoneTexture = remapTexture(entry.getValue());
-                if (skyStoneTexture != null) {
-                    textureOverrides.add(entry.getKey(), skyStoneTexture);
+        if (AppEng.MOD_ID.equals(model.getNamespace())) {
+            var textures = new TextureMapping();
+            getTextureSlots(model).forEach((slot, contents) -> {
+                // References to other slots will pick up the overridden texture of the referenced slot
+                if (contents instanceof TextureSlots.Value(var material) && hasSkyStoneTexture(material.sprite())) {
+                    textures.putForced(TextureSlot.create(slot), SkyStoneModels.getMaterial(material, true));
                 }
-            }
+            });
 
-            if (!textureOverrides.isEmpty()) {
-                result = getSkyStoneId(model);
-                var json = new JsonObject();
-                json.addProperty("parent", model.toString());
-                json.add("textures", textureOverrides);
-                modelOutput.accept(result, () -> json);
+            if (textures.getForced().findAny().isPresent()) {
+                result = new ModelTemplate(Optional.of(model), Optional.empty())
+                        .create(getSkyStoneId(model), textures, modelOutput);
             }
         }
 
@@ -173,62 +209,27 @@ final class SkyStoneModelGenerator {
     }
 
     /**
-     * Texture references in models are either a string, or an object with a sprite property.
+     * Gets the texture slots of a model, including those inherited from its parents.
      */
-    @Nullable
-    private JsonElement remapTexture(JsonElement texture) {
-        if (texture instanceof JsonPrimitive primitive && primitive.isString()) {
-            var value = primitive.getAsString();
-            if (value.startsWith("#")) {
-                return null; // Reference to another texture variable
-            }
-            var id = Identifier.tryParse(value);
-            if (id != null && hasSkyStoneTexture(id)) {
-                return new JsonPrimitive(getSkyStoneId(id).toString());
-            }
-        } else if (texture instanceof JsonObject object && object.has("sprite")) {
-            var sprite = remapTexture(object.get("sprite"));
-            if (sprite != null) {
-                var result = object.deepCopy();
-                result.add("sprite", sprite);
-                return result;
-            }
-        }
-        return null;
-    }
-
-    /**
-     * Resolves the texture variables of a model, including those inherited from its parents.
-     */
-    private Map<String, JsonElement> resolveTextures(Identifier model) {
-        var json = getModelJson(model).orElse(null);
-        if (json == null) {
-            return new LinkedHashMap<>();
-        }
-
-        Map<String, JsonElement> result;
-        if (json.get("parent") instanceof JsonPrimitive parent) {
-            result = resolveTextures(Identifier.parse(parent.getAsString()));
-        } else {
-            result = new LinkedHashMap<>();
-        }
-
-        if (json.get("textures") instanceof JsonObject textures) {
-            for (var entry : textures.entrySet()) {
-                result.put(entry.getKey(), entry.getValue());
-            }
+    private Map<String, TextureSlots.SlotContents> getTextureSlots(Identifier modelId) {
+        var result = new HashMap<String, TextureSlots.SlotContents>();
+        var model = getUnbakedModel(modelId);
+        while (model != null) {
+            model.textureSlots().values().forEach(result::putIfAbsent);
+            model = model.parent() != null ? getUnbakedModel(model.parent()) : null;
         }
         return result;
     }
 
-    private Optional<JsonObject> getModelJson(Identifier model) {
-        return modelJsonCache.computeIfAbsent(model, this::loadModelJson);
+    @Nullable
+    private UnbakedModel getUnbakedModel(Identifier model) {
+        return unbakedModels.computeIfAbsent(model, this::loadUnbakedModel).orElse(null);
     }
 
-    private Optional<JsonObject> loadModelJson(Identifier model) {
+    private Optional<UnbakedModel> loadUnbakedModel(Identifier model) {
         var generated = generatedModels.get(model);
         if (generated != null) {
-            return Optional.of(generated.get().getAsJsonObject());
+            return Optional.of(UnbakedModelParser.parse(new StringReader(generated.get().toString())));
         }
 
         var resource = resources.getResource(model.withPath(path -> "models/" + path + ".json"));
@@ -236,7 +237,7 @@ final class SkyStoneModelGenerator {
             return Optional.empty();
         }
         try (var reader = resource.get().openAsReader()) {
-            return Optional.of(JsonParser.parseReader(reader).getAsJsonObject());
+            return Optional.of(UnbakedModelParser.parse(reader));
         } catch (IOException e) {
             throw new RuntimeException("Failed to read model " + model, e);
         }

@@ -43,12 +43,12 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.client.model.DynamicBlockStateModel;
-import net.neoforged.neoforge.client.model.block.CustomUnbakedBlockStateModel;
 
 import appeng.block.qnb.QnbFormedState;
 import appeng.blockentity.qnb.QuantumBridgeBlockEntity;
 import appeng.client.render.CubeBuilder;
 import appeng.client.render.MaterialUtil;
+import appeng.client.render.SkyStoneBlockStateModel;
 import appeng.client.render.SkyStoneModels;
 import appeng.core.AppEng;
 import appeng.core.definitions.AEBlocks;
@@ -243,11 +243,16 @@ public class QnbFormedModel implements DynamicBlockStateModel {
     /**
      * @param skyStone Use the sky stone version of the ring, see {@link SkyStoneModels}. The link chamber has none.
      */
-    public record Unbaked(boolean skyStone) implements CustomUnbakedBlockStateModel {
+    public record Unbaked(boolean skyStone) implements SkyStoneBlockStateModel {
         public static final Identifier ID = AppEng.makeId("qnb_formed");
         public static final MapCodec<Unbaked> MAP_CODEC = Codec.BOOL
                 .optionalFieldOf(SkyStoneModels.SKY_STONE_FIELD, false)
                 .xmap(Unbaked::new, Unbaked::skyStone);
+
+        @Override
+        public Unbaked withSkyStone(boolean skyStone) {
+            return new Unbaked(skyStone);
+        }
 
         private Identifier ringModel() {
             return skyStone ? SkyStoneModels.getSkyStoneId(MODEL_RING) : MODEL_RING;

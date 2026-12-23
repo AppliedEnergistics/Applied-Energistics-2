@@ -55,6 +55,7 @@ import net.neoforged.neoforge.client.model.block.CustomUnbakedBlockStateModel;
 import appeng.api.client.StorageCellModels;
 import appeng.block.storage.DriveModelData;
 import appeng.client.model.SpinnableVariant;
+import appeng.client.render.SkyStoneBlockStateModel;
 import appeng.client.render.SkyStoneModels;
 import appeng.core.AppEng;
 
@@ -160,12 +161,24 @@ public class DriveModel implements DynamicBlockStateModel {
     /**
      * @param skyStoneCells Use the sky stone version of the cell models, see {@link SkyStoneModels}.
      */
-    public record Unbaked(SpinnableVariant variant, boolean skyStoneCells) implements CustomUnbakedBlockStateModel {
+    public record Unbaked(SpinnableVariant variant, boolean skyStoneCells) implements SkyStoneBlockStateModel {
         public static final Identifier ID = AppEng.makeId("drive");
         public static final MapCodec<Unbaked> MAP_CODEC = RecordCodecBuilder.mapCodec(builder -> builder.group(
                 SpinnableVariant.MAP_CODEC.forGetter(Unbaked::variant),
                 Codec.BOOL.optionalFieldOf(SkyStoneModels.SKY_STONE_FIELD, false).forGetter(Unbaked::skyStoneCells))
                 .apply(builder, Unbaked::new));
+
+        public Unbaked withVariant(SpinnableVariant variant) {
+            return new Unbaked(variant, skyStoneCells);
+        }
+
+        /**
+         * Only affects the storage cells, since the model of the drive itself is part of the variant.
+         */
+        @Override
+        public Unbaked withSkyStone(boolean skyStone) {
+            return new Unbaked(variant, skyStone);
+        }
 
         @Override
         public MapCodec<? extends CustomUnbakedBlockStateModel> codec() {

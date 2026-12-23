@@ -44,10 +44,10 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.client.model.DynamicBlockStateModel;
-import net.neoforged.neoforge.client.model.block.CustomUnbakedBlockStateModel;
 
 import appeng.blockentity.spatial.SpatialPylonBlockEntity;
 import appeng.client.render.CubeBuilder;
+import appeng.client.render.SkyStoneBlockStateModel;
 import appeng.client.render.SkyStoneModels;
 import appeng.core.AppEng;
 
@@ -213,11 +213,16 @@ public class SpatialPylonModel implements DynamicBlockStateModel {
     /**
      * @param skyStone Use the sky stone version of the base textures, see {@link SkyStoneModels}.
      */
-    public record Unbaked(boolean skyStone) implements CustomUnbakedBlockStateModel {
+    public record Unbaked(boolean skyStone) implements SkyStoneBlockStateModel {
         public static final Identifier ID = AppEng.makeId("spatial_pylon");
         public static final MapCodec<Unbaked> MAP_CODEC = Codec.BOOL
                 .optionalFieldOf(SkyStoneModels.SKY_STONE_FIELD, false)
                 .xmap(Unbaked::new, Unbaked::skyStone);
+
+        @Override
+        public Unbaked withSkyStone(boolean skyStone) {
+            return new Unbaked(skyStone);
+        }
 
         @Override
         public BlockStateModel bake(ModelBaker baker) {

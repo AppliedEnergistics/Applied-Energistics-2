@@ -40,13 +40,13 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.client.model.DynamicBlockStateModel;
-import net.neoforged.neoforge.client.model.block.CustomUnbakedBlockStateModel;
 import net.neoforged.neoforge.model.data.ModelData;
 
 import appeng.block.crafting.CraftingUnitType;
 import appeng.blockentity.crafting.CraftingCubeModelData;
 import appeng.client.render.CubeBuilder;
 import appeng.client.render.MaterialUtil;
+import appeng.client.render.SkyStoneBlockStateModel;
 import appeng.client.render.SkyStoneModels;
 import appeng.core.AppEng;
 import appeng.util.Platform;
@@ -267,7 +267,7 @@ public abstract class CraftingCubeModel implements DynamicBlockStateModel {
     /**
      * @param skyStone Use the sky stone textures, see {@link SkyStoneModels}.
      */
-    public record Unbaked(CraftingUnitType type, boolean skyStone) implements CustomUnbakedBlockStateModel {
+    public record Unbaked(CraftingUnitType type, boolean skyStone) implements SkyStoneBlockStateModel {
         public static final Identifier ID = AppEng.makeId("crafting_cube");
         public static final MapCodec<CraftingCubeModel.Unbaked> MAP_CODEC = RecordCodecBuilder
                 .mapCodec(instance -> instance.group(
@@ -275,6 +275,11 @@ public abstract class CraftingCubeModel implements DynamicBlockStateModel {
                         Codec.BOOL.optionalFieldOf(SkyStoneModels.SKY_STONE_FIELD, false)
                                 .forGetter(Unbaked::skyStone))
                         .apply(instance, CraftingCubeModel.Unbaked::new));
+
+        @Override
+        public Unbaked withSkyStone(boolean skyStone) {
+            return new Unbaked(type, skyStone);
+        }
 
         @Override
         public BlockStateModel bake(ModelBaker baker) {
