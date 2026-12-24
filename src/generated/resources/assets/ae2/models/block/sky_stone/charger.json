@@ -1,0 +1,7 @@
+{
+  "parent": "ae2:block/charger",
+  "textures": {
+    "base": "ae2:block/sky_stone/charger",
+    "particle": "ae2:block/sky_stone/charger"
+  }
+}

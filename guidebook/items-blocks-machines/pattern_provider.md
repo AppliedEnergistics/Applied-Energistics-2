@@ -8,7 +8,9 @@ categories:
 - devices
 item_ids:
 - ae2:pattern_provider
+- ae2:sky_stone_pattern_provider
 - ae2:cable_pattern_provider
+- ae2:sky_stone_cable_pattern_provider
 ---
 
 # The Pattern Provider
@@ -18,6 +20,14 @@ item_ids:
 <BlockImage id="pattern_provider" p:push_direction="up" scale="8" />
 <GameScene zoom="8" background="transparent">
   <ImportStructure src="../assets/blocks/cable_pattern_provider.snbt" />
+</GameScene>
+</Row>
+
+<Row gap="20">
+<BlockImage id="sky_stone_pattern_provider" scale="8" />
+<BlockImage id="sky_stone_pattern_provider" p:push_direction="up" scale="8" />
+<GameScene zoom="8" background="transparent">
+  <ImportStructure src="../assets/blocks/sky_stone_cable_pattern_provider.snbt" />
 </GameScene>
 </Row>
 

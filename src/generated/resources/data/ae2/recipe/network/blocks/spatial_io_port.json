@@ -3,7 +3,7 @@
   "key": {
     "a": "#c:glass_blocks/cheap",
     "b": "ae2:fluix_glass_cable",
-    "c": "ae2:io_port",
+    "c": "#ae2:io_port",
     "d": "#c:ingots/iron",
     "e": "ae2:engineering_processor"
   },

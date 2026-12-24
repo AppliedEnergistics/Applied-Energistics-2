@@ -49,5 +49,11 @@ public interface PartModel {
         MapCodec<? extends Unbaked> codec();
 
         PartModel bake(ModelBaker baker, ModelState modelState);
+
+        /**
+         * Creates a copy of this model with all referenced models and textures replaced by the given remapper. This is
+         * used during data generation to derive the models of part variants.
+         */
+        Unbaked remap(PartModelRemapper remapper);
     }
 }

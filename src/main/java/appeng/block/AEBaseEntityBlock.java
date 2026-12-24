@@ -49,6 +49,7 @@ import appeng.api.implementations.items.MemoryCardMessages;
 import appeng.block.networking.CableBusBlock;
 import appeng.blockentity.AEBaseBlockEntity;
 import appeng.blockentity.AEBaseInvBlockEntity;
+import appeng.core.definitions.SkyStoneVariants;
 import appeng.items.tools.MemoryCardItem;
 import appeng.util.InteractionUtil;
 import appeng.util.SettingsFrom;
@@ -194,7 +195,7 @@ public abstract class AEBaseEntityBlock<T extends AEBaseBlockEntity> extends AEB
             } else {
                 var savedName = heldItem.get(AEComponents.EXPORTED_SETTINGS_SOURCE);
 
-                if (this.getName().equals(savedName)) {
+                if (MemoryCardItem.getSettingsSourceName(this).equals(savedName)) {
                     blockEntity.importSettings(SettingsFrom.MEMORY_CARD, heldItem.getComponents(), player);
                     memoryCard.notifyUser(player, MemoryCardMessages.SETTINGS_LOADED);
                 } else {
@@ -263,5 +264,14 @@ public abstract class AEBaseEntityBlock<T extends AEBaseBlockEntity> extends AEB
             }
         }
         return drops;
+    }
+
+    /**
+     * Keeps the block entity when converting between the regular and sky stone variant of this block, so the block
+     * entity, its content and its grid node are not affected by the change in style.
+     */
+    @Override
+    protected boolean shouldChangedStateKeepBlockEntity(BlockState oldState) {
+        return SkyStoneVariants.areStyleVariants(oldState.getBlock(), this);
     }
 }

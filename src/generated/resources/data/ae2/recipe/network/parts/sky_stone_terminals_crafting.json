@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "ae2:sky_stone_terminal",
+    "minecraft:crafting_table",
+    "ae2:calculation_processor"
+  ],
+  "result": {
+    "id": "ae2:sky_stone_crafting_terminal"
+  }
+}

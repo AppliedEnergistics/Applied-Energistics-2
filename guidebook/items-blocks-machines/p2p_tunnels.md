@@ -8,19 +8,31 @@ categories:
 - devices
 item_ids:
 - ae2:me_p2p_tunnel
+- ae2:sky_stone_me_p2p_tunnel
 - ae2:redstone_p2p_tunnel
+- ae2:sky_stone_redstone_p2p_tunnel
 - ae2:item_p2p_tunnel
+- ae2:sky_stone_item_p2p_tunnel
 - ae2:fluid_p2p_tunnel
+- ae2:sky_stone_fluid_p2p_tunnel
 - ae2:fe_p2p_tunnel
+- ae2:sky_stone_fe_p2p_tunnel
 - ae2:light_p2p_tunnel
+- ae2:sky_stone_light_p2p_tunnel
 ---
 
 # Point To Point Tunnels
 
+<Row gap="20">
 <GameScene zoom="6" background="transparent">
   <ImportStructure src="../assets/assemblies/p2p_tunnels.snbt" />
   <IsometricCamera yaw="195" pitch="30" />
 </GameScene>
+<GameScene zoom="6" background="transparent">
+  <ImportStructure src="../assets/assemblies/sky_stone_p2p_tunnels.snbt" />
+  <IsometricCamera yaw="195" pitch="30" />
+</GameScene>
+</Row>
 
 P2P tunnels are a way to move things like items, fluids, redstone signals, power, light, and [channels](../ae2-mechanics/channels.md)
 around a network without them directly interacting with the network. There are many variants of P2P tunnel but each

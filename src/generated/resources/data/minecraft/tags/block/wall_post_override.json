@@ -1,6 +1,7 @@
 {
   "values": [
     "ae2:quartz_fixture",
-    "ae2:light_detector"
+    "ae2:light_detector",
+    "ae2:sky_stone_quartz_fixture"
   ]
 }

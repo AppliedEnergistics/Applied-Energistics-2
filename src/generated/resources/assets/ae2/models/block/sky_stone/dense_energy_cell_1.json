@@ -1,0 +1,6 @@
+{
+  "parent": "ae2:block/dense_energy_cell_1",
+  "textures": {
+    "all": "ae2:block/sky_stone/dense_energy_cell_1"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "ae2:block/controllerinside_a_conflicted",
+  "textures": {
+    "block": "ae2:block/sky_stone/controller_inside_a_powered",
+    "particle": "ae2:block/sky_stone/controller"
+  }
+}

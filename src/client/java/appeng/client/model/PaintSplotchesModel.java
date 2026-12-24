@@ -107,7 +107,7 @@ public class PaintSplotchesModel implements DynamicBlockStateModel {
     public record Unbaked() implements CustomUnbakedBlockStateModel {
         public static final MapCodec<Unbaked> MAP_CODEC = MapCodec.unit(Unbaked::new);
 
-        public static final Identifier ID = AppEng.makeId("paint_splotches");
+        public static final Identifier ID = AppEng.makeId("paint");
 
         @Override
         public MapCodec<Unbaked> codec() {

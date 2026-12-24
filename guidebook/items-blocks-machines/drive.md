@@ -8,13 +8,19 @@ categories:
 - devices
 item_ids:
 - ae2:drive
+- ae2:sky_stone_drive
 ---
 
 # The ME Drive
 
+<Row gap="20">
 <GameScene zoom="8" background="transparent">
   <ImportStructure src="../assets/blocks/drive.snbt" />
 </GameScene>
+<GameScene zoom="8" background="transparent">
+  <ImportStructure src="../assets/blocks/sky_stone_drive.snbt" />
+</GameScene>
+</Row>
 
 The Drive is the [device](../ae2-mechanics/devices.md) you plug your [storage cells](storage_cells.md) into in order to use them for
 [network storage](../ae2-mechanics/import-export-storage.md). It has 10 slots which each accept a cell.

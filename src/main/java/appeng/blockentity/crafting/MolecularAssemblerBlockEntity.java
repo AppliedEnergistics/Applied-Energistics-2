@@ -120,9 +120,9 @@ public class MolecularAssemblerBlockEntity extends AENetworkedInvBlockEntity
         if (hasCustomName()) {
             name = getCustomName();
         } else {
-            name = AEBlocks.MOLECULAR_ASSEMBLER.asItem().getDefaultInstance().getItemName();
+            name = getItemFromBlockEntity().getDefaultInstance().getItemName();
         }
-        var icon = AEItemKey.of(AEBlocks.MOLECULAR_ASSEMBLER);
+        var icon = AEItemKey.of(getItemFromBlockEntity());
 
         // List installed upgrades as the tooltip to differentiate assemblers by upgrade count
         List<Component> tooltip;

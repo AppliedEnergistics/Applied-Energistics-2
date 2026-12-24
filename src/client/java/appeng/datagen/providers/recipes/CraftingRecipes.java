@@ -1,10 +1,14 @@
 
 package appeng.datagen.providers.recipes;
 
+import java.util.Objects;
+
 import net.minecraft.advancements.Advancement;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
+import net.minecraft.data.recipes.TransmuteRecipeBuilder;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -24,6 +28,7 @@ import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.AEItems;
 import appeng.core.definitions.AEParts;
 import appeng.core.definitions.ItemDefinition;
+import appeng.core.definitions.SkyStoneVariants;
 import appeng.items.tools.powered.PortableCellItem;
 
 public class CraftingRecipes extends AE2RecipeProvider {
@@ -104,7 +109,7 @@ public class CraftingRecipes extends AE2RecipeProvider {
                 .save(output, makeId("materials/carddistribution"));
         shaped(RecipeCategory.MISC, AEItems.ENERGY_CARD)
                 .pattern("ab")
-                .define('a', AEBlocks.DENSE_ENERGY_CELL)
+                .define('a', ConventionTags.DENSE_ENERGY_CELL)
                 .define('b', AEItems.ADVANCED_CARD)
                 .unlockedBy("has_advanced_card", has(AEItems.ADVANCED_CARD))
                 .save(output, makeId("materials/cardenergy"));
@@ -247,8 +252,8 @@ public class CraftingRecipes extends AE2RecipeProvider {
                 .pattern("b")
                 .pattern("c")
                 .define('a', AEItems.WIRELESS_RECEIVER)
-                .define('b', AEParts.TERMINAL)
-                .define('c', AEBlocks.DENSE_ENERGY_CELL)
+                .define('b', ConventionTags.TERMINAL)
+                .define('c', ConventionTags.DENSE_ENERGY_CELL)
                 .unlockedBy("has_terminal", has(AEParts.TERMINAL))
                 .unlockedBy("has_dense_energy_cell", has(AEBlocks.DENSE_ENERGY_CELL))
                 .unlockedBy("has_wireless_receiver", has(AEItems.WIRELESS_RECEIVER))
@@ -258,8 +263,8 @@ public class CraftingRecipes extends AE2RecipeProvider {
                 .pattern("b")
                 .pattern("c")
                 .define('a', AEItems.WIRELESS_RECEIVER)
-                .define('b', AEParts.CRAFTING_TERMINAL)
-                .define('c', AEBlocks.DENSE_ENERGY_CELL)
+                .define('b', ConventionTags.CRAFTING_TERMINAL)
+                .define('c', ConventionTags.DENSE_ENERGY_CELL)
                 .unlockedBy("has_terminal", has(AEParts.CRAFTING_TERMINAL))
                 .unlockedBy("has_dense_energy_cell", has(AEBlocks.DENSE_ENERGY_CELL))
                 .unlockedBy("has_wireless_receiver", has(AEItems.WIRELESS_RECEIVER))
@@ -329,7 +334,7 @@ public class CraftingRecipes extends AE2RecipeProvider {
                 .pattern("aaa")
                 .pattern("aba")
                 .pattern("aaa")
-                .define('a', AEBlocks.ENERGY_CELL)
+                .define('a', ConventionTags.ENERGY_CELL)
                 .define('b', AEItems.CALCULATION_PROCESSOR)
                 .unlockedBy("has_energy_cell", has(AEBlocks.ENERGY_CELL))
                 .save(output, makeId("network/blocks/energy_dense_energy_cell"));
@@ -363,7 +368,7 @@ public class CraftingRecipes extends AE2RecipeProvider {
                 .pattern("aca")
                 .define('a', ConventionTags.IRON_INGOT)
                 .define('b', Items.FURNACE)
-                .define('c', AEBlocks.ENERGY_ACCEPTOR)
+                .define('c', ConventionTags.ENERGY_ACCEPTOR)
                 .define('d', ConventionTags.COPPER_INGOT)
                 .define('e', ConventionTags.FLUIX_CRYSTAL)
                 .unlockedBy("has_energy_acceptor", has(AEBlocks.ENERGY_ACCEPTOR))
@@ -391,7 +396,7 @@ public class CraftingRecipes extends AE2RecipeProvider {
                 .pattern("bcb")
                 .pattern("ded")
                 .define('a', ConventionTags.GLASS_CHEAP)
-                .define('b', AEBlocks.DRIVE)
+                .define('b', ConventionTags.DRIVE)
                 .define('c', AEParts.GLASS_CABLE.item(AEColor.TRANSPARENT))
                 .define('d', ConventionTags.IRON_INGOT)
                 .define('e', AEItems.LOGIC_PROCESSOR)
@@ -450,7 +455,7 @@ public class CraftingRecipes extends AE2RecipeProvider {
                 .define('a', ConventionTags.IRON_INGOT)
                 .define('b', AEItems.LOGIC_PROCESSOR)
                 .define('c', AEItems.ENGINEERING_PROCESSOR)
-                .define('d', AEBlocks.ENERGY_CELL)
+                .define('d', ConventionTags.ENERGY_CELL)
                 .define('e', ConventionTags.SMART_DENSE_CABLE)
                 .unlockedBy("has_fluix_smart_dense_cable", has(ConventionTags.SMART_DENSE_CABLE))
                 .unlockedBy("has_energy_cell", has(AEBlocks.ENERGY_CELL))
@@ -461,7 +466,7 @@ public class CraftingRecipes extends AE2RecipeProvider {
                 .pattern("aaa")
                 .pattern("bcb")
                 .pattern("ded")
-                .define('a', AEBlocks.SPATIAL_PYLON)
+                .define('a', ConventionTags.SPATIAL_PYLON)
                 .define('b', AEParts.GLASS_CABLE.item(AEColor.TRANSPARENT))
                 .define('c', AEItems.SPATIAL_128_CELL_COMPONENT)
                 .define('d', ConventionTags.IRON_INGOT)
@@ -475,7 +480,7 @@ public class CraftingRecipes extends AE2RecipeProvider {
                 .pattern("ded")
                 .define('a', ConventionTags.GLASS_CHEAP)
                 .define('b', AEParts.GLASS_CABLE.item(AEColor.TRANSPARENT))
-                .define('c', AEBlocks.IO_PORT)
+                .define('c', ConventionTags.IO_PORT)
                 .define('d', ConventionTags.IRON_INGOT)
                 .define('e', AEItems.ENGINEERING_PROCESSOR)
                 .unlockedBy("has_io_port", has(AEBlocks.IO_PORT))
@@ -497,7 +502,7 @@ public class CraftingRecipes extends AE2RecipeProvider {
                 .pattern("c c")
                 .pattern("ded")
                 .define('a', ConventionTags.GLASS_CHEAP)
-                .define('b', AEParts.TERMINAL)
+                .define('b', ConventionTags.TERMINAL)
                 .define('c', AEParts.GLASS_CABLE.item(AEColor.TRANSPARENT))
                 .define('d', ConventionTags.IRON_INGOT)
                 .define('e', ConventionTags.COPPER_INGOT)
@@ -608,7 +613,7 @@ public class CraftingRecipes extends AE2RecipeProvider {
                 .save(output, makeId("network/crafting/cpu_crafting_accelerator"));
         shapeless(RecipeCategory.MISC, AEBlocks.CRAFTING_MONITOR)
                 .requires(AEBlocks.CRAFTING_UNIT)
-                .requires(AEParts.STORAGE_MONITOR)
+                .requires(ConventionTags.STORAGE_MONITOR)
                 .unlockedBy("has_crafting_unit", has(AEBlocks.CRAFTING_UNIT))
                 .save(output, makeId("network/crafting/cpu_crafting_monitor"));
 
@@ -821,7 +826,7 @@ public class CraftingRecipes extends AE2RecipeProvider {
                 .define('a', ConventionTags.IRON_INGOT)
                 .define('b', AEItems.FORMATION_CORE)
                 .define('c', AEItems.CELL_COMPONENT_4K)
-                .define('d', AEBlocks.ENERGY_CELL)
+                .define('d', ConventionTags.ENERGY_CELL)
                 .unlockedBy("has_formation_core", has(AEItems.FORMATION_CORE))
                 .save(output, makeId("tools/matter_cannon"));
         shaped(RecipeCategory.MISC, AEItems.CHARGED_STAFF)
@@ -837,7 +842,7 @@ public class CraftingRecipes extends AE2RecipeProvider {
                 .pattern("cd ")
                 .pattern("  d")
                 .define('a', ConventionTags.ALL_FLUIX)
-                .define('b', AEBlocks.ENERGY_CELL)
+                .define('b', ConventionTags.ENERGY_CELL)
                 .define('c', AEItems.ENGINEERING_PROCESSOR)
                 .define('d', ConventionTags.IRON_INGOT)
                 .unlockedBy("has_engineering_processor", has(AEItems.ENGINEERING_PROCESSOR))
@@ -861,7 +866,7 @@ public class CraftingRecipes extends AE2RecipeProvider {
                 .define('a', AEItems.FORMATION_CORE)
                 .define('b', ConventionTags.IRON_INGOT)
                 .define('c', AEItems.CELL_COMPONENT_4K)
-                .define('d', AEBlocks.ENERGY_CELL)
+                .define('d', ConventionTags.ENERGY_CELL)
                 .unlockedBy("has_formation_core", has(AEItems.FORMATION_CORE))
                 .unlockedBy("has_energy_cell", has(AEBlocks.ENERGY_CELL))
                 .save(output, makeId("tools/network_color_applicator"));
@@ -886,7 +891,117 @@ public class CraftingRecipes extends AE2RecipeProvider {
                 .save(output, makeId("tools/network_tool"));
 
         addPaintBalls(output);
+        addSkyStoneVariants(output);
+        addSkyStoneUpgradeRecipes(output);
+    }
 
+    /**
+     * Recipes that turn one block or part into another keep the sky stone style. The tags used as ingredients elsewhere
+     * already contain the sky stone variants.
+     */
+    private void addSkyStoneUpgradeRecipes(RecipeOutput output) {
+        // Blocks <-> parts
+        skyStoneShapeless(output, "network/blocks/energy_energy_acceptor_alt", AEBlocks.ENERGY_ACCEPTOR,
+                AEParts.ENERGY_ACCEPTOR);
+        skyStoneShapeless(output, "network/parts/energy_acceptor", AEParts.ENERGY_ACCEPTOR, AEBlocks.ENERGY_ACCEPTOR);
+        skyStoneShapeless(output, "network/blocks/pattern_providers_interface_alt", AEBlocks.PATTERN_PROVIDER,
+                AEParts.PATTERN_PROVIDER);
+        skyStoneShapeless(output, "network/blocks/pattern_providers_interface_part", AEParts.PATTERN_PROVIDER,
+                AEBlocks.PATTERN_PROVIDER);
+        skyStoneShapeless(output, "network/blocks/interfaces_interface_alt", AEBlocks.INTERFACE, AEParts.INTERFACE);
+        skyStoneShapeless(output, "network/blocks/interfaces_interface_part", AEParts.INTERFACE, AEBlocks.INTERFACE);
+
+        // Cycling through the panels
+        skyStoneShapeless(output, "network/parts/panels_dark_monitor", AEParts.DARK_MONITOR, AEParts.MONITOR);
+        skyStoneShapeless(output, "network/parts/panels_monitor", AEParts.MONITOR, AEParts.SEMI_DARK_MONITOR);
+        skyStoneShapeless(output, "network/parts/panels_semi_dark_monitor_alt", AEParts.SEMI_DARK_MONITOR,
+                AEParts.DARK_MONITOR);
+
+        skyStoneShapeless(output, "network/parts/toggle_bus_alt", AEParts.TOGGLE_BUS, AEParts.INVERTED_TOGGLE_BUS);
+        skyStoneShapeless(output, "network/parts/toggle_bus_inverted_alt", AEParts.INVERTED_TOGGLE_BUS,
+                AEParts.TOGGLE_BUS);
+
+        // Crafting CPU blocks
+        skyStoneShapeless(output, "network/crafting/1k_cpu_crafting_storage", AEBlocks.CRAFTING_STORAGE_1K,
+                AEBlocks.CRAFTING_UNIT, AEItems.CELL_COMPONENT_1K);
+        skyStoneShapeless(output, "network/crafting/4k_cpu_crafting_storage", AEBlocks.CRAFTING_STORAGE_4K,
+                AEBlocks.CRAFTING_UNIT, AEItems.CELL_COMPONENT_4K);
+        skyStoneShapeless(output, "network/crafting/16k_cpu_crafting_storage", AEBlocks.CRAFTING_STORAGE_16K,
+                AEBlocks.CRAFTING_UNIT, AEItems.CELL_COMPONENT_16K);
+        skyStoneShapeless(output, "network/crafting/64k_cpu_crafting_storage", AEBlocks.CRAFTING_STORAGE_64K,
+                AEBlocks.CRAFTING_UNIT, AEItems.CELL_COMPONENT_64K);
+        skyStoneShapeless(output, "network/crafting/256k_cpu_crafting_storage", AEBlocks.CRAFTING_STORAGE_256K,
+                AEBlocks.CRAFTING_UNIT, AEItems.CELL_COMPONENT_256K);
+        skyStoneShapeless(output, "network/crafting/cpu_crafting_accelerator", AEBlocks.CRAFTING_ACCELERATOR,
+                AEBlocks.CRAFTING_UNIT, AEItems.ENGINEERING_PROCESSOR);
+        skyStoneShapeless(output, "network/crafting/cpu_crafting_monitor", AEBlocks.CRAFTING_MONITOR,
+                AEBlocks.CRAFTING_UNIT, ConventionTags.STORAGE_MONITOR);
+
+        // Upgrades of parts
+        skyStoneShapeless(output, "network/parts/monitors_conversion", AEParts.CONVERSION_MONITOR,
+                AEParts.STORAGE_MONITOR, AEItems.FORMATION_CORE, AEItems.ANNIHILATION_CORE);
+        skyStoneShapeless(output, "network/parts/monitors_storage", AEParts.STORAGE_MONITOR,
+                AEParts.LEVEL_EMITTER, ConventionTags.ILLUMINATED_PANEL);
+        skyStoneShapeless(output, "network/parts/terminals_crafting", AEParts.CRAFTING_TERMINAL,
+                AEParts.TERMINAL, Items.CRAFTING_TABLE, AEItems.CALCULATION_PROCESSOR);
+        skyStoneShapeless(output, "network/parts/terminals_pattern_encoding", AEParts.PATTERN_ENCODING_TERMINAL,
+                AEParts.CRAFTING_TERMINAL, AEItems.ENGINEERING_PROCESSOR);
+    }
+
+    /**
+     * Adds the sky stone version of a recipe that upgrades one block or part into another.
+     *
+     * @param baseRecipeId The id of the recipe for the regular variants.
+     * @param result       The regular variant of the result.
+     * @param upgraded     The regular variant of the block or part being upgraded.
+     * @param ingredients  Other ingredients ({@link ItemLike} or item {@link TagKey}), which are used as-is.
+     */
+    @SuppressWarnings("unchecked")
+    private void skyStoneShapeless(RecipeOutput output, String baseRecipeId, ItemLike result, ItemLike upgraded,
+            Object... ingredients) {
+        var skyStoneResult = Objects.requireNonNull(SkyStoneVariants.getSkyStoneVariant(result), "result");
+        var skyStoneUpgraded = Objects.requireNonNull(SkyStoneVariants.getSkyStoneVariant(upgraded), "upgraded");
+
+        var builder = shapeless(RecipeCategory.MISC, skyStoneResult).requires(skyStoneUpgraded);
+        for (var ingredient : ingredients) {
+            if (ingredient instanceof ItemLike itemLike) {
+                builder.requires(itemLike);
+            } else if (ingredient instanceof TagKey<?> tag) {
+                builder.requires((TagKey<Item>) tag);
+            } else {
+                throw new IllegalArgumentException("Unsupported ingredient: " + ingredient);
+            }
+        }
+
+        var unlockedById = BuiltInRegistries.ITEM.getKey(skyStoneUpgraded).getPath();
+        var lastSlash = baseRecipeId.lastIndexOf('/');
+        var recipeId = baseRecipeId.substring(0, lastSlash + 1) + "sky_stone_"
+                + baseRecipeId.substring(lastSlash + 1);
+        builder.unlockedBy("has_" + unlockedById, has(skyStoneUpgraded))
+                .save(output, makeId(recipeId));
+    }
+
+    /**
+     * Converting between the sky stone styled variant of blocks and parts keeps all components of the item.
+     */
+    private void addSkyStoneVariants(RecipeOutput output) {
+        for (var variant : SkyStoneVariants.getVariants()) {
+            var base = variant.base().asItem();
+            var skyStone = variant.skyStone().asItem();
+            var skyStoneId = BuiltInRegistries.ITEM.getKey(skyStone);
+            var baseId = BuiltInRegistries.ITEM.getKey(base);
+
+            TransmuteRecipeBuilder.transmute(RecipeCategory.MISC, Ingredient.of(base),
+                    tag(ConventionTags.SKY_STONE_DUST), skyStone)
+                    .group("sky_stone_variant")
+                    .unlockedBy("has_" + baseId.getPath(), has(base))
+                    .save(output, makeId("sky_stone_variants/" + skyStoneId.getPath()));
+            TransmuteRecipeBuilder.transmute(RecipeCategory.MISC, Ingredient.of(skyStone),
+                    tag(ConventionTags.CERTUS_QUARTZ_DUST), base)
+                    .group("sky_stone_variant_revert")
+                    .unlockedBy("has_" + skyStoneId.getPath(), has(skyStone))
+                    .save(output, makeId("sky_stone_variants/" + baseId.getPath()));
+        }
     }
 
     private void portableCell(RecipeOutput output, ItemDefinition<PortableCellItem> cell) {
@@ -901,9 +1016,9 @@ public class CraftingRecipes extends AE2RecipeProvider {
 
         var component = cell.get().getTier().componentSupplier().get();
         shapeless(RecipeCategory.MISC, cell)
-                .requires(AEBlocks.ME_CHEST)
+                .requires(ConventionTags.ME_CHEST)
                 .requires(component)
-                .requires(AEBlocks.ENERGY_CELL)
+                .requires(ConventionTags.ENERGY_CELL)
                 .requires(housing)
                 .unlockedBy("has_" + housing.id().getPath(), has(housing))
                 .unlockedBy("has_energy_cell", has(AEBlocks.ENERGY_CELL))

@@ -8,11 +8,15 @@ categories:
 - machines
 item_ids:
 - ae2:cell_workbench
+- ae2:sky_stone_cell_workbench
 ---
 
 # The Cell Workbench
 
+<Row gap="20">
 <BlockImage id="cell_workbench" scale="8" />
+<BlockImage id="sky_stone_cell_workbench" scale="8" />
+</Row>
 
 The Cell Workbench allows you to configure [storage cells](storage_cells.md) and <ItemLink id="view_cell" />s.
 

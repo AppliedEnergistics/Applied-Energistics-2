@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_quantum_ring": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ae2:quantum_ring"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "ae2:sky_stone_variants/sky_stone_quantum_ring"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_quantum_ring"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "ae2:sky_stone_variants/sky_stone_quantum_ring"
+    ]
+  }
+}

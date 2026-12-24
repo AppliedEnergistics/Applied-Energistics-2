@@ -44,6 +44,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 
 import appeng.api.orientation.BlockOrientation;
+import appeng.block.AEBaseBlock;
 import appeng.blockentity.misc.InscriberBlockEntity;
 import appeng.core.AppEng;
 import appeng.recipes.handlers.InscriberProcessType;
@@ -56,6 +57,8 @@ public final class InscriberRenderer implements BlockEntityRenderer<InscriberBlo
     private static final float ITEM_RENDER_SCALE = 1.0f / 1.2f;
 
     private static final SpriteId TEXTURE_INSIDE = Sheets.BLOCKS_MAPPER.apply(AppEng.makeId("inscriber_inside"));
+    private static final SpriteId SKY_STONE_TEXTURE_INSIDE = Sheets.BLOCKS_MAPPER
+            .apply(AppEng.makeId("sky_stone/inscriber_inside"));
 
     private final ItemModelResolver itemModelResolver;
     private final SpriteGetter sprites;
@@ -83,6 +86,7 @@ public final class InscriberRenderer implements BlockEntityRenderer<InscriberBlo
         }
 
         state.orientation = BlockOrientation.get(be);
+        state.skyStone = AEBaseBlock.isSkyStoneVariant(be.getBlockState());
 
         long absoluteProgress = 0;
 
@@ -166,7 +170,8 @@ public final class InscriberRenderer implements BlockEntityRenderer<InscriberBlo
         poseStack.rotate(state.orientation.getQuaternion());
         poseStack.translate(-0.5F, -0.5F, -0.5F);
 
-        var tas = sprites.get(TEXTURE_INSIDE);
+        var tas = sprites.get(state.skyStone ? SKY_STONE_TEXTURE_INSIDE
+                : TEXTURE_INSIDE);
 
         var combinedOverlay = OverlayTexture.NO_OVERLAY;
         var combinedLight = state.frontLightCoords;

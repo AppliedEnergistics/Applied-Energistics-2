@@ -1,0 +1,6 @@
+{
+  "parent": "ae2:block/controller_inside_b",
+  "textures": {
+    "all": "ae2:block/sky_stone/controller_inside_b"
+  }
+}

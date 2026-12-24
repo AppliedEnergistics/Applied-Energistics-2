@@ -8,11 +8,15 @@ categories:
 - machines
 item_ids:
 - ae2:growth_accelerator
+- ae2:sky_stone_growth_accelerator
 ---
 
 # The Growth Accelerator
 
+<Row gap="20">
 <BlockImage id="growth_accelerator" p:powered="true" scale="8"/>
+<BlockImage id="sky_stone_growth_accelerator" p:powered="true" scale="8"/>
+</Row>
 
 The Growth Accelerator massively accelerates [the growth of](../ae2-mechanics/certus-growth.md) certus or amethyst when placed adjacent to the budding block.
 

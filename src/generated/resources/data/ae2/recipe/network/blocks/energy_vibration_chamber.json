@@ -3,7 +3,7 @@
   "key": {
     "a": "#c:ingots/iron",
     "b": "minecraft:furnace",
-    "c": "ae2:energy_acceptor",
+    "c": "#ae2:energy_acceptor",
     "d": "#c:ingots/copper",
     "e": "#c:gems/fluix"
   },

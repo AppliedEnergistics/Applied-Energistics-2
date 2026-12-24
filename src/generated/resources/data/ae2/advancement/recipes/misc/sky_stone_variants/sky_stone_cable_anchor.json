@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_cable_anchor": {
+      "conditions": {
+        "items": [
+          {
+            "items": "ae2:cable_anchor"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "ae2:sky_stone_variants/sky_stone_cable_anchor"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_cable_anchor"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "ae2:sky_stone_variants/sky_stone_cable_anchor"
+    ]
+  }
+}

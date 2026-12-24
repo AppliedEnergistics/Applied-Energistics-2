@@ -8,15 +8,23 @@ categories:
 - devices
 item_ids:
 - ae2:storage_monitor
+- ae2:sky_stone_storage_monitor
 - ae2:conversion_monitor
+- ae2:sky_stone_conversion_monitor
 ---
 
 # Monitors
 
+<Row gap="20">
 <GameScene zoom="8" background="transparent">
 <ImportStructure src="../assets/assemblies/monitors.snbt" />
 <IsometricCamera yaw="195" pitch="30" />
 </GameScene>
+<GameScene zoom="8" background="transparent">
+<ImportStructure src="../assets/assemblies/sky_stone_monitors.snbt" />
+<IsometricCamera yaw="195" pitch="30" />
+</GameScene>
+</Row>
 
 Monitors allow visualization and interaction with a single item or fluid type, without opening a GUI.
 

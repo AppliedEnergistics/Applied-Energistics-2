@@ -8,17 +8,27 @@ categories:
 - devices
 item_ids:
 - ae2:terminal
+- ae2:sky_stone_terminal
 - ae2:crafting_terminal
+- ae2:sky_stone_crafting_terminal
 - ae2:pattern_encoding_terminal
+- ae2:sky_stone_pattern_encoding_terminal
 - ae2:pattern_access_terminal
+- ae2:sky_stone_pattern_access_terminal
 ---
 
 # Terminals
 
+<Row gap="20">
 <GameScene zoom="6" background="transparent">
   <ImportStructure src="../assets/assemblies/terminals.snbt" />
   <IsometricCamera yaw="195" pitch="30" />
 </GameScene>
+<GameScene zoom="6" background="transparent">
+  <ImportStructure src="../assets/assemblies/sky_stone_terminals.snbt" />
+  <IsometricCamera yaw="195" pitch="30" />
+</GameScene>
+</Row>
 
 While <ItemLink id="pattern_provider" />s, <ItemLink id="import_bus" />es, <ItemLink id="storage_bus" />es, et cetera
 are the primary method by which an AE2 network interacts with the world, Terminals are the primary method by which an AE2
@@ -56,10 +66,16 @@ Learning regular expression syntax is left as an exercise for the reader.
 
 # Terminal
 
+<Row gap="20">
 <GameScene zoom="6" background="transparent">
   <ImportStructure src="../assets/blocks/terminal.snbt" />
   <IsometricCamera yaw="180" />
 </GameScene>
+<GameScene zoom="6" background="transparent">
+  <ImportStructure src="../assets/blocks/sky_stone_terminal.snbt" />
+  <IsometricCamera yaw="180" />
+</GameScene>
+</Row>
 
 Your basic terminal, allowing you to view and access the contents of your [network's storage](../ae2-mechanics/import-export-storage.md)
 and request things from your [autocrafting](../ae2-mechanics/autocrafting.md) setup.
@@ -101,10 +117,16 @@ UI, allowing you to see the progress of your autocrafts and what each [crafting 
 
 # Crafting Terminal
 
+<Row gap="20">
 <GameScene zoom="6" background="transparent">
   <ImportStructure src="../assets/blocks/crafting_terminal.snbt" />
   <IsometricCamera yaw="180" />
 </GameScene>
+<GameScene zoom="6" background="transparent">
+  <ImportStructure src="../assets/blocks/sky_stone_crafting_terminal.snbt" />
+  <IsometricCamera yaw="180" />
+</GameScene>
+</Row>
 
 The Crafting Terminal is similar to a regular terminal, with all the same settings and sections, but with an added crafting grid that will be automatically
 refilled from [network storage](../ae2-mechanics/import-export-storage.md). Be careful when shift-clicking the output!
@@ -125,10 +147,16 @@ There are 2 additional buttons for emptying the crafting grid into network stora
 
 # Pattern Encoding Terminal
 
+<Row gap="20">
 <GameScene zoom="6" background="transparent">
   <ImportStructure src="../assets/blocks/pattern_encoding_terminal.snbt" />
   <IsometricCamera yaw="180" />
 </GameScene>
+<GameScene zoom="6" background="transparent">
+  <ImportStructure src="../assets/blocks/sky_stone_pattern_encoding_terminal.snbt" />
+  <IsometricCamera yaw="180" />
+</GameScene>
+</Row>
 
 The Pattern Encoding Terminal is similar to a regular terminal, with all the same settings and sections, but with an added
 [pattern](patterns.md) encoding interface. It looks similar to a crafting terminal's UI, but this crafting grid doesn't actually
@@ -184,10 +212,16 @@ The central UI changes depending on the type of pattern to be encoded:
 
 # Pattern Access Terminal
 
+<Row gap="20">
 <GameScene zoom="6" background="transparent">
   <ImportStructure src="../assets/blocks/pattern_access_terminal.snbt" />
   <IsometricCamera yaw="180" />
 </GameScene>
+<GameScene zoom="6" background="transparent">
+  <ImportStructure src="../assets/blocks/sky_stone_pattern_access_terminal.snbt" />
+  <IsometricCamera yaw="180" />
+</GameScene>
+</Row>
 
 The pattern access terminal allows access to all pattern providers on the network.
 This serves to solve a specific issue: in a dense tower of <ItemLink id="pattern_provider" />s

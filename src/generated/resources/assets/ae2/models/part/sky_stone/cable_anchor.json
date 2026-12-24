@@ -1,0 +1,7 @@
+{
+  "parent": "ae2:part/cable_anchor",
+  "textures": {
+    "base": "ae2:part/sky_stone/cable_anchor",
+    "particle": "ae2:part/sky_stone/cable_anchor"
+  }
+}

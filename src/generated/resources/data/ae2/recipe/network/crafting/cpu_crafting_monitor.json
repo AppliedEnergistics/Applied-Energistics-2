@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
     "ae2:crafting_unit",
-    "ae2:storage_monitor"
+    "#ae2:storage_monitor"
   ],
   "result": {
     "id": "ae2:crafting_monitor"

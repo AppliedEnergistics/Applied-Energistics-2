@@ -1,0 +1,7 @@
+{
+  "parent": "ae2:block/controller_column_offline",
+  "textures": {
+    "end": "ae2:block/sky_stone/controller",
+    "side": "ae2:block/sky_stone/controller_column"
+  }
+}

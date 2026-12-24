@@ -27,6 +27,15 @@
     {
       "id": "#c:glass_blocks",
       "required": false
-    }
+    },
+    "ae2:sky_stone_controller",
+    "ae2:sky_stone_1k_crafting_storage",
+    "ae2:sky_stone_4k_crafting_storage",
+    "ae2:sky_stone_16k_crafting_storage",
+    "ae2:sky_stone_64k_crafting_storage",
+    "ae2:sky_stone_256k_crafting_storage",
+    "ae2:sky_stone_crafting_monitor",
+    "ae2:sky_stone_crafting_unit",
+    "ae2:sky_stone_crafting_accelerator"
   ]
 }

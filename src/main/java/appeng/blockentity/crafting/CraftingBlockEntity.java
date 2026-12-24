@@ -75,7 +75,7 @@ public class CraftingBlockEntity extends AENetworkedBlockEntity
         if (this.level == null) {
             return Items.AIR;
         }
-        return getUnitBlock().type.getItemFromType();
+        return getUnitBlock().asItem();
     }
 
     @Override
