@@ -8,11 +8,14 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.util.Prediction;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.util.FakePlayer;
 
 import appeng.api.config.FuzzyMode;
@@ -197,6 +200,52 @@ public final class MemoryCardTestPlots {
                     throw helper.assertionException(origin.east(), "Mismatch in slot " + i);
                 }
             }
+
+            helper.succeed();
+        });
+    }
+
+    @TestPlot("memcard_pattern_provider_from_part")
+    public static void testPatternProviderFromPart(PlotBuilder plot) {
+        var origin = BlockPos.ZERO;
+        plot.cable(origin)
+                .part(Direction.WEST, AEParts.PATTERN_PROVIDER)
+                .part(Direction.EAST, AEParts.PATTERN_PROVIDER);
+        plot.block(origin.north(), AEBlocks.PATTERN_PROVIDER);
+
+        plot.test(helper -> {
+            var pattern = CraftingPatternHelper.encodeShapelessCraftingRecipe(
+                    helper.getLevel(), Items.OAK_LOG.getDefaultInstance());
+
+            var from = helper.getPart(origin, Direction.WEST, PatternProviderPart.class);
+            var toPart = helper.getPart(origin, Direction.EAST, PatternProviderPart.class);
+            var toBlock = helper.getBlockEntity(origin.north(), PatternProviderBlockEntity.class);
+            from.getLogic().getPatternInv().addItems(pattern.copy());
+
+            var player = (FakePlayer) Platform.getFakePlayer(helper.getLevel(), null);
+            player.gameMode.changeGameModeForPlayer(GameType.SURVIVAL);
+            player.getInventory().placeItemBackInInventory(AEItems.BLANK_PATTERN.stack(2), Prediction.SERVER_ONLY);
+
+            var card = AEItems.MEMORY_CARD.stack();
+            var cablePos = Vec3.atCenterOf(helper.absolutePos(origin));
+
+            // Save settings to the card
+            player.setShiftKeyDown(true);
+            from.onUseItemOn(card, player, InteractionHand.MAIN_HAND, cablePos);
+            player.setShiftKeyDown(false);
+
+            toPart.onUseItemOn(card, player, InteractionHand.MAIN_HAND, cablePos);
+            helper.check(
+                    ItemStack.isSameItemSameComponents(pattern, toPart.getLogic().getPatternInv().getStackInSlot(0)),
+                    "Pattern was not copied from part to part");
+
+            var blockPos = helper.absolutePos(origin.north());
+            helper.getLevel().getBlockState(blockPos).useItemOn(card, helper.getLevel(), player,
+                    InteractionHand.MAIN_HAND,
+                    new BlockHitResult(Vec3.atCenterOf(blockPos), Direction.UP, blockPos, false));
+            helper.check(
+                    ItemStack.isSameItemSameComponents(pattern, toBlock.getLogic().getPatternInv().getStackInSlot(0)),
+                    "Pattern was not copied from part to block");
 
             helper.succeed();
         });
