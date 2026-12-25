@@ -1,6 +1,7 @@
 package appeng.blockentity.storage;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.NonNullList;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.InteractionHand;
@@ -26,6 +27,16 @@ public class SkyStoneTankBlockEntity extends AEBaseBlockEntity {
 
     protected FluidStacksResourceHandler tank = new FluidStacksResourceHandler(1,
             FluidInstance.BUCKET_VOLUME * BUCKET_CAPACITY) {
+        @Override
+        public void deserialize(ValueInput input) {
+            super.deserialize(input);
+            // Fluids that can't be decoded (e.g. because their mod was removed) are dropped from the loaded list,
+            // which would otherwise leave the tank without its slot.
+            if (stacks.isEmpty()) {
+                setStacks(NonNullList.withSize(1, FluidStack.EMPTY));
+            }
+        }
+
         @Override
         protected void onContentsChanged(int index, FluidStack previousContents) {
             SkyStoneTankBlockEntity.this.markForUpdate();
