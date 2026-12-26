@@ -31,6 +31,7 @@ import net.neoforged.neoforge.transfer.item.ItemResource;
 
 import appeng.api.storage.AEKeyFilter;
 import appeng.core.AELog;
+import appeng.util.Platform;
 
 public final class AEItemKey extends AEKey {
 
@@ -55,7 +56,7 @@ public final class AEItemKey extends AEKey {
     private AEItemKey(ItemStack stack) {
         Preconditions.checkArgument(!stack.isEmpty(), "stack is empty");
         this.stack = stack;
-        this.hashCode = ItemStack.hashItemAndComponents(stack);
+        this.hashCode = Platform.hashItemAndComponentsPatch(stack);
         this.maxStackSize = stack.getMaxStackSize();
         this.damage = stack.getDamageValue();
         this.maxDamage = stack.getMaxDamage();

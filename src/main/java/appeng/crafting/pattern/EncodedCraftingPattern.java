@@ -15,6 +15,7 @@ import net.minecraft.world.item.crafting.Recipe;
 
 import appeng.core.definitions.AEItems;
 import appeng.util.AECodecs;
+import appeng.util.Platform;
 
 public record EncodedCraftingPattern(
         List<ItemStack> inputs,
@@ -73,8 +74,11 @@ public record EncodedCraftingPattern(
 
     @Override
     public int hashCode() {
-        int result1 = ItemStack.hashStackList(inputs);
-        result1 = 31 * result1 + ItemStack.hashItemAndComponents(result);
+        int result1 = 0;
+        for (var input : inputs) {
+            result1 = 31 * result1 + Platform.hashItemAndComponentsPatch(input);
+        }
+        result1 = 31 * result1 + Platform.hashItemAndComponentsPatch(result);
         result1 = 31 * result1 + recipeId.hashCode();
         result1 = 31 * result1 + Boolean.hashCode(canSubstitute);
         result1 = 31 * result1 + Boolean.hashCode(canSubstituteFluids);

@@ -12,6 +12,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Recipe;
 
 import appeng.core.definitions.AEItems;
+import appeng.util.Platform;
 
 public record EncodedStonecuttingPattern(
         ItemStack input,
@@ -58,8 +59,8 @@ public record EncodedStonecuttingPattern(
 
     @Override
     public int hashCode() {
-        int result = ItemStack.hashItemAndComponents(input);
-        result = 31 * result + ItemStack.hashItemAndComponents(output);
+        int result = Platform.hashItemAndComponentsPatch(input);
+        result = 31 * result + Platform.hashItemAndComponentsPatch(output);
         result = 31 * result + Boolean.hashCode(canSubstitute);
         result = 31 * result + recipeId.hashCode();
         return result;
