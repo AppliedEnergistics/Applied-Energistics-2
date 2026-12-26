@@ -7,6 +7,8 @@ import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 
 import org.junit.jupiter.api.Nested;
@@ -18,8 +20,11 @@ import org.junit.jupiter.params.provider.EnumSource;
 
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.item.ItemStack;
@@ -32,7 +37,9 @@ import net.neoforged.testframework.junit.EphemeralTestServerProvider;
 
 import appeng.api.config.FuzzyMode;
 import appeng.api.ids.AEComponents;
+import appeng.core.AppEng;
 import appeng.core.definitions.AEItems;
+import appeng.crafting.pattern.EncodedCraftingPattern;
 import appeng.util.BootstrapMinecraft;
 import appeng.util.Platform;
 
@@ -257,4 +264,49 @@ class AEItemKeyTest {
         }
     }
 
+    /**
+     * Some mods change the style of the shared default item name whenever the name is displayed. See
+     * https://github.com/Buuz135/FunctionalStorage/issues/568
+     */
+    @Test
+    void testMutatedDefaultComponentsDoNotAffectEquality() {
+        var name = (MutableComponent) Items.DIAMOND.components().get(DataComponents.ITEM_NAME);
+        var originalStyle = name.getStyle();
+        try {
+            var key = AEItemKey.of(Items.DIAMOND);
+            var pattern = createPattern(Items.DIAMOND);
+            int patternHash = pattern.hashCode();
+
+            name.setStyle(originalStyle.withColor(0x123456));
+
+            assertEquals(key, AEItemKey.of(Items.DIAMOND));
+            assertEquals(key.hashCode(), AEItemKey.of(Items.DIAMOND).hashCode());
+            assertEquals(pattern, createPattern(Items.DIAMOND));
+            assertEquals(patternHash, createPattern(Items.DIAMOND).hashCode());
+        } finally {
+            name.setStyle(originalStyle);
+        }
+    }
+
+    private static EncodedCraftingPattern createPattern(ItemLike item) {
+        return new EncodedCraftingPattern(List.of(new ItemStack(item)), new ItemStack(item),
+                ResourceKey.create(Registries.RECIPE, AppEng.makeId("test")), false, false);
+    }
+
+    /**
+     * Components with small integer values should not cause excessive hash collisions.
+     */
+    @Test
+    void testHashDistribution() {
+        var hashes = new HashSet<Integer>();
+        for (int damage = 1; damage <= 100; damage++) {
+            for (int repairCost = 1; repairCost <= 100; repairCost++) {
+                var stack = new ItemStack(Items.DIAMOND_PICKAXE);
+                stack.set(DataComponents.DAMAGE, damage);
+                stack.set(DataComponents.REPAIR_COST, repairCost);
+                hashes.add(AEItemKey.of(stack).hashCode());
+            }
+        }
+        assertThat(hashes).hasSizeGreaterThan(9000);
+    }
 }
