@@ -61,6 +61,9 @@ import net.neoforged.fml.util.thread.SidedThreadGroups;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
 import net.neoforged.neoforge.fluids.FluidStack;
 
+import it.unimi.dsi.fastutil.HashCommon;
+import it.unimi.dsi.fastutil.objects.Reference2ObjectMaps;
+
 import appeng.api.config.AccessRestriction;
 import appeng.api.config.PowerUnit;
 import appeng.api.config.SortOrder;
@@ -85,6 +88,24 @@ public class Platform {
 
     public static final Direction[] DIRECTIONS_WITH_NULL = new Direction[] { Direction.DOWN, Direction.UP,
             Direction.NORTH, Direction.SOUTH, Direction.WEST, Direction.EAST, null };
+
+    /**
+     * Hashes the item and component patch of a stack, consistent with {@link ItemStack#isSameItemSameComponents}.
+     * <p>
+     * Unlike {@link ItemStack#hashItemAndComponents}, this ignores the default components of the item. They are implied
+     * by the item, expensive to hash, and some mods accidentally mutate them (e.g. by changing the style of the default
+     * item name), which would change the hash of otherwise equal stacks.
+     */
+    public static int hashItemAndComponentsPatch(ItemStack stack) {
+        int patchHash = 0;
+        var it = Reference2ObjectMaps.fastIterator(stack.getComponentsPatch().map);
+        while (it.hasNext()) {
+            var entry = it.next();
+            // Mix before summing, since plain map hashes collide a lot for components with small integer values
+            patchHash += HashCommon.mix(31 * System.identityHashCode(entry.getKey()) + entry.getValue().hashCode());
+        }
+        return 31 * stack.getItem().hashCode() + patchHash;
+    }
 
     /**
      * Class of the Create Ponder Level. Enables {@link VisualStateSaving} if a block entity is attached to a Ponder

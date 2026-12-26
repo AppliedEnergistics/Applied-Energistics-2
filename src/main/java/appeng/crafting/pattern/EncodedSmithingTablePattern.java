@@ -12,6 +12,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Recipe;
 
 import appeng.core.definitions.AEItems;
+import appeng.util.Platform;
 
 public record EncodedSmithingTablePattern(
         ItemStack template,
@@ -71,10 +72,10 @@ public record EncodedSmithingTablePattern(
 
     @Override
     public int hashCode() {
-        int result = ItemStack.hashItemAndComponents(template);
-        result = 31 * result + ItemStack.hashItemAndComponents(base);
-        result = 31 * result + ItemStack.hashItemAndComponents(addition);
-        result = 31 * result + ItemStack.hashItemAndComponents(resultItem);
+        int result = Platform.hashItemAndComponentsPatch(template);
+        result = 31 * result + Platform.hashItemAndComponentsPatch(base);
+        result = 31 * result + Platform.hashItemAndComponentsPatch(addition);
+        result = 31 * result + Platform.hashItemAndComponentsPatch(resultItem);
         result = 31 * result + Boolean.hashCode(canSubstitute);
         result = 31 * result + recipeId.hashCode();
         return result;
