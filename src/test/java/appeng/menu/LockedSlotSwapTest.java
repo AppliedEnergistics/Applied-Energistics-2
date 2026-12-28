@@ -20,11 +20,11 @@ import appeng.util.BootstrapMinecraft;
 class LockedSlotSwapTest {
     @ParameterizedTest
     @CsvSource({
-            "0, 0",   // locked hotbar slot
+            "0, 0", // locked hotbar slot
             "40, 40", // locked offhand
-            "40, 0",  // unrelated hotbar slot
-            "0, 40",  // unrelated offhand
-            "0, 1"    // unrelated hotbar slot
+            "40, 0", // unrelated hotbar slot
+            "0, 40", // unrelated offhand
+            "0, 1" // unrelated hotbar slot
     })
     void swapRespectsOnlyTheSelectedSlotLock(int locked, int button) {
         var player = mock(Player.class);
