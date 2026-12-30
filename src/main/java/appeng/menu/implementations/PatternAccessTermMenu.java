@@ -26,6 +26,8 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 
+import com.google.common.annotations.VisibleForTesting;
+
 import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.server.level.ServerPlayer;
@@ -42,6 +44,7 @@ import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
 import appeng.api.config.Settings;
 import appeng.api.config.ShowPatternProviders;
 import appeng.api.crafting.PatternDetailsHelper;
+import appeng.api.ids.AETags;
 import appeng.api.implementations.blockentities.PatternContainerGroup;
 import appeng.api.inventories.InternalInventory;
 import appeng.api.networking.IGrid;
@@ -49,7 +52,6 @@ import appeng.api.storage.ILinkStatus;
 import appeng.api.storage.IPatternAccessTermMenuHost;
 import appeng.blockentity.crafting.IMolecularAssemblerSupportedPattern;
 import appeng.core.AELog;
-import appeng.core.definitions.AEBlocks;
 import appeng.core.network.clientbound.ClearPatternAccessTerminalPacket;
 import appeng.core.network.clientbound.PatternAccessTerminalPacket;
 import appeng.core.network.clientbound.SetLinkStatusPacket;
@@ -307,7 +309,7 @@ public class PatternAccessTermMenu extends AEBaseMenu implements LinkStatusAware
         if (pattern == null) {
             return;
         }
-        boolean molecularAssemblerPattern = pattern instanceof IMolecularAssemblerSupportedPattern;
+        boolean craftingPattern = pattern instanceof IMolecularAssemblerSupportedPattern;
 
         // Collect possible targets
         List<ContainerTracker> targets = new ArrayList<>();
@@ -315,17 +317,16 @@ public class PatternAccessTermMenu extends AEBaseMenu implements LinkStatusAware
             var inv = this.byId.get(id.longValue());
             // Check pattern container exists and is visible
             if (inv != null && isVisible(inv.container)) {
-                var icon = inv.group.icon();
-                // Keep molecular assembler iff pattern is supported by molecular assembler
-                boolean molecularAssembler = icon != null && icon.is(AEBlocks.MOLECULAR_ASSEMBLER);
-                if (molecularAssemblerPattern == molecularAssembler) {
+                // Keep crafting containers iff the pattern is a crafting pattern
+                if (craftingPattern == isCraftingPatternContainer(inv.group)) {
                     targets.add(inv);
                 }
             }
         }
 
-        // For now, limit to pattern containers in the same group
-        if (targets.stream().map(t -> t.group).distinct().count() != 1) {
+        // Every crafting container can run every crafting pattern, so any of them will do.
+        // For other patterns, only pick a target if they are all in the same group.
+        if (!craftingPattern && targets.stream().map(t -> t.group).distinct().count() != 1) {
             return;
         }
 
@@ -337,6 +338,22 @@ public class PatternAccessTermMenu extends AEBaseMenu implements LinkStatusAware
                 return;
             }
         }
+    }
+
+    /**
+     * @return The ids of the pattern containers that were sent to the client, which it uses to refer to them.
+     */
+    @VisibleForTesting
+    public List<Long> getContainerIds() {
+        return List.copyOf(this.byId.keySet());
+    }
+
+    /**
+     * @return True if the pattern containers in the given group accept patterns that the molecular assembler can craft.
+     */
+    private static boolean isCraftingPatternContainer(PatternContainerGroup group) {
+        var icon = group.icon();
+        return icon != null && icon.isTagged(AETags.CRAFTING_PATTERN_CONTAINERS);
     }
 
     private void sendFullUpdate(@Nullable IGrid grid) {
