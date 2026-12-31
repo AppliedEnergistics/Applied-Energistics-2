@@ -320,9 +320,21 @@ public abstract class AEBasePart
 
         if (mode == SettingsFrom.MEMORY_CARD) {
             MemoryCardItem.exportGenericSettings(this, builder);
-            builder.set(AEComponents.EXPORTED_SETTINGS_SOURCE,
-                    getPartItem().asItem().getDefaultInstance().getItemName());
+            builder.set(AEComponents.EXPORTED_SETTINGS_SOURCE, getMemoryCardSourceName());
         }
+    }
+
+    private Component getMemoryCardSourceName() {
+        Item partItem = getPartItem().asItem();
+
+        // Blocks and parts share the same soul!
+        if (AEParts.INTERFACE.asItem() == partItem) {
+            partItem = AEBlocks.INTERFACE.asItem();
+        } else if (AEParts.PATTERN_PROVIDER.asItem() == partItem) {
+            partItem = AEBlocks.PATTERN_PROVIDER.asItem();
+        }
+
+        return partItem.getDefaultInstance().getItemName();
     }
 
     public final DataComponentMap exportSettings(SettingsFrom mode) {
@@ -340,16 +352,7 @@ public abstract class AEBasePart
             return false;
         }
 
-        Item partItem = getPartItem().asItem();
-
-        // Blocks and parts share the same soul!
-        if (AEParts.INTERFACE.asItem() == partItem) {
-            partItem = AEBlocks.INTERFACE.asItem();
-        } else if (AEParts.PATTERN_PROVIDER.asItem() == partItem) {
-            partItem = AEBlocks.PATTERN_PROVIDER.asItem();
-        }
-
-        var name = partItem.getDefaultInstance().getItemName();
+        var name = getMemoryCardSourceName();
 
         if (InteractionUtil.isInAlternateUseMode(player)) {
             var settings = exportSettings(SettingsFrom.MEMORY_CARD);
