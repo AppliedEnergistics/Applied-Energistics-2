@@ -701,10 +701,10 @@ public class AppEngClient extends AppEngBase {
 
     public void registerBlockTintSources(RegisterColorHandlersEvent.BlockTintSources event) {
         event.register(StaticBlockColor.createTintSources(AEColor.TRANSPARENT), AEBlocks.WIRELESS_ACCESS_POINT.block(),
-                AEBlocks.SKY_STONE_WIRELESS_ACCESS_POINT.block());
+                AEBlocks.WIRELESS_ACCESS_POINT.skyStone().block());
         event.register(CableBusColor.TINT_SOURCES, AEBlocks.CABLE_BUS.block());
         event.register(ColorableBlockEntityBlockColor.TINT_SOURCES, AEBlocks.ME_CHEST.block(),
-                AEBlocks.SKY_STONE_ME_CHEST.block());
+                AEBlocks.ME_CHEST.skyStone().block());
     }
 
     private void receiveRecipes(RecipesReceivedEvent event) {

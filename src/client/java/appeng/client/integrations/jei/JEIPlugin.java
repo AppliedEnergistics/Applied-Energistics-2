@@ -120,12 +120,12 @@ public class JEIPlugin implements IModPlugin {
                 subTypeInterpreterForIngredientList(AEComponents.STORED_ENERGY));
         subtypeRegistry.registerSubtypeInterpreter(AEItems.WIRELESS_CRAFTING_TERMINAL.asItem(),
                 subTypeInterpreterForIngredientList(AEComponents.STORED_ENERGY));
-        for (var energyCell : List.of(AEBlocks.ENERGY_CELL, AEBlocks.SKY_STONE_ENERGY_CELL,
-                AEBlocks.DENSE_ENERGY_CELL, AEBlocks.SKY_STONE_DENSE_ENERGY_CELL)) {
+        for (var energyCell : List.of(AEBlocks.ENERGY_CELL, AEBlocks.ENERGY_CELL.skyStone(),
+                AEBlocks.DENSE_ENERGY_CELL, AEBlocks.DENSE_ENERGY_CELL.skyStone())) {
             subtypeRegistry.registerSubtypeInterpreter(energyCell.asItem(),
                     subTypeInterpreterForIngredientList(AEComponents.STORED_ENERGY));
         }
-        for (var plane : List.of(AEParts.ANNIHILATION_PLANE, AEParts.SKY_STONE_ANNIHILATION_PLANE)) {
+        for (var plane : AEParts.ANNIHILATION_PLANE.allVariants()) {
             subtypeRegistry.registerSubtypeInterpreter(plane.asItem(),
                     subTypeInterpreterForIngredientList(DataComponents.ENCHANTMENTS));
         }

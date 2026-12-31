@@ -2,7 +2,6 @@ package appeng.init;
 
 import java.util.Optional;
 import java.util.stream.Collectors;
-import java.util.stream.Stream;
 
 import com.google.common.collect.ImmutableSet;
 
@@ -79,7 +78,7 @@ public class InitVillager {
     public static final ResourceKey<VillagerTrade> L5_BUY_SLIME_BALL = tradeKey("fluix_researcher/5/buy_slime_ball");
 
     public static PoiType POI_TYPE = new PoiType(
-            Stream.of(AEBlocks.CHARGER, AEBlocks.SKY_STONE_CHARGER)
+            AEBlocks.CHARGER.allVariants().stream()
                     .flatMap(charger -> charger.block().getStateDefinition().getPossibleStates().stream())
                     .collect(Collectors.toUnmodifiableSet()),
             1, 1);

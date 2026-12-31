@@ -314,6 +314,24 @@ public final class AEItems {
         return item(name, id, factory, AECreativeTabIds.MAIN);
     }
 
+    static <T extends Item> StyledItemDefinition<T> itemWithSkyStone(String name, Identifier id,
+            Function<Item.Properties, T> factory) {
+        Preconditions.checkArgument(id.getNamespace().equals(AppEng.MOD_ID), "Can only register for AE2");
+        var baseDeferred = DR.registerItem(id.getPath(), factory);
+        var skyStoneName = name + SkyStoneVariants.ENGLISH_NAME_SUFFIX;
+        var skyStoneId = id.withPrefix(SkyStoneVariants.ID_PREFIX);
+        var skyStone = new ItemDefinition<>(skyStoneName, DR.registerItem(skyStoneId.getPath(), factory));
+        var base = new StyledItemDefinition<>(name, baseDeferred, skyStone);
+
+        MainCreativeTab.add(base);
+        ITEMS.add(base);
+        MainCreativeTab.add(skyStone);
+        ITEMS.add(skyStone);
+
+        SkyStoneVariants.register(base, skyStone);
+        return base;
+    }
+
     static ItemDefinition<Item> standardItem(String name, Identifier id,
             Consumer<Item.Properties> customizer,
             @Nullable ResourceKey<CreativeModeTab> group) {

@@ -21,7 +21,6 @@ package appeng.core.definitions;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import java.util.Objects;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.stream.Stream;
 
@@ -229,8 +228,9 @@ public final class AEBlockEntities {
 
             // Sky stone variants of blocks share the block entity type of their base block
             var blocks = Arrays.stream(blockDefinitions)
-                    .flatMap(def -> Stream.of(def, SkyStoneVariants.getSkyStoneBlock(def)))
-                    .filter(Objects::nonNull)
+                    .flatMap(def -> def instanceof StyledBlockDefinition<?> styled
+                            ? styled.allVariants().stream()
+                            : Stream.of(def))
                     .map(BlockDefinition::block)
                     .toArray(AEBaseEntityBlock[]::new);
 

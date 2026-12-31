@@ -65,7 +65,7 @@ public final class SkyStoneVariantTestPlots {
                         fillInterface(original.blockEntity);
 
                         convertBlock(helper, player, origin, AEItems.SKY_DUST.stack(2));
-                        helper.assertBlockPresent(AEBlocks.SKY_STONE_INTERFACE.block(), origin);
+                        helper.assertBlockPresent(AEBlocks.INTERFACE.skyStone().block(), origin);
                         assertHeldCount(helper, player, origin, 1);
                     })
                     .thenIdle(2)
@@ -74,11 +74,11 @@ public final class SkyStoneVariantTestPlots {
                         helper.check(be == original.blockEntity, "block entity was replaced", origin);
                         helper.check(be.getMainNode().getNode() == original.node, "grid node was replaced", origin);
                         assertInterfaceContent(helper, origin, be);
-                        if (!AEBlocks.SKY_STONE_INTERFACE.is(be.getMainMenuIcon())) {
+                        if (!AEBlocks.INTERFACE.skyStone().is(be.getMainMenuIcon())) {
                             throw helper.assertionException(origin, "wrong menu icon " + be.getMainMenuIcon());
                         }
                         var visual = be.getMainNode().getNode().getVisualRepresentation();
-                        helper.check(visual != null && visual.is(AEBlocks.SKY_STONE_INTERFACE.asItem()),
+                        helper.check(visual != null && visual.is(AEBlocks.INTERFACE.skyStone().asItem()),
                                 "wrong grid node visual representation " + visual, origin);
 
                         // Sky stone dust does nothing on a sky stone variant
@@ -113,7 +113,7 @@ public final class SkyStoneVariantTestPlots {
     @TestPlot("sky_stone_variant_p2p_attunement")
     public static void p2pAttunement(PlotBuilder plot) {
         var origin = BlockPos.ZERO;
-        plot.cable(origin).part(Direction.NORTH, AEParts.SKY_STONE_ME_P2P_TUNNEL);
+        plot.cable(origin).part(Direction.NORTH, AEParts.ME_P2P_TUNNEL.skyStone());
 
         plot.test(helper -> {
             var player = helper.makeMockPlayer(GameType.SURVIVAL);
@@ -126,7 +126,7 @@ public final class SkyStoneVariantTestPlots {
                         tunnel.onUseItemOn(player.getMainHandItem(), player, InteractionHand.MAIN_HAND, hitPos);
 
                         var attuned = helper.getPart(origin, Direction.NORTH, P2PTunnelPart.class);
-                        if (attuned.getPartItem() != AEParts.SKY_STONE_REDSTONE_P2P_TUNNEL.asItem()) {
+                        if (attuned.getPartItem() != AEParts.REDSTONE_P2P_TUNNEL.skyStone().asItem()) {
                             throw helper.assertionException(origin, "wrong attuned tunnel " + attuned.getPartItem());
                         }
 
@@ -147,7 +147,7 @@ public final class SkyStoneVariantTestPlots {
     @TestPlot("sky_stone_variant_crafting_unit_upgrade")
     public static void craftingUnitUpgrade(PlotBuilder plot) {
         var origin = BlockPos.ZERO;
-        plot.block(origin, AEBlocks.SKY_STONE_CRAFTING_UNIT);
+        plot.block(origin, AEBlocks.CRAFTING_UNIT.skyStone());
 
         plot.test(helper -> {
             var player = helper.makeMockPlayer(GameType.SURVIVAL);
@@ -159,12 +159,12 @@ public final class SkyStoneVariantTestPlots {
                         player.setItemInHand(InteractionHand.MAIN_HAND, AEItems.CELL_COMPONENT_1K.stack());
                         helper.getLevel().getBlockState(absolutePos).useItemOn(player.getMainHandItem(),
                                 helper.getLevel(), player, InteractionHand.MAIN_HAND, hit);
-                        helper.assertBlockPresent(AEBlocks.SKY_STONE_CRAFTING_STORAGE_1K.block(), origin);
+                        helper.assertBlockPresent(AEBlocks.CRAFTING_STORAGE_1K.skyStone().block(), origin);
                         assertHeldCount(helper, player, origin, 0);
 
                         player.setShiftKeyDown(true);
                         helper.getLevel().getBlockState(absolutePos).useWithoutItem(helper.getLevel(), player, hit);
-                        helper.assertBlockPresent(AEBlocks.SKY_STONE_CRAFTING_UNIT.block(), origin);
+                        helper.assertBlockPresent(AEBlocks.CRAFTING_UNIT.skyStone().block(), origin);
                         if (!player.getInventory().contains(AEItems.CELL_COMPONENT_1K.stack())) {
                             throw helper.assertionException(origin, "the removed upgrade was not returned");
                         }
@@ -185,7 +185,7 @@ public final class SkyStoneVariantTestPlots {
             for (var y = -1; y <= 1; y++) {
                 if (x != 0 || y != 0) {
                     plot.block(origin.offset(x, y, 0),
-                            x == 0 ? AEBlocks.SKY_STONE_QUANTUM_RING : AEBlocks.QUANTUM_RING);
+                            x == 0 ? AEBlocks.QUANTUM_RING.skyStone() : AEBlocks.QUANTUM_RING);
                 }
             }
         }
@@ -218,7 +218,7 @@ public final class SkyStoneVariantTestPlots {
                     .thenExecute(() -> {
                         original.cluster = helper.getBlockEntity(origin, CraftingBlockEntity.class).getCluster();
                         convertBlock(helper, player, origin, AEItems.SKY_DUST.stack());
-                        helper.assertBlockPresent(AEBlocks.SKY_STONE_CRAFTING_STORAGE_1K.block(), origin);
+                        helper.assertBlockPresent(AEBlocks.CRAFTING_STORAGE_1K.skyStone().block(), origin);
                     })
                     .thenIdle(5)
                     .thenExecute(() -> {
@@ -305,7 +305,7 @@ public final class SkyStoneVariantTestPlots {
                     .thenIdle(2)
                     .thenExecute(() -> {
                         var part = helper.getPart(origin, Direction.NORTH, InterfacePart.class);
-                        if (part.getPartItem() != AEParts.SKY_STONE_INTERFACE.asItem()) {
+                        if (part.getPartItem() != AEParts.INTERFACE.skyStone().asItem()) {
                             throw helper.assertionException(origin, "wrong part item " + part.getPartItem());
                         }
                         assertInterfaceContent(helper, origin, part);

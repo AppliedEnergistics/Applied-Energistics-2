@@ -20,13 +20,12 @@ import net.minecraft.world.level.block.Block;
  */
 public final class SkyStoneVariants {
     /**
-     * Prefix of the id and english name of sky stone variants.
+     * Prefix of the id and suffix of the english name of sky stone variants.
      */
     public static final String ID_PREFIX = "sky_stone_";
-    public static final String ENGLISH_NAME_PREFIX = "Sky Stone ";
+    public static final String ENGLISH_NAME_SUFFIX = " (Sky Stone)";
 
     private static final List<Variant> VARIANTS = new ArrayList<>();
-    private static final Map<BlockDefinition<?>, BlockDefinition<?>> BLOCK_VARIANTS = new IdentityHashMap<>();
 
     @Nullable
     private static volatile Map<Item, Item> toSkyStone;
@@ -48,21 +47,10 @@ public final class SkyStoneVariants {
             throw new IllegalStateException("Sky stone variants have already been resolved");
         }
         VARIANTS.add(new Variant(base, skyStone));
-        if (base instanceof BlockDefinition<?> baseBlock && skyStone instanceof BlockDefinition<?> skyStoneBlock) {
-            BLOCK_VARIANTS.put(baseBlock, skyStoneBlock);
-        }
     }
 
     public static List<Variant> getVariants() {
         return Collections.unmodifiableList(VARIANTS);
-    }
-
-    /**
-     * Gets the sky stone variant of a block definition. Unlike the other methods, this can be used during registration.
-     */
-    @Nullable
-    public static synchronized BlockDefinition<?> getSkyStoneBlock(BlockDefinition<?> base) {
-        return BLOCK_VARIANTS.get(base);
     }
 
     /**
