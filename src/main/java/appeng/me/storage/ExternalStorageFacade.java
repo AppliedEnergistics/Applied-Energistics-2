@@ -160,7 +160,7 @@ public abstract class ExternalStorageFacade implements MEStorage {
                     continue;
                 }
 
-                long amount = handler.getAmountAsLong(i);
+                long amount = Math.min(handler.getAmountAsLong(i), MAX_REPORTED_AMOUNT);
 
                 if (extractableOnly) {
                     // Try to determine whether the resource is extractable
