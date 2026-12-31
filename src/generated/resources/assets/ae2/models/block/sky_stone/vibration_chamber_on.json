@@ -1,0 +1,12 @@
+{
+  "parent": "ae2:block/vibration_chamber_on",
+  "textures": {
+    "down": "ae2:block/sky_stone/generics/bottom",
+    "east": "ae2:block/sky_stone/vibration_chamber_side",
+    "north": "ae2:block/sky_stone/vibration_chamber_front_on",
+    "particle": "ae2:block/sky_stone/vibration_chamber_front_on",
+    "south": "ae2:block/sky_stone/vibration_chamber_back_on",
+    "up": "ae2:block/sky_stone/vibration_chamber_top_on",
+    "west": "ae2:block/sky_stone/vibration_chamber_side"
+  }
+}

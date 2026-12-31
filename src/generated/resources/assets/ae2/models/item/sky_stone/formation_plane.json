@@ -1,0 +1,7 @@
+{
+  "parent": "ae2:item/formation_plane",
+  "textures": {
+    "back": "ae2:part/sky_stone/transition_plane_back",
+    "sides": "ae2:part/sky_stone/plane_sides"
+  }
+}

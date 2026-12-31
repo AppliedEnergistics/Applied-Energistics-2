@@ -23,6 +23,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
+import appeng.block.qnb.QuantumRingBlock;
 import appeng.blockentity.qnb.QuantumBridgeBlockEntity;
 import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.BlockDefinition;
@@ -71,7 +72,8 @@ public class QuantumCalculator extends MBCalculator<QuantumBridgeBlockEntity, Qu
                 if (!this.isBlockAtLocation(level, p, AEBlocks.QUANTUM_LINK)) {
                     return false;
                 }
-            } else if (!this.isBlockAtLocation(level, p, AEBlocks.QUANTUM_RING)) {
+            } else if (!(level.getBlockState(p).getBlock() instanceof QuantumRingBlock)) {
+                // This includes the sky stone variant of the quantum ring
                 return false;
             }
         }

@@ -1,0 +1,8 @@
+{
+  "parent": "ae2:part/transition_plane_off",
+  "textures": {
+    "back": "ae2:part/sky_stone/transition_plane_back",
+    "particle": "ae2:part/sky_stone/transition_plane_back",
+    "sides": "ae2:part/sky_stone/monitor_sides_status"
+  }
+}

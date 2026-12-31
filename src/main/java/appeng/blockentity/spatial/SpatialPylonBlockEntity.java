@@ -57,6 +57,11 @@ public class SpatialPylonBlockEntity extends AENetworkedBlockEntity implements I
     private SpatialPylonCluster cluster;
     private ClientState clientState = ClientState.DEFAULT;
 
+    /**
+     * Set while this block entity is being removed, but before {@link #isRemoved()} returns true.
+     */
+    private boolean removing;
+
     public SpatialPylonBlockEntity(BlockEntityType<?> blockEntityType, BlockPos pos, BlockState blockState) {
         super(blockEntityType, pos, blockState);
         this.getMainNode().setFlags(GridFlags.REQUIRE_CHANNEL, GridFlags.MULTIBLOCK)
@@ -80,10 +85,19 @@ public class SpatialPylonBlockEntity extends AENetworkedBlockEntity implements I
 
     @Override
     public void setRemoved() {
-        super.setRemoved();
-        // Ensure that this block entity is marked as removed before we try to dismantle the cluster, to prevent updates
-        // to the block state.
+        // Dismantle the cluster before super.setRemoved() destroys the grid node. Destroying the node changes the grid
+        // of the other pylons, which can make them form a new cluster, i.e. when this block is being replaced by
+        // another pylon. Destroying the old cluster after that would remove the new cluster from the other pylons.
+        // This block entity is marked as being removed first, to prevent updates to its block state.
+        this.removing = true;
         this.disconnect(false);
+        super.setRemoved();
+    }
+
+    @Override
+    public void clearRemoved() {
+        super.clearRemoved();
+        this.removing = false;
     }
 
     public void updateMultiBlock(BlockPos changedPos) {
@@ -111,7 +125,7 @@ public class SpatialPylonBlockEntity extends AENetworkedBlockEntity implements I
     }
 
     public void updateStatus(SpatialPylonCluster c) {
-        if (this.isRemoved()) {
+        if (this.isRemoved() || this.removing) {
             // Prevent updating the display, the block state or the node if the block entity was removed.
             // Otherwise, setting the block state will restore the block we just destroyed.
             // Trying to update the node just causes a crash because the node has been removed by now.

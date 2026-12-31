@@ -8,21 +8,35 @@ categories:
 - devices
 item_ids:
 - ae2:1k_crafting_storage
+- ae2:sky_stone_1k_crafting_storage
 - ae2:4k_crafting_storage
+- ae2:sky_stone_4k_crafting_storage
 - ae2:16k_crafting_storage
+- ae2:sky_stone_16k_crafting_storage
 - ae2:64k_crafting_storage
+- ae2:sky_stone_64k_crafting_storage
 - ae2:256k_crafting_storage
+- ae2:sky_stone_256k_crafting_storage
 - ae2:crafting_accelerator
+- ae2:sky_stone_crafting_accelerator
 - ae2:crafting_monitor
+- ae2:sky_stone_crafting_monitor
 - ae2:crafting_unit
+- ae2:sky_stone_crafting_unit
 ---
 
 # The Crafting CPU
 
+<Row gap="20">
 <GameScene zoom="4" background="transparent">
   <ImportStructure src="../assets/assemblies/crafting_cpus.snbt" />
   <IsometricCamera yaw="195" pitch="30" />
 </GameScene>
+<GameScene zoom="4" background="transparent">
+  <ImportStructure src="../assets/assemblies/sky_stone_crafting_cpus.snbt" />
+  <IsometricCamera yaw="195" pitch="30" />
+</GameScene>
+</Row>
 
 <Row>
   <BlockImage id="1k_crafting_storage" scale="4" />
@@ -57,7 +71,10 @@ Each CPU must contain at least 1 crafting storage block (and the minimum viable 
 
 # Crafting Unit
 
+<Row gap="20">
 <BlockImage id="crafting_unit" scale="4" />
+<BlockImage id="sky_stone_crafting_unit" scale="4" />
+</Row>
 
 (Optional) Crafting units simply fill space in a CPU in order to make it a solid rectangular prism, if you don't have enough
 of the other components. They are also a base ingredient in the other components.
@@ -76,6 +93,18 @@ of the other components. They are also a base ingredient in the other components
   <BlockImage id="64k_crafting_storage" scale="4" />
 
   <BlockImage id="256k_crafting_storage" scale="4" />
+</Row>
+
+<Row>
+  <BlockImage id="sky_stone_1k_crafting_storage" scale="4" />
+
+  <BlockImage id="sky_stone_4k_crafting_storage" scale="4" />
+
+  <BlockImage id="sky_stone_16k_crafting_storage" scale="4" />
+
+  <BlockImage id="sky_stone_64k_crafting_storage" scale="4" />
+
+  <BlockImage id="sky_stone_256k_crafting_storage" scale="4" />
 </Row>
 
 (Required) Crafting storages are available in all the standard cell sizes (1k, 4k, 16k, 64k, 256k). They store the ingredients and
@@ -100,7 +129,10 @@ with more ingredients.
 
 # Crafting Co-Processing Unit
 
+<Row gap="20">
 <BlockImage id="crafting_accelerator" scale="4" />
+<BlockImage id="sky_stone_crafting_accelerator" scale="4" />
+</Row>
 
 (Optional) Crafting co-processors make the system send out ingredient batches from <ItemLink id="pattern_provider" />s more often
 by making the CPU tick faster.
@@ -117,7 +149,10 @@ However, this is not as relevant because you'll typically have more coprocessors
 
 # Crafting Monitor
 
+<Row gap="20">
 <BlockImage id="crafting_monitor" scale="4" />
+<BlockImage id="sky_stone_crafting_monitor" scale="4" />
+</Row>
 
 (Optional) The crafting monitor displays the job the CPU is handling at the moment.
 The screen can be colored with a <ItemLink id="color_applicator" />.

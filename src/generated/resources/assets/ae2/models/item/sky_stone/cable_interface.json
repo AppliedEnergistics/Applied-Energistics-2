@@ -1,0 +1,9 @@
+{
+  "parent": "ae2:item/cable_interface",
+  "textures": {
+    "back": "ae2:part/sky_stone/interface_back",
+    "front": "ae2:part/sky_stone/interface",
+    "particle": "ae2:part/sky_stone/interface",
+    "sides": "ae2:part/sky_stone/interface_sides"
+  }
+}

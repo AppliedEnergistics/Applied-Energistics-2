@@ -19,6 +19,7 @@ import net.minecraft.util.RandomSource;
 import net.neoforged.neoforge.model.data.ModelData;
 
 import appeng.client.api.model.parts.PartModel;
+import appeng.client.api.model.parts.PartModelRemapper;
 import appeng.core.AppEng;
 import appeng.parts.automation.PartModelData;
 
@@ -77,6 +78,14 @@ public record StatusIndicatorPartModel(
                     poweredBaked,
                     unpoweredBaked,
                     modelState.transformation());
+        }
+
+        @Override
+        public Unbaked remap(PartModelRemapper remapper) {
+            return new Unbaked(
+                    remapper.remapModel(active),
+                    remapper.remapModel(powered),
+                    remapper.remapModel(unpowered));
         }
 
         @Override

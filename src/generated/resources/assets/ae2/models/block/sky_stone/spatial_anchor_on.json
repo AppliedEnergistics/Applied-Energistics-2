@@ -1,0 +1,11 @@
+{
+  "parent": "ae2:block/spatial_anchor_on",
+  "textures": {
+    "back": "ae2:block/sky_stone/generics/back",
+    "bottom": "ae2:block/sky_stone/generics/bottom",
+    "front": "ae2:block/sky_stone/spatial_anchor_front_on",
+    "particle": "ae2:block/sky_stone/spatial_anchor_top_on",
+    "side": "ae2:block/sky_stone/spatial_anchor_side_on",
+    "top": "ae2:block/sky_stone/spatial_anchor_top_on"
+  }
+}

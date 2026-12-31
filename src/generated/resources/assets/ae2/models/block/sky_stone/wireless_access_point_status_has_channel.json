@@ -1,0 +1,6 @@
+{
+  "parent": "ae2:block/wireless_access_point_status_has_channel",
+  "textures": {
+    "0": "ae2:block/sky_stone/wireless_access_point"
+  }
+}

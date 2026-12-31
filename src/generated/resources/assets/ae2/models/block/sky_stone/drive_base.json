@@ -1,0 +1,15 @@
+{
+  "parent": "ae2:block/drive_base",
+  "textures": {
+    "5": "ae2:block/sky_stone/generics/back",
+    "6": "ae2:block/sky_stone/generics/front",
+    "bottom": "ae2:block/sky_stone/generics/bottom",
+    "front": "ae2:block/sky_stone/drive/drive_front",
+    "inside": "ae2:block/sky_stone/drive/drive_inside",
+    "inside_bottom": "ae2:block/sky_stone/drive/drive_inside_bottom",
+    "inside_top": "ae2:block/sky_stone/drive/drive_inside_top",
+    "particle": "ae2:block/sky_stone/drive/drive_front",
+    "side": "ae2:block/sky_stone/generics/side",
+    "top": "ae2:block/sky_stone/generics/top"
+  }
+}

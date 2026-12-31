@@ -29,6 +29,7 @@ import net.minecraft.world.level.block.Block;
 
 import appeng.block.AEBaseBlockItem;
 import appeng.core.definitions.AEBlocks;
+import appeng.core.definitions.SkyStoneVariants;
 import appeng.recipes.game.CraftingUnitTransformRecipe;
 import appeng.util.InteractionUtil;
 
@@ -57,8 +58,9 @@ public class CraftingBlockItem extends AEBaseBlockItem {
                 var inv = player.getInventory();
                 inv.placeItemBackInInventory(removedUpgrade.copyWithCount(removedUpgrade.getCount() * itemCount),
                         Prediction.SERVER_ONLY);
-                // This is hard-coded, as this is always a base block.
-                inv.placeItemBackInInventory(AEBlocks.CRAFTING_UNIT.stack(itemCount), Prediction.SERVER_ONLY);
+                // This is hard-coded, as this is always a base block. It keeps the style (i.e. sky stone) though.
+                var craftingUnit = SkyStoneVariants.withStyleOf(AEBlocks.CRAFTING_UNIT, this);
+                inv.placeItemBackInInventory(new ItemStack(craftingUnit, itemCount), Prediction.SERVER_ONLY);
             }
             return InteractionResult.SUCCESS_SERVER;
         }

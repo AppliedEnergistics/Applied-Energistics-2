@@ -41,7 +41,6 @@ import appeng.api.upgrades.IUpgradeableObject;
 import appeng.api.util.AECableType;
 import appeng.api.util.IConfigurableObject;
 import appeng.blockentity.grid.AENetworkedBlockEntity;
-import appeng.core.definitions.AEBlocks;
 import appeng.helpers.IPriorityHost;
 import appeng.helpers.InterfaceLogic;
 import appeng.helpers.InterfaceLogicHost;
@@ -115,7 +114,7 @@ public class InterfaceBlockEntity extends AENetworkedBlockEntity
 
     @Override
     public ItemStack getMainMenuIcon() {
-        return AEBlocks.INTERFACE.stack();
+        return new ItemStack(getItemFromBlockEntity());
     }
 
     @Nullable

@@ -1,0 +1,11 @@
+{
+  "parent": "ae2:block/spatial_io_port_on",
+  "textures": {
+    "back": "ae2:block/sky_stone/generics/back",
+    "bottom": "ae2:block/sky_stone/generics/bottom",
+    "front": "ae2:block/sky_stone/spatial_io_port_front",
+    "particle": "ae2:block/sky_stone/spatial_io_port_front",
+    "side": "ae2:block/sky_stone/generics/side",
+    "top": "ae2:block/sky_stone/spatial_io_port_top"
+  }
+}

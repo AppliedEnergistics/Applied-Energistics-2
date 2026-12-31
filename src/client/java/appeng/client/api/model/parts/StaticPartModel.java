@@ -68,6 +68,11 @@ public class StaticPartModel implements PartModel {
         }
 
         @Override
+        public Unbaked remap(PartModelRemapper remapper) {
+            return new Unbaked(remapper.remapModel(model));
+        }
+
+        @Override
         public void resolveDependencies(Resolver resolver) {
             resolver.markDependency(model);
         }

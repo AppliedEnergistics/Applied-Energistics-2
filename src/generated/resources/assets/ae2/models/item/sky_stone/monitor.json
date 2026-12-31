@@ -1,0 +1,8 @@
+{
+  "parent": "ae2:item/monitor",
+  "textures": {
+    "back": "ae2:part/sky_stone/monitor_back",
+    "front_base": "ae2:part/sky_stone/monitor_front",
+    "sides": "ae2:part/sky_stone/monitor_sides"
+  }
+}

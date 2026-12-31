@@ -1,0 +1,8 @@
+{
+  "parent": "ae2:part/level_emitter_base_off",
+  "textures": {
+    "emitter": "ae2:part/sky_stone/level_emitter_off",
+    "particle": "ae2:part/sky_stone/level_emitter_off",
+    "sides": "ae2:part/sky_stone/monitor_sides"
+  }
+}

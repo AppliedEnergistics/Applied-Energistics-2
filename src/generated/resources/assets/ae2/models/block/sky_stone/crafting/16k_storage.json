@@ -1,0 +1,6 @@
+{
+  "parent": "ae2:block/crafting/16k_storage",
+  "textures": {
+    "all": "ae2:block/sky_stone/crafting/16k_storage"
+  }
+}

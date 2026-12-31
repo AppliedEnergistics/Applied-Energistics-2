@@ -1,0 +1,6 @@
+{
+  "parent": "ae2:block/wireless_access_point_off",
+  "textures": {
+    "torch": "ae2:block/sky_stone/wireless_access_point"
+  }
+}

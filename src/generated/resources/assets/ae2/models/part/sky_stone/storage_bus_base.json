@@ -1,0 +1,10 @@
+{
+  "parent": "ae2:part/storage_bus_base",
+  "textures": {
+    "back": "ae2:part/sky_stone/storage_bus_back",
+    "front": "ae2:part/sky_stone/storage_bus",
+    "particle": "ae2:part/sky_stone/storage_bus_back",
+    "sides": "ae2:part/sky_stone/storage_bus_sides",
+    "sidesStatus": "ae2:part/sky_stone/monitor_sides_status"
+  }
+}

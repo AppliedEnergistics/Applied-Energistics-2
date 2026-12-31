@@ -28,6 +28,7 @@ import net.neoforged.neoforge.model.data.ModelData;
 
 import appeng.api.util.AEColor;
 import appeng.client.api.model.parts.PartModel;
+import appeng.client.api.model.parts.PartModelRemapper;
 import appeng.client.render.CubeBuilder;
 import appeng.core.AppEng;
 import appeng.parts.automation.PartModelData;
@@ -148,6 +149,11 @@ public final class P2PFrequencyPartModel implements PartModel {
         public PartModel bake(ModelBaker baker, ModelState modelState) {
             var texture = baker.materials().get(TEXTURE, getClass()::toString);
             return new P2PFrequencyPartModel(texture, modelState.transformation());
+        }
+
+        @Override
+        public Unbaked remap(PartModelRemapper remapper) {
+            return this;
         }
 
         @Override

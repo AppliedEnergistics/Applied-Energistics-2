@@ -1,0 +1,6 @@
+{
+  "parent": "ae2:block/pattern_provider",
+  "textures": {
+    "all": "ae2:block/sky_stone/pattern_provider"
+  }
+}

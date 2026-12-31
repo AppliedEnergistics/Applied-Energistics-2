@@ -8,6 +8,9 @@ categories:
 - network infrastructure
 item_ids:
 - ae2:energy_acceptor
+- ae2:sky_stone_energy_acceptor
+- ae2:cable_energy_acceptor
+- ae2:sky_stone_cable_energy_acceptor
 ---
 
 # The Energy Acceptor
@@ -17,6 +20,14 @@ item_ids:
 
 <GameScene zoom="8" background="transparent">
   <ImportStructure src="../assets/blocks/cable_energy_acceptor.snbt" />
+</GameScene>
+</Row>
+
+<Row gap="20">
+<BlockImage id="sky_stone_energy_acceptor" scale="8" /> 
+
+<GameScene zoom="8" background="transparent">
+  <ImportStructure src="../assets/blocks/sky_stone_cable_energy_acceptor.snbt" />
 </GameScene>
 </Row>
 

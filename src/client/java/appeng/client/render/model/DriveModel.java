@@ -23,7 +23,9 @@ import java.util.List;
 import java.util.Map;
 
 import com.mojang.math.Transformation;
+import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -53,12 +55,13 @@ import net.neoforged.neoforge.client.model.block.CustomUnbakedBlockStateModel;
 import appeng.api.client.StorageCellModels;
 import appeng.block.storage.DriveModelData;
 import appeng.client.model.SpinnableVariant;
+import appeng.client.render.SkyStoneBlockStateModel;
+import appeng.client.render.SkyStoneModels;
 import appeng.core.AppEng;
 
 public class DriveModel implements DynamicBlockStateModel {
     private static final Logger LOG = LoggerFactory.getLogger(DriveModel.class);
 
-    private static final Identifier MODEL_BASE = Identifier.parse("ae2:block/drive_base");
     private static final Transformation[] BAY_TRANSLATIONS = buildBayTranslations();
 
     private final BlockStateModelPart baseModel;
@@ -155,9 +158,27 @@ public class DriveModel implements DynamicBlockStateModel {
         return row * 2 + col;
     }
 
-    public record Unbaked(SpinnableVariant variant) implements CustomUnbakedBlockStateModel {
+    /**
+     * @param skyStoneCells Use the sky stone version of the cell models, see {@link SkyStoneModels}.
+     */
+    public record Unbaked(SpinnableVariant variant, boolean skyStoneCells) implements SkyStoneBlockStateModel {
         public static final Identifier ID = AppEng.makeId("drive");
-        public static MapCodec<Unbaked> MAP_CODEC = SpinnableVariant.MAP_CODEC.xmap(Unbaked::new, Unbaked::variant);
+        public static final MapCodec<Unbaked> MAP_CODEC = RecordCodecBuilder.mapCodec(builder -> builder.group(
+                SpinnableVariant.MAP_CODEC.forGetter(Unbaked::variant),
+                Codec.BOOL.optionalFieldOf("sky_stone", false).forGetter(Unbaked::skyStoneCells))
+                .apply(builder, Unbaked::new));
+
+        public Unbaked withVariant(SpinnableVariant variant) {
+            return new Unbaked(variant, skyStoneCells);
+        }
+
+        /**
+         * Only affects the storage cells, since the model of the drive itself is part of the variant.
+         */
+        @Override
+        public Unbaked withSkyStone(boolean skyStone) {
+            return new Unbaked(variant, skyStone);
+        }
 
         @Override
         public MapCodec<? extends CustomUnbakedBlockStateModel> codec() {
@@ -176,7 +197,7 @@ public class DriveModel implements DynamicBlockStateModel {
 
             // Load the base model and the model for each cell model.
             for (var entry : StorageCellModels.models().entrySet()) {
-                var location = entry.getValue();
+                var location = getCellModel(entry.getValue());
                 // TODO: This might now be validated independently in vanilla
                 if (DevUtil.IS_RUNNING_IN_IDE) {
                     var slots = baker.getModel(location).getTopTextureSlots();
@@ -187,9 +208,10 @@ public class DriveModel implements DynamicBlockStateModel {
 
                 cellModels.put(entry.getKey(), preBakeCellInBays(baker, bayTransforms, location));
             }
-            var defaultCells = preBakeCellInBays(baker, bayTransforms, StorageCellModels.getDefaultModel());
+            var defaultCells = preBakeCellInBays(baker, bayTransforms,
+                    getCellModel(StorageCellModels.getDefaultModel()));
 
-            var baseModel = SimpleModelWrapper.bake(baker, MODEL_BASE, modelState);
+            var baseModel = SimpleModelWrapper.bake(baker, variant.modelLocation(), modelState);
 
             return new DriveModel(baseModel, cellModels, defaultCells);
         }
@@ -206,9 +228,13 @@ public class DriveModel implements DynamicBlockStateModel {
 
         @Override
         public void resolveDependencies(Resolver resolver) {
-            resolver.markDependency(MODEL_BASE);
-            resolver.markDependency(StorageCellModels.getDefaultModel());
-            StorageCellModels.models().values().forEach(resolver::markDependency);
+            resolver.markDependency(variant.modelLocation());
+            resolver.markDependency(getCellModel(StorageCellModels.getDefaultModel()));
+            StorageCellModels.models().values().forEach(model -> resolver.markDependency(getCellModel(model)));
+        }
+
+        private Identifier getCellModel(Identifier cellModel) {
+            return skyStoneCells ? SkyStoneModels.getCellModel(cellModel) : cellModel;
         }
     }
 

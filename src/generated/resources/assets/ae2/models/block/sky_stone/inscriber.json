@@ -1,0 +1,7 @@
+{
+  "parent": "ae2:block/inscriber",
+  "textures": {
+    "base": "ae2:block/sky_stone/inscriber",
+    "particle": "ae2:block/sky_stone/inscriber"
+  }
+}

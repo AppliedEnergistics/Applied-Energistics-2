@@ -8,11 +8,15 @@ categories:
 - machines
 item_ids:
 - ae2:condenser
+- ae2:sky_stone_condenser
 ---
 
 # The Matter Condenser
 
+<Row gap="20">
 <BlockImage id="condenser" scale="8" />
+<BlockImage id="sky_stone_condenser" scale="8" />
+</Row>
 
 The matter condenser can be used as either a trash can or to create <ItemLink id="matter_ball" />s and
 [singularities](singularities.md). It can take any item or fluid or etc. a storage cell can store.

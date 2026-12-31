@@ -8,11 +8,15 @@ categories:
 - network infrastructure
 item_ids:
 - ae2:controller
+- ae2:sky_stone_controller
 ---
 
 # The Controller
 
+<Row gap="20">
 <BlockImage id="controller" p:state="online" scale="8" />
+<BlockImage id="sky_stone_controller" p:state="online" scale="8" />
+</Row>
 
 The controller is the routing hub of a [ME Network](../ae2-mechanics/me-network-connections.md).
 Without it, a network is "ad-hoc" and can only have a max of 8 channel-using [devices](../ae2-mechanics/devices.md) total.

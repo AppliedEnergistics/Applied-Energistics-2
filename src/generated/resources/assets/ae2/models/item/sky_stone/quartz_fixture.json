@@ -1,0 +1,7 @@
+{
+  "parent": "ae2:item/quartz_fixture",
+  "textures": {
+    "2": "ae2:block/sky_stone/quartz_fixture",
+    "particle": "ae2:block/sky_stone/quartz_fixture"
+  }
+}

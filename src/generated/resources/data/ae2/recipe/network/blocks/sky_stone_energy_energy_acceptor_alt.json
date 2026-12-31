@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "ae2:sky_stone_cable_energy_acceptor"
+  ],
+  "result": {
+    "id": "ae2:sky_stone_energy_acceptor"
+  }
+}

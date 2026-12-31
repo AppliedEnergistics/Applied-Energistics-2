@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_transmute",
+  "group": "sky_stone_variant",
+  "input": "ae2:semi_dark_monitor",
+  "material": "#c:dusts/sky_stone",
+  "result": {
+    "id": "ae2:sky_stone_semi_dark_monitor"
+  }
+}

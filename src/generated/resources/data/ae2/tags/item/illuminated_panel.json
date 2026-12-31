@@ -2,6 +2,9 @@
   "values": [
     "ae2:monitor",
     "ae2:semi_dark_monitor",
-    "ae2:dark_monitor"
+    "ae2:dark_monitor",
+    "ae2:sky_stone_monitor",
+    "ae2:sky_stone_semi_dark_monitor",
+    "ae2:sky_stone_dark_monitor"
   ]
 }

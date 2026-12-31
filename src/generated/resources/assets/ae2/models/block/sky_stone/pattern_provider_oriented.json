@@ -1,0 +1,12 @@
+{
+  "parent": "ae2:block/pattern_provider_oriented",
+  "textures": {
+    "down": "ae2:block/sky_stone/pattern_provider_alternate",
+    "east": "ae2:block/sky_stone/pattern_provider_alternate_arrow",
+    "north": "ae2:block/sky_stone/pattern_provider_alternate_arrow",
+    "particle": "ae2:block/sky_stone/pattern_provider",
+    "south": "ae2:block/sky_stone/pattern_provider_alternate_arrow",
+    "up": "ae2:block/sky_stone/pattern_provider_alternate_front",
+    "west": "ae2:block/sky_stone/pattern_provider_alternate_arrow"
+  }
+}

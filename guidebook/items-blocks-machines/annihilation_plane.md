@@ -8,13 +8,19 @@ categories:
 - devices
 item_ids:
 - ae2:annihilation_plane
+- ae2:sky_stone_annihilation_plane
 ---
 
 # The Annihilation Plane
 
+<Row gap="20">
 <GameScene zoom="8" background="transparent">
 <ImportStructure src="../assets/blocks/annihilation_plane.snbt" />
 </GameScene>
+<GameScene zoom="8" background="transparent">
+<ImportStructure src="../assets/blocks/sky_stone_annihilation_plane.snbt" />
+</GameScene>
+</Row>
 
 The Annihilation Plane breaks blocks and picks up items. It works similarly to an <ItemLink id="import_bus" />, pushing things
 into [network storage](../ae2-mechanics/import-export-storage.md). For items to be picked up, they must collide with the

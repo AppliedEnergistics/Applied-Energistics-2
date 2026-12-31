@@ -50,6 +50,8 @@ import appeng.api.parts.IPartItem;
 import appeng.api.stacks.AEKeyType;
 import appeng.api.util.AECableType;
 import appeng.core.AEConfig;
+import appeng.core.definitions.SkyStoneVariants;
+import appeng.helpers.SkyStoneVariantConversion;
 import appeng.items.tools.MemoryCardItem;
 import appeng.me.service.P2PService;
 import appeng.parts.AEBasePart;
@@ -150,10 +152,16 @@ public abstract class P2PTunnelPart<T extends P2PTunnelPart<T>> extends AEBasePa
 
     @Override
     public boolean onUseItemOn(ItemStack heldItem, Player player, InteractionHand hand, Vec3 pos) {
-        // Attunement via held item replaces the tunnel part with the desired target part type
+        if (SkyStoneVariantConversion.tryConvertPart(this, heldItem, player)) {
+            return true;
+        }
+
+        // Attunement via held item replaces the tunnel part with the desired target part type,
+        // keeping the style (i.e. sky stone) of this tunnel
         var newType = P2PTunnelAttunement.getTunnelPartByTriggerItem(heldItem);
-        if (!newType.isEmpty() && newType.getItem() != getPartItem()
-                && newType.getItem() instanceof IPartItem<?> partItem) {
+        var newTypeItem = newType.isEmpty() ? null : SkyStoneVariants.withStyleOf(newType.getItem(), getPartItem());
+        if (newTypeItem != null && newTypeItem != getPartItem()
+                && newTypeItem instanceof IPartItem<?> partItem) {
             var oldOutput = isOutput();
             var myFreq = getFrequency();
 
@@ -203,7 +211,7 @@ public abstract class P2PTunnelPart<T extends P2PTunnelPart<T>> extends AEBasePa
 
                 MemoryCardItem.clearCard(heldItem);
                 heldItem.set(AEComponents.EXPORTED_SETTINGS_SOURCE,
-                        getPartItem().asItem().getDefaultInstance().getItemName());
+                        MemoryCardItem.getSettingsSourceName(getPartItem()));
                 heldItem.applyComponents(exportSettings(SettingsFrom.MEMORY_CARD));
 
                 if (needsNewFrequency) {
@@ -214,7 +222,11 @@ public abstract class P2PTunnelPart<T extends P2PTunnelPart<T>> extends AEBasePa
                 return true;
             } else {
                 // Change the actual tunnel type and import settings when the encoded type is a P2P
+                // The type of tunnel comes from the memory card, but this tunnel keeps its style (i.e. sky stone)
                 var p2pTunnelItem = heldItem.get(AEComponents.EXPORTED_P2P_TYPE);
+                if (p2pTunnelItem != null) {
+                    p2pTunnelItem = SkyStoneVariants.withStyleOf(p2pTunnelItem, getPartItem());
+                }
                 if (p2pTunnelItem instanceof IPartItem<?> partItem
                         && P2PTunnelPart.class.isAssignableFrom(partItem.getPartClass())) {
                     IPart newBus = this;

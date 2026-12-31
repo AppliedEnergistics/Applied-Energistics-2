@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "ae2:sky_stone_monitor"
+  ],
+  "result": {
+    "id": "ae2:sky_stone_dark_monitor"
+  }
+}

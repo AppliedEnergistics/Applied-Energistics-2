@@ -52,6 +52,11 @@ public class BlockTagsProvider extends TagsProvider<Block> implements IAE2DataPr
 
     @Override
     protected void addTags(HolderLookup.Provider registries) {
+        addBlockTags();
+        SkyStoneTags.addBlockVariants(builders);
+    }
+
+    private void addBlockTags() {
         // Black- and whitelist tags
         tag(AETags.SPATIAL_BLACKLIST)
                 .add(Blocks.BEDROCK)

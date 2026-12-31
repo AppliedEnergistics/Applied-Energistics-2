@@ -1,0 +1,7 @@
+{
+  "parent": "ae2:block/quantum_ring",
+  "textures": {
+    "particle": "ae2:block/sky_stone/quantum_ring",
+    "sides": "ae2:block/sky_stone/quantum_ring"
+  }
+}

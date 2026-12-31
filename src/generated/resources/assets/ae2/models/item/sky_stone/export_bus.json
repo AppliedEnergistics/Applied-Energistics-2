@@ -1,0 +1,7 @@
+{
+  "parent": "ae2:item/export_bus",
+  "textures": {
+    "front": "ae2:part/sky_stone/export_bus",
+    "sides": "ae2:part/sky_stone/export_bus_sides"
+  }
+}

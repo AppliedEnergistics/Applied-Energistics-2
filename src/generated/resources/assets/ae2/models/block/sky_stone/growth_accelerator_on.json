@@ -1,0 +1,8 @@
+{
+  "parent": "ae2:block/growth_accelerator_on",
+  "textures": {
+    "bottom": "ae2:block/sky_stone/growth_accelerator_bottom",
+    "side": "ae2:block/sky_stone/growth_accelerator_side_on",
+    "top": "ae2:block/sky_stone/growth_accelerator_top_on"
+  }
+}

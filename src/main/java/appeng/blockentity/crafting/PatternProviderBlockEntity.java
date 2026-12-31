@@ -43,7 +43,6 @@ import appeng.api.util.AECableType;
 import appeng.block.crafting.PatternProviderBlock;
 import appeng.block.crafting.PushDirection;
 import appeng.blockentity.grid.AENetworkedBlockEntity;
-import appeng.core.definitions.AEBlocks;
 import appeng.helpers.patternprovider.PatternProviderLogic;
 import appeng.helpers.patternprovider.PatternProviderLogicHost;
 import appeng.util.SettingsFrom;
@@ -132,7 +131,7 @@ public class PatternProviderBlockEntity extends AENetworkedBlockEntity implement
 
     @Override
     public AEItemKey getTerminalIcon() {
-        return AEItemKey.of(AEBlocks.PATTERN_PROVIDER.stack());
+        return AEItemKey.of(getItemFromBlockEntity());
     }
 
     @Override
@@ -171,7 +170,7 @@ public class PatternProviderBlockEntity extends AENetworkedBlockEntity implement
 
     @Override
     public ItemStack getMainMenuIcon() {
-        return AEBlocks.PATTERN_PROVIDER.stack();
+        return new ItemStack(getItemFromBlockEntity());
     }
 
     @Override

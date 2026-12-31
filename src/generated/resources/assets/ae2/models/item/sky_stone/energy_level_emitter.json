@@ -1,0 +1,7 @@
+{
+  "parent": "ae2:item/energy_level_emitter",
+  "textures": {
+    "emitter": "ae2:part/sky_stone/level_emitter_off",
+    "particle": "ae2:part/sky_stone/level_emitter_off"
+  }
+}

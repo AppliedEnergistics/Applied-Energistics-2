@@ -19,6 +19,7 @@
 package appeng.core.definitions;
 
 import static appeng.core.definitions.AEItems.item;
+import static appeng.core.definitions.AEItems.itemWithSkyStone;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -83,35 +84,54 @@ public final class AEParts {
     public static final ColoredItemDefinition<ColoredPartItem<CoveredDenseCablePart>> COVERED_DENSE_CABLE = constructColoredDefinition("ME Dense Covered Cable", "covered_dense_cable", CoveredDenseCablePart.class, CoveredDenseCablePart::new);
     public static final ColoredItemDefinition<ColoredPartItem<SmartDenseCablePart>> SMART_DENSE_CABLE = constructColoredDefinition("ME Dense Smart Cable", "smart_dense_cable", SmartDenseCablePart.class, SmartDenseCablePart::new);
     public static final ItemDefinition<PartItem<QuartzFiberPart>> QUARTZ_FIBER = createPart("Quartz Fiber", AEPartIds.QUARTZ_FIBER, QuartzFiberPart.class, QuartzFiberPart::new);
-    public static final ItemDefinition<PartItem<ToggleBusPart>> TOGGLE_BUS = createPart("ME Toggle Bus", AEPartIds.TOGGLE_BUS, ToggleBusPart.class, ToggleBusPart::new);
-    public static final ItemDefinition<PartItem<InvertedToggleBusPart>> INVERTED_TOGGLE_BUS = createPart("ME Inverted Toggle Bus", AEPartIds.INVERTED_TOGGLE_BUS, InvertedToggleBusPart.class, InvertedToggleBusPart::new);
-    public static final ItemDefinition<PartItem<CableAnchorPart>> CABLE_ANCHOR = createPart("Cable Anchor", AEPartIds.CABLE_ANCHOR, CableAnchorPart.class, CableAnchorPart::new);
-    public static final ItemDefinition<PartItem<PanelPart>> MONITOR = createPart("Bright Illuminated Panel", AEPartIds.MONITOR, PanelPart.class, PanelPart::new);
-    public static final ItemDefinition<PartItem<SemiDarkPanelPart>> SEMI_DARK_MONITOR = createPart("Illuminated Panel", AEPartIds.SEMI_DARK_MONITOR, SemiDarkPanelPart.class, SemiDarkPanelPart::new);
-    public static final ItemDefinition<PartItem<DarkPanelPart>> DARK_MONITOR = createPart("Dark Illuminated Panel", AEPartIds.DARK_MONITOR, DarkPanelPart.class, DarkPanelPart::new);
-    public static final ItemDefinition<PartItem<StorageBusPart>> STORAGE_BUS = createPart("ME Storage Bus", AEPartIds.STORAGE_BUS, StorageBusPart.class, StorageBusPart::new);
-    public static final ItemDefinition<PartItem<ImportBusPart>> IMPORT_BUS = createPart("ME Import Bus", AEPartIds.IMPORT_BUS, ImportBusPart.class, ImportBusPart::new);
-    public static final ItemDefinition<PartItem<ExportBusPart>> EXPORT_BUS = createPart("ME Export Bus", AEPartIds.EXPORT_BUS, ExportBusPart.class, ExportBusPart::new);
-    public static final ItemDefinition<PartItem<StorageLevelEmitterPart>> LEVEL_EMITTER = createPart("ME Level Emitter", AEPartIds.LEVEL_EMITTER, StorageLevelEmitterPart.class, StorageLevelEmitterPart::new);
-    public static final ItemDefinition<PartItem<EnergyLevelEmitterPart>> ENERGY_LEVEL_EMITTER = createPart("ME Energy Level Emitter", AEPartIds.ENERGY_LEVEL_EMITTER, EnergyLevelEmitterPart.class, EnergyLevelEmitterPart::new);
-    public static final ItemDefinition<PartItem<AnnihilationPlanePart>> ANNIHILATION_PLANE = createCustomPartItem("ME Annihilation Plane", AEPartIds.ANNIHILATION_PLANE, AnnihilationPlanePart.class, AnnihilationPlanePartItem::new);
-    public static final ItemDefinition<PartItem<FormationPlanePart>> FORMATION_PLANE = createPart("ME Formation Plane", AEPartIds.FORMATION_PLANE, FormationPlanePart.class, FormationPlanePart::new);
-    public static final ItemDefinition<PartItem<PatternEncodingTerminalPart>> PATTERN_ENCODING_TERMINAL = createPart("ME Pattern Encoding Terminal", AEPartIds.PATTERN_ENCODING_TERMINAL, PatternEncodingTerminalPart.class, PatternEncodingTerminalPart::new);
-    public static final ItemDefinition<PartItem<CraftingTerminalPart>> CRAFTING_TERMINAL = createPart("ME Crafting Terminal", AEPartIds.CRAFTING_TERMINAL, CraftingTerminalPart.class, CraftingTerminalPart::new);
-    public static final ItemDefinition<PartItem<TerminalPart>> TERMINAL = createPart("ME Terminal", AEPartIds.TERMINAL, TerminalPart.class, TerminalPart::new);
-    public static final ItemDefinition<PartItem<StorageMonitorPart>> STORAGE_MONITOR = createPart("ME Storage Monitor", AEPartIds.STORAGE_MONITOR, StorageMonitorPart.class, StorageMonitorPart::new);
-    public static final ItemDefinition<PartItem<ConversionMonitorPart>> CONVERSION_MONITOR = createPart("ME Conversion Monitor", AEPartIds.CONVERSION_MONITOR, ConversionMonitorPart.class, ConversionMonitorPart::new);
-    public static final ItemDefinition<PartItem<PatternProviderPart>> PATTERN_PROVIDER = createPart("ME Pattern Provider", AEPartIds.PATTERN_PROVIDER, PatternProviderPart.class, PatternProviderPart::new);
-    public static final ItemDefinition<PartItem<InterfacePart>> INTERFACE = createPart("ME Interface", AEPartIds.INTERFACE, InterfacePart.class, InterfacePart::new);
-    public static final ItemDefinition<PartItem<PatternAccessTerminalPart>> PATTERN_ACCESS_TERMINAL = createPart("ME Pattern Access Terminal", AEPartIds.PATTERN_ACCESS_TERMINAL, PatternAccessTerminalPart.class, PatternAccessTerminalPart::new);
-    public static final ItemDefinition<PartItem<EnergyAcceptorPart>> ENERGY_ACCEPTOR = createPart("Energy Acceptor", AEPartIds.ENERGY_ACCEPTOR, EnergyAcceptorPart.class, EnergyAcceptorPart::new);
-    public static final ItemDefinition<PartItem<MEP2PTunnelPart>> ME_P2P_TUNNEL = createPart("ME P2P Tunnel", AEPartIds.ME_P2P_TUNNEL, MEP2PTunnelPart.class, MEP2PTunnelPart::new);
-    public static final ItemDefinition<PartItem<RedstoneP2PTunnelPart>> REDSTONE_P2P_TUNNEL = createPart("Redstone P2P Tunnel", AEPartIds.REDSTONE_P2P_TUNNEL, RedstoneP2PTunnelPart.class, RedstoneP2PTunnelPart::new);
-    public static final ItemDefinition<PartItem<ItemP2PTunnelPart>> ITEM_P2P_TUNNEL = createPart("Item P2P Tunnel", AEPartIds.ITEM_P2P_TUNNEL, ItemP2PTunnelPart.class, ItemP2PTunnelPart::new);
-    public static final ItemDefinition<PartItem<FluidP2PTunnelPart>> FLUID_P2P_TUNNEL = createPart("Fluid P2P Tunnel", AEPartIds.FLUID_P2P_TUNNEL, FluidP2PTunnelPart.class, FluidP2PTunnelPart::new);
-    public static final ItemDefinition<PartItem<FEP2PTunnelPart>> FE_P2P_TUNNEL = createPart("Energy P2P Tunnel", AEPartIds.FE_P2P_TUNNEL, FEP2PTunnelPart.class, FEP2PTunnelPart::new);
-    public static final ItemDefinition<PartItem<LightP2PTunnelPart>> LIGHT_P2P_TUNNEL = createPart("Light P2P Tunnel", AEPartIds.LIGHT_P2P_TUNNEL, LightP2PTunnelPart.class, LightP2PTunnelPart::new);
+    public static final StyledItemDefinition<PartItem<ToggleBusPart>> TOGGLE_BUS = createPartWithSkyStone("ME Toggle Bus", AEPartIds.TOGGLE_BUS, ToggleBusPart.class, ToggleBusPart::new);
+    public static final StyledItemDefinition<PartItem<InvertedToggleBusPart>> INVERTED_TOGGLE_BUS = createPartWithSkyStone("ME Inverted Toggle Bus", AEPartIds.INVERTED_TOGGLE_BUS, InvertedToggleBusPart.class, InvertedToggleBusPart::new);
+    public static final StyledItemDefinition<PartItem<CableAnchorPart>> CABLE_ANCHOR = createPartWithSkyStone("Cable Anchor", AEPartIds.CABLE_ANCHOR, CableAnchorPart.class, CableAnchorPart::new);
+    public static final StyledItemDefinition<PartItem<PanelPart>> MONITOR = createPartWithSkyStone("Bright Illuminated Panel", AEPartIds.MONITOR, PanelPart.class, PanelPart::new);
+    public static final StyledItemDefinition<PartItem<SemiDarkPanelPart>> SEMI_DARK_MONITOR = createPartWithSkyStone("Illuminated Panel", AEPartIds.SEMI_DARK_MONITOR, SemiDarkPanelPart.class, SemiDarkPanelPart::new);
+    public static final StyledItemDefinition<PartItem<DarkPanelPart>> DARK_MONITOR = createPartWithSkyStone("Dark Illuminated Panel", AEPartIds.DARK_MONITOR, DarkPanelPart.class, DarkPanelPart::new);
+    public static final StyledItemDefinition<PartItem<StorageBusPart>> STORAGE_BUS = createPartWithSkyStone("ME Storage Bus", AEPartIds.STORAGE_BUS, StorageBusPart.class, StorageBusPart::new);
+    public static final StyledItemDefinition<PartItem<ImportBusPart>> IMPORT_BUS = createPartWithSkyStone("ME Import Bus", AEPartIds.IMPORT_BUS, ImportBusPart.class, ImportBusPart::new);
+    public static final StyledItemDefinition<PartItem<ExportBusPart>> EXPORT_BUS = createPartWithSkyStone("ME Export Bus", AEPartIds.EXPORT_BUS, ExportBusPart.class, ExportBusPart::new);
+    public static final StyledItemDefinition<PartItem<StorageLevelEmitterPart>> LEVEL_EMITTER = createPartWithSkyStone("ME Level Emitter", AEPartIds.LEVEL_EMITTER, StorageLevelEmitterPart.class, StorageLevelEmitterPart::new);
+    public static final StyledItemDefinition<PartItem<EnergyLevelEmitterPart>> ENERGY_LEVEL_EMITTER = createPartWithSkyStone("ME Energy Level Emitter", AEPartIds.ENERGY_LEVEL_EMITTER, EnergyLevelEmitterPart.class, EnergyLevelEmitterPart::new);
+    public static final StyledItemDefinition<PartItem<AnnihilationPlanePart>> ANNIHILATION_PLANE = createCustomPartItemWithSkyStone("ME Annihilation Plane", AEPartIds.ANNIHILATION_PLANE, AnnihilationPlanePartItem::new);
+    public static final StyledItemDefinition<PartItem<FormationPlanePart>> FORMATION_PLANE = createPartWithSkyStone("ME Formation Plane", AEPartIds.FORMATION_PLANE, FormationPlanePart.class, FormationPlanePart::new);
+    public static final StyledItemDefinition<PartItem<PatternEncodingTerminalPart>> PATTERN_ENCODING_TERMINAL = createPartWithSkyStone("ME Pattern Encoding Terminal", AEPartIds.PATTERN_ENCODING_TERMINAL, PatternEncodingTerminalPart.class, PatternEncodingTerminalPart::new);
+    public static final StyledItemDefinition<PartItem<CraftingTerminalPart>> CRAFTING_TERMINAL = createPartWithSkyStone("ME Crafting Terminal", AEPartIds.CRAFTING_TERMINAL, CraftingTerminalPart.class, CraftingTerminalPart::new);
+    public static final StyledItemDefinition<PartItem<TerminalPart>> TERMINAL = createPartWithSkyStone("ME Terminal", AEPartIds.TERMINAL, TerminalPart.class, TerminalPart::new);
+    public static final StyledItemDefinition<PartItem<StorageMonitorPart>> STORAGE_MONITOR = createPartWithSkyStone("ME Storage Monitor", AEPartIds.STORAGE_MONITOR, StorageMonitorPart.class, StorageMonitorPart::new);
+    public static final StyledItemDefinition<PartItem<ConversionMonitorPart>> CONVERSION_MONITOR = createPartWithSkyStone("ME Conversion Monitor", AEPartIds.CONVERSION_MONITOR, ConversionMonitorPart.class, ConversionMonitorPart::new);
+    public static final StyledItemDefinition<PartItem<PatternProviderPart>> PATTERN_PROVIDER = createPartWithSkyStone("ME Pattern Provider", AEPartIds.PATTERN_PROVIDER, PatternProviderPart.class, PatternProviderPart::new);
+    public static final StyledItemDefinition<PartItem<InterfacePart>> INTERFACE = createPartWithSkyStone("ME Interface", AEPartIds.INTERFACE, InterfacePart.class, InterfacePart::new);
+    public static final StyledItemDefinition<PartItem<PatternAccessTerminalPart>> PATTERN_ACCESS_TERMINAL = createPartWithSkyStone("ME Pattern Access Terminal", AEPartIds.PATTERN_ACCESS_TERMINAL, PatternAccessTerminalPart.class, PatternAccessTerminalPart::new);
+    public static final StyledItemDefinition<PartItem<EnergyAcceptorPart>> ENERGY_ACCEPTOR = createPartWithSkyStone("Energy Acceptor", AEPartIds.ENERGY_ACCEPTOR, EnergyAcceptorPart.class, EnergyAcceptorPart::new);
+    public static final StyledItemDefinition<PartItem<MEP2PTunnelPart>> ME_P2P_TUNNEL = createPartWithSkyStone("ME P2P Tunnel", AEPartIds.ME_P2P_TUNNEL, MEP2PTunnelPart.class, MEP2PTunnelPart::new);
+    public static final StyledItemDefinition<PartItem<RedstoneP2PTunnelPart>> REDSTONE_P2P_TUNNEL = createPartWithSkyStone("Redstone P2P Tunnel", AEPartIds.REDSTONE_P2P_TUNNEL, RedstoneP2PTunnelPart.class, RedstoneP2PTunnelPart::new);
+    public static final StyledItemDefinition<PartItem<ItemP2PTunnelPart>> ITEM_P2P_TUNNEL = createPartWithSkyStone("Item P2P Tunnel", AEPartIds.ITEM_P2P_TUNNEL, ItemP2PTunnelPart.class, ItemP2PTunnelPart::new);
+    public static final StyledItemDefinition<PartItem<FluidP2PTunnelPart>> FLUID_P2P_TUNNEL = createPartWithSkyStone("Fluid P2P Tunnel", AEPartIds.FLUID_P2P_TUNNEL, FluidP2PTunnelPart.class, FluidP2PTunnelPart::new);
+    public static final StyledItemDefinition<PartItem<FEP2PTunnelPart>> FE_P2P_TUNNEL = createPartWithSkyStone("Energy P2P Tunnel", AEPartIds.FE_P2P_TUNNEL, FEP2PTunnelPart.class, FEP2PTunnelPart::new);
+    public static final StyledItemDefinition<PartItem<LightP2PTunnelPart>> LIGHT_P2P_TUNNEL = createPartWithSkyStone("Light P2P Tunnel", AEPartIds.LIGHT_P2P_TUNNEL, LightP2PTunnelPart.class, LightP2PTunnelPart::new);
     // spotless:on
+
+    /**
+     * Defines a part together with its sky stone styled variant. See {@link SkyStoneVariants}. The variant's id and
+     * english name are derived from the base part.
+     */
+    private static <T extends IPart> StyledItemDefinition<PartItem<T>> createPartWithSkyStone(
+            String englishName,
+            Identifier id,
+            Class<T> partClass,
+            Function<IPartItem<T>, T> factory) {
+        return createCustomPartItemWithSkyStone(englishName, id, props -> new PartItem<>(props, partClass, factory));
+    }
+
+    private static <T extends IPart> StyledItemDefinition<PartItem<T>> createCustomPartItemWithSkyStone(
+            String englishName,
+            Identifier id,
+            Function<Item.Properties, PartItem<T>> factory) {
+        return itemWithSkyStone(englishName, id, factory);
+    }
 
     private static <T extends IPart> ItemDefinition<PartItem<T>> createPart(
             String englishName,
@@ -120,15 +140,6 @@ public final class AEParts {
             Function<IPartItem<T>, T> factory) {
 
         return item(englishName, id, props -> new PartItem<>(props, partClass, factory));
-    }
-
-    private static <T extends IPart> ItemDefinition<PartItem<T>> createCustomPartItem(
-            String englishName,
-            Identifier id,
-            Class<T> partClass,
-            Function<Item.Properties, PartItem<T>> factory) {
-
-        return item(englishName, id, factory);
     }
 
     private static <T extends IPart> ColoredItemDefinition<ColoredPartItem<T>> constructColoredDefinition(

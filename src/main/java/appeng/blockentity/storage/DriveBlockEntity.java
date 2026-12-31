@@ -57,7 +57,6 @@ import appeng.block.storage.DriveModelData;
 import appeng.blockentity.grid.AENetworkedInvBlockEntity;
 import appeng.blockentity.inventory.AppEngCellInventory;
 import appeng.core.AELog;
-import appeng.core.definitions.AEBlocks;
 import appeng.helpers.IPriorityHost;
 import appeng.me.storage.DriveWatcher;
 import appeng.menu.ISubMenu;
@@ -454,6 +453,6 @@ public class DriveBlockEntity extends AENetworkedInvBlockEntity
 
     @Override
     public ItemStack getMainMenuIcon() {
-        return AEBlocks.DRIVE.stack();
+        return new ItemStack(getItemFromBlockEntity());
     }
 }

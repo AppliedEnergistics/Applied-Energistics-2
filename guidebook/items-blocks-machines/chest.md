@@ -8,13 +8,19 @@ categories:
 - devices
 item_ids:
 - ae2:me_chest
+- ae2:sky_stone_me_chest
 ---
 
 # The ME Chest
 
+<Row gap="20">
 <GameScene zoom="8" background="transparent">
 <ImportStructure src="../assets/blocks/chest.snbt" />
 </GameScene>
+<GameScene zoom="8" background="transparent">
+<ImportStructure src="../assets/blocks/sky_stone_chest.snbt" />
+</GameScene>
+</Row>
 
 The ME Chest acts like a miniature network with a <ItemLink id="terminal" />, <ItemLink id="drive" />, and <ItemLink id="energy_acceptor" />.
 While it can be used as a tiny storage network, its capacity for just one single [storage cell](../items-blocks-machines/storage_cells.md)

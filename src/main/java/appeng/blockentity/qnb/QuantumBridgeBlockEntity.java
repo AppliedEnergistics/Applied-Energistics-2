@@ -39,6 +39,7 @@ import appeng.api.networking.IGridNodeListener;
 import appeng.api.orientation.BlockOrientation;
 import appeng.api.util.AECableType;
 import appeng.block.qnb.QnbFormedState;
+import appeng.block.qnb.QuantumRingBlock;
 import appeng.blockentity.ServerTickingBlockEntity;
 import appeng.blockentity.grid.AENetworkedInvBlockEntity;
 import appeng.core.definitions.AEBlocks;
@@ -167,10 +168,9 @@ public class QuantumBridgeBlockEntity extends AENetworkedInvBlockEntity
     public void onReady() {
         super.onReady();
 
-        var quantumRing = AEBlocks.QUANTUM_RING;
-
-        if (this.getBlockState().getBlock() == quantumRing.block()) {
-            this.getMainNode().setVisualRepresentation(quantumRing.stack());
+        // This includes the sky stone variant of the quantum ring
+        if (this.getBlockState().getBlock() instanceof QuantumRingBlock ring) {
+            this.getMainNode().setVisualRepresentation(new ItemStack(ring));
         }
 
         this.updateStatus = true;

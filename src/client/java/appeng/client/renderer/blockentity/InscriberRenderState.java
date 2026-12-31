@@ -9,6 +9,7 @@ public class InscriberRenderState extends BlockEntityRenderState {
     public BlockOrientation orientation;
     public float progress;
     public int frontLightCoords;
+    public boolean skyStone;
 
     public ItemStackRenderState topItem = new ItemStackRenderState();
     public ItemStackRenderState middleItem = new ItemStackRenderState();

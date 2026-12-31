@@ -18,6 +18,7 @@ import net.minecraft.util.RandomSource;
 import net.neoforged.neoforge.model.data.ModelData;
 
 import appeng.client.api.model.parts.PartModel;
+import appeng.client.api.model.parts.PartModelRemapper;
 import appeng.core.AppEng;
 import appeng.parts.automation.PartModelData;
 
@@ -70,6 +71,11 @@ public class CableAnchorPartModel implements PartModel {
             var shortBakedModel = SimpleModelWrapper.bake(baker, shortModel, modelState);
 
             return new CableAnchorPartModel(bakedModel, shortBakedModel);
+        }
+
+        @Override
+        public Unbaked remap(PartModelRemapper remapper) {
+            return new Unbaked(remapper.remapModel(model), remapper.remapModel(shortModel));
         }
 
         @Override

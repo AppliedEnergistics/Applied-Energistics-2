@@ -8,13 +8,19 @@ categories:
 - devices
 item_ids:
 - ae2:export_bus
+- ae2:sky_stone_export_bus
 ---
 
 # The Export Bus
 
+<Row gap="20">
 <GameScene zoom="8" background="transparent">
 <ImportStructure src="../assets/blocks/export_bus.snbt" />
 </GameScene>
+<GameScene zoom="8" background="transparent">
+<ImportStructure src="../assets/blocks/sky_stone_export_bus.snbt" />
+</GameScene>
+</Row>
 
 The export bus pulls items and fluids (and whatever else, given addons) from [network storage](../ae2-mechanics/import-export-storage.md)
 and pushes them into the inventory it's touching.

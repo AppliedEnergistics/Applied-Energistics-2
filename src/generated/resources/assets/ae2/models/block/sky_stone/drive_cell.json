@@ -1,0 +1,7 @@
+{
+  "parent": "ae2:block/drive_cell",
+  "textures": {
+    "cell": "ae2:block/sky_stone/drive/drive_cells",
+    "particle": "ae2:block/sky_stone/drive/drive_cells"
+  }
+}

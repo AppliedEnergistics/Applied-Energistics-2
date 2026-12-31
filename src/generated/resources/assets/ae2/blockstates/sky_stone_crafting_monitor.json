@@ -1,0 +1,57 @@
+{
+  "variants": {
+    "facing=down,formed=false": {
+      "model": "ae2:block/sky_stone/crafting/monitor",
+      "x": 90
+    },
+    "facing=down,formed=true": {
+      "type": "ae2:crafting_cube",
+      "sky_stone": true,
+      "unit_type": "monitor"
+    },
+    "facing=east,formed=false": {
+      "model": "ae2:block/sky_stone/crafting/monitor",
+      "y": 90
+    },
+    "facing=east,formed=true": {
+      "type": "ae2:crafting_cube",
+      "sky_stone": true,
+      "unit_type": "monitor"
+    },
+    "facing=north,formed=false": {
+      "model": "ae2:block/sky_stone/crafting/monitor"
+    },
+    "facing=north,formed=true": {
+      "type": "ae2:crafting_cube",
+      "sky_stone": true,
+      "unit_type": "monitor"
+    },
+    "facing=south,formed=false": {
+      "model": "ae2:block/sky_stone/crafting/monitor",
+      "y": 180
+    },
+    "facing=south,formed=true": {
+      "type": "ae2:crafting_cube",
+      "sky_stone": true,
+      "unit_type": "monitor"
+    },
+    "facing=up,formed=false": {
+      "model": "ae2:block/sky_stone/crafting/monitor",
+      "x": 270
+    },
+    "facing=up,formed=true": {
+      "type": "ae2:crafting_cube",
+      "sky_stone": true,
+      "unit_type": "monitor"
+    },
+    "facing=west,formed=false": {
+      "model": "ae2:block/sky_stone/crafting/monitor",
+      "y": 270
+    },
+    "facing=west,formed=true": {
+      "type": "ae2:crafting_cube",
+      "sky_stone": true,
+      "unit_type": "monitor"
+    }
+  }
+}

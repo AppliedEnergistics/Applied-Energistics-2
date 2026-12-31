@@ -1,0 +1,12 @@
+{
+  "variants": {
+    "formed=false": {
+      "model": "ae2:block/sky_stone/crafting/unit"
+    },
+    "formed=true": {
+      "type": "ae2:crafting_cube",
+      "sky_stone": true,
+      "unit_type": "unit"
+    }
+  }
+}

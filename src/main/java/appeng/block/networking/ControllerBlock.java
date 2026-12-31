@@ -38,7 +38,6 @@ import net.minecraft.world.phys.BlockHitResult;
 
 import appeng.block.AEBaseEntityBlock;
 import appeng.blockentity.networking.ControllerBlockEntity;
-import appeng.core.definitions.AEBlocks;
 import appeng.menu.MenuOpener;
 import appeng.menu.locator.MenuLocators;
 import appeng.menu.me.networktool.NetworkStatusMenu;
@@ -145,7 +144,8 @@ public class ControllerBlock extends AEBaseEntityBlock<ControllerBlockEntity> {
         // Do NOT query block entity:
         // - in Spatial IO movement, block entity might have been removed but block might still be there
         // - if we call getBlockEntity a new block entity will be loaded even though it has already been removed (bad!)
-        return level.getBlockState(new BlockPos(x, y, z)).is(AEBlocks.CONTROLLER.block());
+        // Regular and sky stone controllers connect to each other
+        return level.getBlockState(new BlockPos(x, y, z)).getBlock() instanceof ControllerBlock;
     }
 
     @Override

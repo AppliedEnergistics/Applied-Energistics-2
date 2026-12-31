@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_transmute",
+  "group": "sky_stone_variant_revert",
+  "input": "ae2:sky_stone_fe_p2p_tunnel",
+  "material": "#c:dusts/certus_quartz",
+  "result": {
+    "id": "ae2:fe_p2p_tunnel"
+  }
+}

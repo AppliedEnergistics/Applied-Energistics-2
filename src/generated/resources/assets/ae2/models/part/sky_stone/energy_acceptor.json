@@ -1,0 +1,9 @@
+{
+  "parent": "ae2:part/energy_acceptor",
+  "textures": {
+    "back": "ae2:part/sky_stone/monitor_back",
+    "front": "ae2:part/sky_stone/energy_acceptor",
+    "particle": "ae2:part/sky_stone/monitor_back",
+    "sides": "ae2:part/sky_stone/monitor_sides"
+  }
+}

@@ -26,7 +26,9 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.client.model.standalone.StandaloneModelKey;
 
 import appeng.api.orientation.BlockOrientation;
+import appeng.block.AEBaseBlock;
 import appeng.blockentity.misc.CrankBlockEntity;
+import appeng.client.render.SkyStoneModels;
 import appeng.core.AppEng;
 
 public class CrankRenderer implements BlockEntityRenderer<CrankBlockEntity, CrankRenderState> {
@@ -34,12 +36,18 @@ public class CrankRenderer implements BlockEntityRenderer<CrankBlockEntity, Cran
     public static final Identifier HANDLE_MODEL_ID = AppEng.makeId("block/crank_handle");
     public static final StandaloneModelKey<BlockStateModelPart> HANDLE_MODEL = new StandaloneModelKey<>(
             HANDLE_MODEL_ID::toString);
+    public static final Identifier SKY_STONE_HANDLE_MODEL_ID = SkyStoneModels.getSkyStoneId(HANDLE_MODEL_ID);
+    public static final StandaloneModelKey<BlockStateModelPart> SKY_STONE_HANDLE_MODEL = new StandaloneModelKey<>(
+            SKY_STONE_HANDLE_MODEL_ID::toString);
 
     private final BlockStateModel handleModel;
+    private final BlockStateModel skyStoneHandleModel;
 
     public CrankRenderer(BlockEntityRendererProvider.Context context) {
         var modelManager = Minecraft.getInstance().getModelManager();
         handleModel = new SingleVariant(Objects.requireNonNull(modelManager.getStandaloneModel(HANDLE_MODEL)));
+        skyStoneHandleModel = new SingleVariant(
+                Objects.requireNonNull(modelManager.getStandaloneModel(SKY_STONE_HANDLE_MODEL)));
     }
 
     @Override
@@ -54,6 +62,7 @@ public class CrankRenderer implements BlockEntityRenderer<CrankBlockEntity, Cran
 
         state.orientation = BlockOrientation.get(be);
         state.visibleRotation = be.getVisibleRotation();
+        var handleModel = AEBaseBlock.isSkyStoneVariant(be.getBlockState()) ? skyStoneHandleModel : this.handleModel;
         var parts = state.modelRenderState.setupModel(new Matrix4f(), handleModel.hasMaterialFlag(
                 (BlockAndTintGetter) be.getLevel(), be.getBlockPos(), be.getBlockState(), BakedQuad.FLAG_TRANSLUCENT));
         handleModel.collectParts((BlockAndTintGetter) be.getLevel(), be.getBlockPos(), be.getBlockState(),

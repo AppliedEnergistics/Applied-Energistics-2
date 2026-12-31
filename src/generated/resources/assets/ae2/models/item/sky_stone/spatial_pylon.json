@@ -1,0 +1,6 @@
+{
+  "parent": "ae2:item/spatial_pylon",
+  "textures": {
+    "all": "ae2:item/sky_stone/spatial_pylon"
+  }
+}

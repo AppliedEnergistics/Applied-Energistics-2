@@ -1,0 +1,10 @@
+{
+  "parent": "ae2:part/interface_base",
+  "textures": {
+    "back": "ae2:part/sky_stone/interface_back",
+    "front": "ae2:part/sky_stone/interface",
+    "particle": "ae2:part/sky_stone/interface_back",
+    "sides": "ae2:part/sky_stone/interface_sides",
+    "sidesStatus": "ae2:part/sky_stone/monitor_sides_status"
+  }
+}

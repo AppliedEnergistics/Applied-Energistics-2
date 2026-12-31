@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "ae2:sky_stone_storage_monitor",
+    "ae2:formation_core",
+    "ae2:annihilation_core"
+  ],
+  "result": {
+    "id": "ae2:sky_stone_conversion_monitor"
+  }
+}

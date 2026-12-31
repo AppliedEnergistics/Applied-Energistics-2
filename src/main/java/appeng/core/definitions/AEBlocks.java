@@ -48,6 +48,7 @@ import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.block.state.BlockBehaviour.StateArgumentPredicate;
 import net.minecraft.world.level.material.MapColor;
+import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 import appeng.api.ids.AEBlockIds;
@@ -112,8 +113,8 @@ public final class AEBlocks {
     public static final DeferredRegister.Blocks DR = DeferredRegister.createBlocks(AppEng.MOD_ID);
 
     private static final List<BlockDefinition<?>> BLOCKS = new ArrayList<>();
-    private static final StateArgumentPredicate<EntityType<?>> NEVER_ALLOW_SPAWN = (p1, p2, p3,
-            p4) -> false;
+    private static final StateArgumentPredicate<EntityType<?>> NEVER_ALLOW_SPAWN = (_, _, _,
+            _) -> false;
 
     // spotless:off
     public static final BlockDefinition<BuddingCertusQuartzBlock> FLAWLESS_BUDDING_QUARTZ = block("Flawless Budding Certus Quartz", AEBlockIds.FLAWLESS_BUDDING_QUARTZ, p -> new BuddingCertusQuartzBlock(quartzProperties(p).randomTicks()));
@@ -126,10 +127,10 @@ public final class AEBlocks {
     public static final BlockDefinition<BuddingCertusQuartzBlock> FLAWED_BUDDING_QUARTZ = block("Flawed Budding Certus Quartz", AEBlockIds.FLAWED_BUDDING_QUARTZ, p -> new BuddingCertusQuartzBlock(quartzProperties(p).randomTicks()));
     public static final BlockDefinition<BuddingCertusQuartzBlock> CHIPPED_BUDDING_QUARTZ = block("Chipped Budding Certus Quartz", AEBlockIds.CHIPPED_BUDDING_QUARTZ, p -> new BuddingCertusQuartzBlock(quartzProperties(p).randomTicks()));
     public static final BlockDefinition<BuddingCertusQuartzBlock> DAMAGED_BUDDING_QUARTZ = block("Damaged Budding Certus Quartz", AEBlockIds.DAMAGED_BUDDING_QUARTZ, p -> new BuddingCertusQuartzBlock(quartzProperties(p).randomTicks()));
-    public static final BlockDefinition<CertusQuartzClusterBlock> SMALL_QUARTZ_BUD = block("Small Certus Quartz Bud", AEBlockIds.SMALL_QUARTZ_BUD, p -> new CertusQuartzClusterBlock(3, 4, quartzClusterProperties(p).sound(BlockSoundSets.SMALL_AMETHYST_BUD).lightLevel(s -> 1)));
-    public static final BlockDefinition<CertusQuartzClusterBlock> MEDIUM_QUARTZ_BUD = block("Medium Certus Quartz Bud", AEBlockIds.MEDIUM_QUARTZ_BUD, p -> new CertusQuartzClusterBlock(4, 3, quartzClusterProperties(p).sound(BlockSoundSets.MEDIUM_AMETHYST_BUD).lightLevel(s -> 2)));
-    public static final BlockDefinition<CertusQuartzClusterBlock> LARGE_QUARTZ_BUD = block("Large Certus Quartz Bud", AEBlockIds.LARGE_QUARTZ_BUD, p -> new CertusQuartzClusterBlock(5, 3, quartzClusterProperties(p).sound(BlockSoundSets.LARGE_AMETHYST_BUD).lightLevel(s -> 4)));
-    public static final BlockDefinition<CertusQuartzClusterBlock> QUARTZ_CLUSTER = block("Certus Quartz Cluster", AEBlockIds.QUARTZ_CLUSTER, p -> new CertusQuartzClusterBlock(7, 3, quartzClusterProperties(p).sound(BlockSoundSets.AMETHYST_CLUSTER).lightLevel(s -> 5)));
+    public static final BlockDefinition<CertusQuartzClusterBlock> SMALL_QUARTZ_BUD = block("Small Certus Quartz Bud", AEBlockIds.SMALL_QUARTZ_BUD, p -> new CertusQuartzClusterBlock(3, 4, quartzClusterProperties(p).sound(BlockSoundSets.SMALL_AMETHYST_BUD).lightLevel(_ -> 1)));
+    public static final BlockDefinition<CertusQuartzClusterBlock> MEDIUM_QUARTZ_BUD = block("Medium Certus Quartz Bud", AEBlockIds.MEDIUM_QUARTZ_BUD, p -> new CertusQuartzClusterBlock(4, 3, quartzClusterProperties(p).sound(BlockSoundSets.MEDIUM_AMETHYST_BUD).lightLevel(_ -> 2)));
+    public static final BlockDefinition<CertusQuartzClusterBlock> LARGE_QUARTZ_BUD = block("Large Certus Quartz Bud", AEBlockIds.LARGE_QUARTZ_BUD, p -> new CertusQuartzClusterBlock(5, 3, quartzClusterProperties(p).sound(BlockSoundSets.LARGE_AMETHYST_BUD).lightLevel(_ -> 4)));
+    public static final BlockDefinition<CertusQuartzClusterBlock> QUARTZ_CLUSTER = block("Certus Quartz Cluster", AEBlockIds.QUARTZ_CLUSTER, p -> new CertusQuartzClusterBlock(7, 3, quartzClusterProperties(p).sound(BlockSoundSets.AMETHYST_CLUSTER).lightLevel(_ -> 5)));
 
     public static final BlockDefinition<MatrixFrameBlock> MATRIX_FRAME = block("Matrix Frame", AEBlockIds.MATRIX_FRAME, MatrixFrameBlock::new);
 
@@ -141,10 +142,10 @@ public final class AEBlocks {
     public static final BlockDefinition<AEDecorativeBlock> CHISELED_QUARTZ_BLOCK = block("Chiseled Certus Quartz Block", AEBlockIds.CHISELED_QUARTZ_BLOCK, p -> new AEDecorativeBlock(quartzProperties(p)));
 
     public static final BlockDefinition<QuartzGlassBlock> QUARTZ_GLASS = block("Quartz Glass", AEBlockIds.QUARTZ_GLASS, p -> new QuartzGlassBlock(glassProps(p).noOcclusion().isValidSpawn(NEVER_ALLOW_SPAWN)));
-    public static final BlockDefinition<QuartzLampBlock> QUARTZ_VIBRANT_GLASS = block("Vibrant Quartz Glass", AEBlockIds.QUARTZ_VIBRANT_GLASS, p -> new QuartzLampBlock(glassProps(p).lightLevel(b -> 15).noOcclusion()
+    public static final BlockDefinition<QuartzLampBlock> QUARTZ_VIBRANT_GLASS = block("Vibrant Quartz Glass", AEBlockIds.QUARTZ_VIBRANT_GLASS, p -> new QuartzLampBlock(glassProps(p).lightLevel(_ -> 15).noOcclusion()
             .isValidSpawn(NEVER_ALLOW_SPAWN)));
 
-    public static final BlockDefinition<QuartzFixtureBlock> QUARTZ_FIXTURE = block("Charged Quartz Fixture", AEBlockIds.QUARTZ_FIXTURE, QuartzFixtureBlock::new);
+    public static final StyledBlockDefinition<QuartzFixtureBlock> QUARTZ_FIXTURE = blockWithSkyStone("Charged Quartz Fixture", AEBlockIds.QUARTZ_FIXTURE, QuartzFixtureBlock::new);
     public static final BlockDefinition<AEDecorativeBlock> FLUIX_BLOCK = block("Fluix Block", AEBlockIds.FLUIX_BLOCK, p -> new AEDecorativeBlock(fluixProperties(p)));
     public static final BlockDefinition<AEDecorativeBlock> SKY_STONE_BLOCK = block("Sky Stone", AEBlockIds.SKY_STONE_BLOCK, p -> new AEDecorativeBlock(stoneProps(p).strength(50, 150).requiresCorrectToolForDrops()));
 
@@ -159,48 +160,48 @@ public final class AEBlocks {
     public static final BlockDefinition<MysteriousCubeBlock> MYSTERIOUS_CUBE = block("Mysterious Cube", AEBlockIds.MYSTERIOUS_CUBE, MysteriousCubeBlock::new);
     public static final BlockDefinition<NotSoMysteriousCubeBlock> NOT_SO_MYSTERIOUS_CUBE = block("Not So Mysterious Cube", AEBlockIds.NOT_SO_MYSTERIOUS_CUBE, NotSoMysteriousCubeBlock::new);
 
-    public static final BlockDefinition<InscriberBlock> INSCRIBER = block("Inscriber", AEBlockIds.INSCRIBER, p -> new InscriberBlock(metalProps(p).noOcclusion().lightLevel(_ -> 2)));
-    public static final BlockDefinition<WirelessAccessPointBlock> WIRELESS_ACCESS_POINT = block("ME Wireless Access Point", AEBlockIds.WIRELESS_ACCESS_POINT, WirelessAccessPointBlock::new);
-    public static final BlockDefinition<ChargerBlock> CHARGER = block("Charger", AEBlockIds.CHARGER, p -> new ChargerBlock(p.lightLevel(_ -> 2)));
+    public static final StyledBlockDefinition<InscriberBlock> INSCRIBER = blockWithSkyStone("Inscriber", AEBlockIds.INSCRIBER, p -> new InscriberBlock(metalProps(p).noOcclusion().lightLevel(_ -> 2)));
+    public static final StyledBlockDefinition<WirelessAccessPointBlock> WIRELESS_ACCESS_POINT = blockWithSkyStone("ME Wireless Access Point", AEBlockIds.WIRELESS_ACCESS_POINT, WirelessAccessPointBlock::new);
+    public static final StyledBlockDefinition<ChargerBlock> CHARGER = blockWithSkyStone("Charger", AEBlockIds.CHARGER, p -> new ChargerBlock(p.lightLevel(_ -> 2)));
 
     public static final BlockDefinition<TinyTNTBlock> TINY_TNT = block("Tiny TNT", AEBlockIds.TINY_TNT, p -> new TinyTNTBlock(defaultProps(p, MapColor.FIRE, BlockSoundSets.GRAVEL).strength(0).noOcclusion().lightLevel(_ -> 2)),
             (block, props) -> new AEBaseBlockItem(block, props.dispensed(InitDispenserBehavior.TINY_TNT)));
 
-    public static final BlockDefinition<QuantumRingBlock> QUANTUM_RING = block("ME Quantum Ring", AEBlockIds.QUANTUM_RING, QuantumRingBlock::new);
+    public static final StyledBlockDefinition<QuantumRingBlock> QUANTUM_RING = blockWithSkyStone("ME Quantum Ring", AEBlockIds.QUANTUM_RING, QuantumRingBlock::new);
     public static final BlockDefinition<QuantumLinkChamberBlock> QUANTUM_LINK = block("ME Quantum Link Chamber", AEBlockIds.QUANTUM_LINK, QuantumLinkChamberBlock::new);
-    public static final BlockDefinition<SpatialPylonBlock> SPATIAL_PYLON = block("Spatial Pylon", AEBlockIds.SPATIAL_PYLON, SpatialPylonBlock::new);
-    public static final BlockDefinition<SpatialIOPortBlock> SPATIAL_IO_PORT = block("Spatial IO Port", AEBlockIds.SPATIAL_IO_PORT, SpatialIOPortBlock::new);
-    public static final BlockDefinition<ControllerBlock> CONTROLLER = block("ME Controller", AEBlockIds.CONTROLLER, ControllerBlock::new);
-    public static final BlockDefinition<DriveBlock> DRIVE = block("ME Drive", AEBlockIds.DRIVE, DriveBlock::new);
-    public static final BlockDefinition<MEChestBlock> ME_CHEST = block("ME Chest", AEBlockIds.ME_CHEST, MEChestBlock::new);
-    public static final BlockDefinition<InterfaceBlock> INTERFACE = block("ME Interface", AEBlockIds.INTERFACE, InterfaceBlock::new);
-    public static final BlockDefinition<CellWorkbenchBlock> CELL_WORKBENCH = block("Cell Workbench", AEBlockIds.CELL_WORKBENCH, CellWorkbenchBlock::new);
-    public static final BlockDefinition<IOPortBlock> IO_PORT = block("ME IO Port", AEBlockIds.IO_PORT, IOPortBlock::new);
-    public static final BlockDefinition<CondenserBlock> CONDENSER = block("Matter Condenser", AEBlockIds.CONDENSER, CondenserBlock::new);
-    public static final BlockDefinition<EnergyAcceptorBlock> ENERGY_ACCEPTOR = block("Energy Acceptor", AEBlockIds.ENERGY_ACCEPTOR, EnergyAcceptorBlock::new);
-    public static final BlockDefinition<CrystalResonanceGeneratorBlock> CRYSTAL_RESONANCE_GENERATOR = block("Crystal Resonance Generator", AEBlockIds.CRYSTAL_RESONANCE_GENERATOR, CrystalResonanceGeneratorBlock::new);
+    public static final StyledBlockDefinition<SpatialPylonBlock> SPATIAL_PYLON = blockWithSkyStone("Spatial Pylon", AEBlockIds.SPATIAL_PYLON, SpatialPylonBlock::new);
+    public static final StyledBlockDefinition<SpatialIOPortBlock> SPATIAL_IO_PORT = blockWithSkyStone("Spatial IO Port", AEBlockIds.SPATIAL_IO_PORT, SpatialIOPortBlock::new);
+    public static final StyledBlockDefinition<ControllerBlock> CONTROLLER = blockWithSkyStone("ME Controller", AEBlockIds.CONTROLLER, ControllerBlock::new);
+    public static final StyledBlockDefinition<DriveBlock> DRIVE = blockWithSkyStone("ME Drive", AEBlockIds.DRIVE, DriveBlock::new);
+    public static final StyledBlockDefinition<MEChestBlock> ME_CHEST = blockWithSkyStone("ME Chest", AEBlockIds.ME_CHEST, MEChestBlock::new);
+    public static final StyledBlockDefinition<InterfaceBlock> INTERFACE = blockWithSkyStone("ME Interface", AEBlockIds.INTERFACE, InterfaceBlock::new);
+    public static final StyledBlockDefinition<CellWorkbenchBlock> CELL_WORKBENCH = blockWithSkyStone("Cell Workbench", AEBlockIds.CELL_WORKBENCH, CellWorkbenchBlock::new);
+    public static final StyledBlockDefinition<IOPortBlock> IO_PORT = blockWithSkyStone("ME IO Port", AEBlockIds.IO_PORT, IOPortBlock::new);
+    public static final StyledBlockDefinition<CondenserBlock> CONDENSER = blockWithSkyStone("Matter Condenser", AEBlockIds.CONDENSER, CondenserBlock::new);
+    public static final StyledBlockDefinition<EnergyAcceptorBlock> ENERGY_ACCEPTOR = blockWithSkyStone("Energy Acceptor", AEBlockIds.ENERGY_ACCEPTOR, EnergyAcceptorBlock::new);
+    public static final StyledBlockDefinition<CrystalResonanceGeneratorBlock> CRYSTAL_RESONANCE_GENERATOR = blockWithSkyStone("Crystal Resonance Generator", AEBlockIds.CRYSTAL_RESONANCE_GENERATOR, CrystalResonanceGeneratorBlock::new);
 
-    public static final BlockDefinition<VibrationChamberBlock> VIBRATION_CHAMBER = block("Vibration Chamber", AEBlockIds.VIBRATION_CHAMBER, VibrationChamberBlock::new);
-    public static final BlockDefinition<GrowthAcceleratorBlock> GROWTH_ACCELERATOR = block("Growth Accelerator", AEBlockIds.GROWTH_ACCELERATOR, GrowthAcceleratorBlock::new);
-    public static final BlockDefinition<EnergyCellBlock> ENERGY_CELL = block("Energy Cell", AEBlockIds.ENERGY_CELL, p -> new EnergyCellBlock(p, 200000, 800, 200), EnergyCellBlockItem::new);
-    public static final BlockDefinition<EnergyCellBlock> DENSE_ENERGY_CELL = block("Dense Energy Cell", AEBlockIds.DENSE_ENERGY_CELL, p -> new EnergyCellBlock(p, 1600000, 1600, 1600), EnergyCellBlockItem::new);
-    public static final BlockDefinition<CreativeEnergyCellBlock> CREATIVE_ENERGY_CELL = block("Creative Energy Cell", AEBlockIds.CREATIVE_ENERGY_CELL, CreativeEnergyCellBlock::new);
+    public static final StyledBlockDefinition<VibrationChamberBlock> VIBRATION_CHAMBER = blockWithSkyStone("Vibration Chamber", AEBlockIds.VIBRATION_CHAMBER, VibrationChamberBlock::new);
+    public static final StyledBlockDefinition<GrowthAcceleratorBlock> GROWTH_ACCELERATOR = blockWithSkyStone("Growth Accelerator", AEBlockIds.GROWTH_ACCELERATOR, GrowthAcceleratorBlock::new);
+    public static final StyledBlockDefinition<EnergyCellBlock> ENERGY_CELL = blockWithSkyStone("Energy Cell", AEBlockIds.ENERGY_CELL, p -> new EnergyCellBlock(p, 200000, 800, 200), EnergyCellBlockItem::new);
+    public static final StyledBlockDefinition<EnergyCellBlock> DENSE_ENERGY_CELL = blockWithSkyStone("Dense Energy Cell", AEBlockIds.DENSE_ENERGY_CELL, p -> new EnergyCellBlock(p, 1600000, 1600, 1600), EnergyCellBlockItem::new);
+    public static final StyledBlockDefinition<CreativeEnergyCellBlock> CREATIVE_ENERGY_CELL = blockWithSkyStone("Creative Energy Cell", AEBlockIds.CREATIVE_ENERGY_CELL, CreativeEnergyCellBlock::new);
 
-    public static final BlockDefinition<CraftingUnitBlock> CRAFTING_UNIT = block("Crafting Unit", AEBlockIds.CRAFTING_UNIT, p -> new CraftingUnitBlock(p, CraftingUnitType.UNIT));
-    public static final BlockDefinition<CraftingUnitBlock> CRAFTING_ACCELERATOR = craftingBlock("Crafting Co-Processing Unit", AEBlockIds.CRAFTING_ACCELERATOR, p -> new CraftingUnitBlock(p, CraftingUnitType.ACCELERATOR));
-    public static final BlockDefinition<CraftingUnitBlock> CRAFTING_STORAGE_1K = craftingBlock("1k Crafting Storage", AEBlockIds.CRAFTING_STORAGE_1K, p -> new CraftingUnitBlock(p, CraftingUnitType.STORAGE_1K));
-    public static final BlockDefinition<CraftingUnitBlock> CRAFTING_STORAGE_4K = craftingBlock("4k Crafting Storage", AEBlockIds.CRAFTING_STORAGE_4K, p -> new CraftingUnitBlock(p, CraftingUnitType.STORAGE_4K));
-    public static final BlockDefinition<CraftingUnitBlock> CRAFTING_STORAGE_16K = craftingBlock("16k Crafting Storage", AEBlockIds.CRAFTING_STORAGE_16K, p -> new CraftingUnitBlock(p, CraftingUnitType.STORAGE_16K));
-    public static final BlockDefinition<CraftingUnitBlock> CRAFTING_STORAGE_64K = craftingBlock("64k Crafting Storage", AEBlockIds.CRAFTING_STORAGE_64K, p -> new CraftingUnitBlock(p, CraftingUnitType.STORAGE_64K));
-    public static final BlockDefinition<CraftingUnitBlock> CRAFTING_STORAGE_256K = craftingBlock("256k Crafting Storage", AEBlockIds.CRAFTING_STORAGE_256K, p -> new CraftingUnitBlock(p, CraftingUnitType.STORAGE_256K));
-    public static final BlockDefinition<CraftingMonitorBlock> CRAFTING_MONITOR = craftingBlock("Crafting Monitor", AEBlockIds.CRAFTING_MONITOR, p -> new CraftingMonitorBlock(p, CraftingUnitType.MONITOR));
+    public static final StyledBlockDefinition<CraftingUnitBlock> CRAFTING_UNIT = blockWithSkyStone("Crafting Unit", AEBlockIds.CRAFTING_UNIT, p -> new CraftingUnitBlock(p, CraftingUnitType.UNIT));
+    public static final StyledBlockDefinition<CraftingUnitBlock> CRAFTING_ACCELERATOR = craftingBlock("Crafting Co-Processing Unit", AEBlockIds.CRAFTING_ACCELERATOR, p -> new CraftingUnitBlock(p, CraftingUnitType.ACCELERATOR));
+    public static final StyledBlockDefinition<CraftingUnitBlock> CRAFTING_STORAGE_1K = craftingBlock("1k Crafting Storage", AEBlockIds.CRAFTING_STORAGE_1K, p -> new CraftingUnitBlock(p, CraftingUnitType.STORAGE_1K));
+    public static final StyledBlockDefinition<CraftingUnitBlock> CRAFTING_STORAGE_4K = craftingBlock("4k Crafting Storage", AEBlockIds.CRAFTING_STORAGE_4K, p -> new CraftingUnitBlock(p, CraftingUnitType.STORAGE_4K));
+    public static final StyledBlockDefinition<CraftingUnitBlock> CRAFTING_STORAGE_16K = craftingBlock("16k Crafting Storage", AEBlockIds.CRAFTING_STORAGE_16K, p -> new CraftingUnitBlock(p, CraftingUnitType.STORAGE_16K));
+    public static final StyledBlockDefinition<CraftingUnitBlock> CRAFTING_STORAGE_64K = craftingBlock("64k Crafting Storage", AEBlockIds.CRAFTING_STORAGE_64K, p -> new CraftingUnitBlock(p, CraftingUnitType.STORAGE_64K));
+    public static final StyledBlockDefinition<CraftingUnitBlock> CRAFTING_STORAGE_256K = craftingBlock("256k Crafting Storage", AEBlockIds.CRAFTING_STORAGE_256K, p -> new CraftingUnitBlock(p, CraftingUnitType.STORAGE_256K));
+    public static final StyledBlockDefinition<CraftingMonitorBlock> CRAFTING_MONITOR = craftingBlock("Crafting Monitor", AEBlockIds.CRAFTING_MONITOR, p -> new CraftingMonitorBlock(p, CraftingUnitType.MONITOR));
 
-    private static <T extends Block> BlockDefinition<T> craftingBlock(String englishName, Identifier id, Function<Properties, T> blockSupplier) {
-        return block(englishName, id, blockSupplier, CraftingBlockItem::new);
+    private static <T extends Block> StyledBlockDefinition<T> craftingBlock(String englishName, Identifier id, Function<Properties, T> blockSupplier) {
+        return blockWithSkyStone(englishName, id, blockSupplier, CraftingBlockItem::new);
     }
 
-    public static final BlockDefinition<PatternProviderBlock> PATTERN_PROVIDER = block("ME Pattern Provider", AEBlockIds.PATTERN_PROVIDER, PatternProviderBlock::new);
-    public static final BlockDefinition<MolecularAssemblerBlock> MOLECULAR_ASSEMBLER = block("Molecular Assembler", AEBlockIds.MOLECULAR_ASSEMBLER, p -> new MolecularAssemblerBlock(metalProps(p).noOcclusion()));
+    public static final StyledBlockDefinition<PatternProviderBlock> PATTERN_PROVIDER = blockWithSkyStone("ME Pattern Provider", AEBlockIds.PATTERN_PROVIDER, PatternProviderBlock::new);
+    public static final StyledBlockDefinition<MolecularAssemblerBlock> MOLECULAR_ASSEMBLER = blockWithSkyStone("Molecular Assembler", AEBlockIds.MOLECULAR_ASSEMBLER, p -> new MolecularAssemblerBlock(metalProps(p).noOcclusion()));
 
     public static final BlockDefinition<LightDetectorBlock> LIGHT_DETECTOR = block("Light Detecting Fixture", AEBlockIds.LIGHT_DETECTOR, LightDetectorBlock::new);
     public static final BlockDefinition<PaintSplotchesBlock> PAINT = block("Paint", AEBlockIds.PAINT, PaintSplotchesBlock::new);
@@ -244,7 +245,7 @@ public final class AEBlocks {
     public static final BlockDefinition<SlabBlock> CHISELED_QUARTZ_SLAB = block("Chiseled Certus Quartz Slab", AEBlockIds.CHISELED_QUARTZ_SLAB, p -> new SlabBlock(quartzProperties(p)));
     public static final BlockDefinition<SlabBlock> QUARTZ_PILLAR_SLAB = block("Certus Quartz Pillar Slab", AEBlockIds.QUARTZ_PILLAR_SLAB, p -> new SlabBlock(quartzProperties(p)));
 
-    public static final BlockDefinition<SpatialAnchorBlock> SPATIAL_ANCHOR = block("Spatial Anchor", AEBlockIds.SPATIAL_ANCHOR, SpatialAnchorBlock::new);
+    public static final StyledBlockDefinition<SpatialAnchorBlock> SPATIAL_ANCHOR = blockWithSkyStone("Spatial Anchor", AEBlockIds.SPATIAL_ANCHOR, SpatialAnchorBlock::new);
 
     /// DEBUG BLOCKS
     public static final BlockDefinition<ItemGenBlock> DEBUG_ITEM_GEN = block("Dev.ItemGen", AppEng.makeId("debug_item_gen"), ItemGenBlock::new);
@@ -252,12 +253,48 @@ public final class AEBlocks {
     public static final BlockDefinition<CubeGeneratorBlock> DEBUG_CUBE_GEN = block("Dev.CubeGen", AppEng.makeId("debug_cube_gen"), CubeGeneratorBlock::new);
     public static final BlockDefinition<EnergyGeneratorBlock> DEBUG_ENERGY_GEN = block("Dev.EnergyGen", AppEng.makeId("debug_energy_gen"), EnergyGeneratorBlock::new);
 
-    public static final BlockDefinition<CrankBlock> CRANK = block("Wooden Crank", AEBlockIds.CRANK, p -> new CrankBlock(defaultProps(p, MapColor.WOOD, BlockSoundSets.WOOD).isViewBlocking((s, l, p2, aabb) -> false).noCollision()));
+    public static final StyledBlockDefinition<CrankBlock> CRANK = blockWithSkyStone("Wooden Crank", AEBlockIds.CRANK, p -> new CrankBlock(defaultProps(p, MapColor.WOOD, BlockSoundSets.WOOD).isViewBlocking((_, _, _, _) -> false).noCollision()));
 
     // spotless:on
 
     public static List<BlockDefinition<?>> getBlocks() {
         return Collections.unmodifiableList(BLOCKS);
+    }
+
+    /**
+     * Defines a block together with its sky stone styled variant. See {@link SkyStoneVariants}. The variant's id and
+     * english name are derived from the base block.
+     */
+    private static <T extends Block> StyledBlockDefinition<T> blockWithSkyStone(String englishName, Identifier id,
+            Function<Properties, T> blockSupplier) {
+        return blockWithSkyStone(englishName, id, blockSupplier, null);
+    }
+
+    private static <T extends Block> StyledBlockDefinition<T> blockWithSkyStone(
+            String englishName,
+            Identifier id,
+            Function<Properties, T> blockSupplier,
+            @Nullable BiFunction<Block, Item.Properties, BlockItem> itemFactory) {
+        var baseRegistered = registerBlockAndItem(englishName, id, blockSupplier, itemFactory);
+        var skyStoneName = englishName + SkyStoneVariants.ENGLISH_NAME_SUFFIX;
+        var skyStoneRegistered = registerBlockAndItem(
+                skyStoneName,
+                id.withPrefix(SkyStoneVariants.ID_PREFIX),
+                p -> {
+                    var block = blockSupplier.apply(p);
+                    if (block instanceof AEBaseBlock aeBlock) {
+                        aeBlock.setSkyStoneVariant();
+                    }
+                    return block;
+                },
+                itemFactory);
+
+        var skyStone = new BlockDefinition<>(skyStoneName, skyStoneRegistered.block(), skyStoneRegistered.item());
+        var base = new StyledBlockDefinition<>(englishName, baseRegistered.block(), baseRegistered.item(), skyStone);
+        BLOCKS.add(base);
+        BLOCKS.add(skyStone);
+        SkyStoneVariants.register(base, skyStone);
+        return base;
     }
 
     private static <T extends Block> BlockDefinition<T> block(String englishName, Identifier id,
@@ -266,6 +303,20 @@ public final class AEBlocks {
     }
 
     private static <T extends Block> BlockDefinition<T> block(
+            String englishName,
+            Identifier id,
+            Function<Properties, T> blockSupplier,
+            @Nullable BiFunction<Block, Item.Properties, BlockItem> itemFactory) {
+        var registered = registerBlockAndItem(englishName, id, blockSupplier, itemFactory);
+        var definition = new BlockDefinition<>(englishName, registered.block(), registered.item());
+        BLOCKS.add(definition);
+        return definition;
+    }
+
+    private record RegisteredBlock<T extends Block>(DeferredBlock<T> block, ItemDefinition<BlockItem> item) {
+    }
+
+    private static <T extends Block> RegisteredBlock<T> registerBlockAndItem(
             String englishName,
             Identifier id,
             Function<Properties, T> blockSupplier,
@@ -293,12 +344,7 @@ public final class AEBlocks {
 
         var itemDef = new ItemDefinition<>(englishName, deferredItem);
         MainCreativeTab.add(itemDef);
-        BlockDefinition<T> definition = new BlockDefinition<>(englishName, deferredBlock, itemDef);
-
-        BLOCKS.add(definition);
-
-        return definition;
-
+        return new RegisteredBlock<>(deferredBlock, itemDef);
     }
 
     private static Properties quartzClusterProperties(Properties p) {

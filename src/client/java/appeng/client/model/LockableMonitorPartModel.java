@@ -18,6 +18,7 @@ import net.minecraft.util.RandomSource;
 import net.neoforged.neoforge.model.data.ModelData;
 
 import appeng.client.api.model.parts.PartModel;
+import appeng.client.api.model.parts.PartModelRemapper;
 import appeng.core.AppEng;
 import appeng.parts.automation.PartModelData;
 
@@ -80,6 +81,15 @@ public record LockableMonitorPartModel(BlockStateModelPart unpoweredUnlockedMode
 
             return new LockableMonitorPartModel(unpoweredUnlockedModel, poweredUnlockedModel, unpoweredLockedModel,
                     poweredLockedModel);
+        }
+
+        @Override
+        public Unbaked remap(PartModelRemapper remapper) {
+            return new Unbaked(
+                    remapper.remapModel(unpoweredUnlockedModel),
+                    remapper.remapModel(poweredUnlockedModel),
+                    remapper.remapModel(unpoweredLockedModel),
+                    remapper.remapModel(poweredLockedModel));
         }
 
         @Override

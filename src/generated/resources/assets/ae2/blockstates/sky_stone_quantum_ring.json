@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "formed=false": {
+      "model": "ae2:block/sky_stone/quantum_ring"
+    },
+    "formed=true": {
+      "type": "ae2:qnb_formed",
+      "sky_stone": true
+    }
+  }
+}

@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "key": {
     "a": "#ae2:all_fluix",
-    "b": "ae2:energy_cell",
+    "b": "#ae2:energy_cell",
     "c": "ae2:engineering_processor",
     "d": "#c:ingots/iron"
   },

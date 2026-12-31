@@ -1,9 +1,9 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    "ae2:me_chest",
+    "#ae2:me_chest",
     "ae2:cell_component_256k",
-    "ae2:energy_cell",
+    "#ae2:energy_cell",
     "ae2:item_cell_housing"
   ],
   "result": {

@@ -1,0 +1,7 @@
+{
+  "parent": "ae2:block/crystal_resonance_generator",
+  "textures": {
+    "base": "ae2:block/sky_stone/crg",
+    "particle": "ae2:block/sky_stone/crg"
+  }
+}

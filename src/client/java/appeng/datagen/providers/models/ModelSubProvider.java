@@ -113,7 +113,7 @@ public abstract class ModelSubProvider {
                             .add(SingleSpinnableVariant.Unbaked.class, unbaked -> new SingleSpinnableVariant.Unbaked(
                                     applyOrientation(unbaked.variant(), orientation)))
                             .add(DriveModel.Unbaked.class, unbaked -> new DriveModel.Unbaked(
-                                    applyOrientation(unbaked.variant(), orientation)))
+                                    applyOrientation(unbaked.variant(), orientation), unbaked.skyStoneCells()))
                             .build();
                 });
     }

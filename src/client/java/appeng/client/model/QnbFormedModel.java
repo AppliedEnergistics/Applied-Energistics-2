@@ -22,6 +22,7 @@ import java.util.EnumSet;
 import java.util.List;
 import java.util.Set;
 
+import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
@@ -42,12 +43,13 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.client.model.DynamicBlockStateModel;
-import net.neoforged.neoforge.client.model.block.CustomUnbakedBlockStateModel;
 
 import appeng.block.qnb.QnbFormedState;
 import appeng.blockentity.qnb.QuantumBridgeBlockEntity;
 import appeng.client.render.CubeBuilder;
 import appeng.client.render.MaterialUtil;
+import appeng.client.render.SkyStoneBlockStateModel;
+import appeng.client.render.SkyStoneModels;
 import appeng.core.AppEng;
 import appeng.core.definitions.AEBlocks;
 
@@ -86,13 +88,13 @@ public class QnbFormedModel implements DynamicBlockStateModel {
     private final int materialFlags;
 
     public QnbFormedModel(BlockStateModelPart unformedRing, BlockStateModelPart unformedLink,
-            MaterialBaker materialBaker) {
+            MaterialBaker materialBaker, boolean skyStone) {
         this.unformedLink = unformedLink;
         ModelDebugName debugName = QnbFormedModel.class::toString;
 
         this.unformedRing = unformedRing;
         this.linkTexture = materialBaker.get(TEXTURE_LINK, debugName);
-        this.ringTexture = materialBaker.get(TEXTURE_RING, debugName);
+        this.ringTexture = materialBaker.get(SkyStoneModels.getMaterial(TEXTURE_RING, skyStone), debugName);
         this.glassCableTexture = materialBaker.get(TEXTURE_CABLE_GLASS, debugName);
         this.coveredCableTexture = materialBaker.get(TEXTURE_COVERED_CABLE, debugName);
         this.lightTexture = materialBaker.get(TEXTURE_RING_LIGHT, debugName);
@@ -238,21 +240,35 @@ public class QnbFormedModel implements DynamicBlockStateModel {
 
     // TODO 26.1: Implement the world-aware particleMaterial/materialFlags methods
 
-    public record Unbaked() implements CustomUnbakedBlockStateModel {
+    /**
+     * @param skyStone Use the sky stone version of the ring, see {@link SkyStoneModels}. The link chamber has none.
+     */
+    public record Unbaked(boolean skyStone) implements SkyStoneBlockStateModel {
         public static final Identifier ID = AppEng.makeId("qnb_formed");
-        public static final MapCodec<Unbaked> MAP_CODEC = MapCodec.unit(Unbaked::new);
+        public static final MapCodec<Unbaked> MAP_CODEC = Codec.BOOL
+                .optionalFieldOf("sky_stone", false)
+                .xmap(Unbaked::new, Unbaked::skyStone);
+
+        @Override
+        public Unbaked withSkyStone(boolean skyStone) {
+            return new Unbaked(skyStone);
+        }
+
+        private Identifier ringModel() {
+            return skyStone ? SkyStoneModels.getSkyStoneId(MODEL_RING) : MODEL_RING;
+        }
 
         @Override
         public BlockStateModel bake(ModelBaker baker) {
-            var ring = SimpleModelWrapper.bake(baker, MODEL_RING, BlockModelRotation.IDENTITY);
+            var ring = SimpleModelWrapper.bake(baker, ringModel(), BlockModelRotation.IDENTITY);
             var link = SimpleModelWrapper.bake(baker, MODEL_LINK, BlockModelRotation.IDENTITY);
 
-            return new QnbFormedModel(ring, link, baker.materials());
+            return new QnbFormedModel(ring, link, baker.materials(), skyStone);
         }
 
         @Override
         public void resolveDependencies(Resolver resolver) {
-            resolver.markDependency(MODEL_RING);
+            resolver.markDependency(ringModel());
             resolver.markDependency(MODEL_LINK);
         }
 

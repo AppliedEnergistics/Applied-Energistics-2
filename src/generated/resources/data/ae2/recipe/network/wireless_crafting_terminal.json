@@ -2,8 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "key": {
     "a": "ae2:wireless_receiver",
-    "b": "ae2:crafting_terminal",
-    "c": "ae2:dense_energy_cell"
+    "b": "#ae2:crafting_terminal",
+    "c": "#ae2:dense_energy_cell"
   },
   "pattern": [
     "a",

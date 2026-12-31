@@ -9,6 +9,7 @@ categories:
 item_ids:
 - ae2:quantum_link
 - ae2:quantum_ring
+- ae2:sky_stone_quantum_ring
 ---
 
 # The Quantum Network Bridge
@@ -39,7 +40,10 @@ if the 2 sides are far apart.
 
 # Quantum Ring
 
+<Row gap="20">
 <BlockImage id="quantum_ring" scale="8" />
+<BlockImage id="sky_stone_quantum_ring" scale="8" />
+</Row>
 
 Eight of these blocks placed around a <ItemLink id="quantum_link" /> will create a
 Quantum Network Bridge. Only the 4 <ItemLink id="quantum_ring" /> blocks adjacent to

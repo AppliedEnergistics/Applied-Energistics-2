@@ -1,0 +1,6 @@
+{
+  "parent": "ae2:block/crank_handle",
+  "textures": {
+    "wood": "ae2:block/sky_stone/crank"
+  }
+}

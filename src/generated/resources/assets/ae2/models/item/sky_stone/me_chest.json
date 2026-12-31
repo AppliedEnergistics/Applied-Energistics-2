@@ -1,0 +1,11 @@
+{
+  "parent": "ae2:item/me_chest",
+  "textures": {
+    "back": "ae2:block/sky_stone/generics/back",
+    "bottom": "ae2:block/sky_stone/generics/bottom",
+    "front": "ae2:block/sky_stone/chest/front_item",
+    "particle": "ae2:block/sky_stone/chest/top_item",
+    "side": "ae2:block/sky_stone/generics/side",
+    "top": "ae2:block/sky_stone/chest/top_item"
+  }
+}

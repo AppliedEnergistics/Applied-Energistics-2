@@ -6,6 +6,7 @@ import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.client.resources.model.sprite.MaterialBaker;
 
 import appeng.block.crafting.CraftingUnitType;
+import appeng.client.render.SkyStoneModels;
 import appeng.core.AppEng;
 
 public class CraftingUnitModelProvider extends AbstractCraftingUnitModelProvider<CraftingUnitType>
@@ -27,8 +28,22 @@ public class CraftingUnitModelProvider extends AbstractCraftingUnitModelProvider
     protected final static Material MONITOR_LIGHT_MEDIUM = texture("monitor_light_medium");
     protected final static Material MONITOR_LIGHT_BRIGHT = texture("monitor_light_bright");
 
+    private final boolean skyStone;
+
     public CraftingUnitModelProvider(CraftingUnitType type) {
+        this(type, false);
+    }
+
+    /**
+     * @param skyStone Use the sky stone version of the textures that have one. The lights keep their texture.
+     */
+    public CraftingUnitModelProvider(CraftingUnitType type, boolean skyStone) {
         super(type);
+        this.skyStone = skyStone;
+    }
+
+    private Material.Baked getStyledMaterial(MaterialBaker materialBaker, Material material) {
+        return materialBaker.get(SkyStoneModels.getMaterial(material, skyStone), this);
     }
 
     public Material.Baked getLightMaterial(MaterialBaker materialBaker) {
@@ -46,18 +61,18 @@ public class CraftingUnitModelProvider extends AbstractCraftingUnitModelProvider
 
     @Override
     public BlockStateModel bake(MaterialBaker materialBaker) {
-        Material.Baked ringCorner = materialBaker.get(RING_CORNER, this);
-        Material.Baked ringSideHor = materialBaker.get(RING_SIDE_HOR, this);
-        Material.Baked ringSideVer = materialBaker.get(RING_SIDE_VER, this);
+        Material.Baked ringCorner = getStyledMaterial(materialBaker, RING_CORNER);
+        Material.Baked ringSideHor = getStyledMaterial(materialBaker, RING_SIDE_HOR);
+        Material.Baked ringSideVer = getStyledMaterial(materialBaker, RING_SIDE_VER);
 
         return switch (type) {
             case UNIT -> new UnitBakedModel(ringCorner, ringSideHor, ringSideVer,
-                    materialBaker.get(UNIT_BASE, this));
+                    getStyledMaterial(materialBaker, UNIT_BASE));
             case ACCELERATOR, STORAGE_1K, STORAGE_4K, STORAGE_16K, STORAGE_64K, STORAGE_256K -> new LightBakedModel(
-                    ringCorner, ringSideHor, ringSideVer, materialBaker.get(LIGHT_BASE, this),
+                    ringCorner, ringSideHor, ringSideVer, getStyledMaterial(materialBaker, LIGHT_BASE),
                     this.getLightMaterial(materialBaker));
             case MONITOR -> new MonitorBakedModel(ringCorner, ringSideHor, ringSideVer,
-                    materialBaker.get(UNIT_BASE, this), materialBaker.get(MONITOR_BASE, this),
+                    getStyledMaterial(materialBaker, UNIT_BASE), getStyledMaterial(materialBaker, MONITOR_BASE),
                     materialBaker.get(MONITOR_LIGHT_DARK, this),
                     materialBaker.get(MONITOR_LIGHT_MEDIUM, this),
                     materialBaker.get(MONITOR_LIGHT_BRIGHT, this));

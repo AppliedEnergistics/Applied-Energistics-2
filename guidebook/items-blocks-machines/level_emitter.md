@@ -8,14 +8,21 @@ categories:
 - devices
 item_ids:
 - ae2:level_emitter
+- ae2:sky_stone_level_emitter
 - ae2:energy_level_emitter
+- ae2:sky_stone_energy_level_emitter
 ---
 
 # The Level Emitter
 
+<Row gap="20">
 <GameScene zoom="8" background="transparent">
   <ImportStructure src="../assets/blocks/level_emitter.snbt" />
 </GameScene>
+<GameScene zoom="8" background="transparent">
+  <ImportStructure src="../assets/blocks/sky_stone_level_emitter.snbt" />
+</GameScene>
+</Row>
 
 The Level Emitter emits a redstone signal depending on the quantity of an item in
 [network storage](../ae2-mechanics/import-export-storage.md).

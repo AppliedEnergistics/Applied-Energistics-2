@@ -4,7 +4,7 @@
     "a": "#c:ingots/iron",
     "b": "ae2:formation_core",
     "c": "ae2:cell_component_4k",
-    "d": "ae2:energy_cell"
+    "d": "#ae2:energy_cell"
   },
   "pattern": [
     "aab",

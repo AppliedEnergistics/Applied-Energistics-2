@@ -27,12 +27,16 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.sounds.BlockSoundSet;
@@ -41,16 +45,58 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
+import net.minecraft.world.phys.BlockHitResult;
 
 import appeng.api.orientation.IOrientableBlock;
 import appeng.api.orientation.IOrientationStrategy;
 import appeng.api.orientation.OrientationStrategies;
+import appeng.core.definitions.SkyStoneVariants;
+import appeng.helpers.SkyStoneVariantConversion;
 import appeng.hooks.WrenchHook;
 
 public abstract class AEBaseBlock extends Block implements IOrientableBlock {
 
+    /**
+     * Map color used by the sky stone styled variants of blocks.
+     */
+    public static final MapColor SKY_STONE_MAP_COLOR = MapColor.COLOR_BLACK;
+
+    private boolean skyStoneVariant;
+
     protected AEBaseBlock(Properties props) {
         super(props);
+    }
+
+    /**
+     * Marks this block as the sky stone styled variant of another block. See {@link SkyStoneVariants}.
+     */
+    public final void setSkyStoneVariant() {
+        this.skyStoneVariant = true;
+    }
+
+    public final boolean isSkyStoneVariant() {
+        return skyStoneVariant;
+    }
+
+    /**
+     * @return True if the given block state belongs to the sky stone styled variant of a block.
+     */
+    public static boolean isSkyStoneVariant(BlockState state) {
+        return state.getBlock() instanceof AEBaseBlock block && block.skyStoneVariant;
+    }
+
+    @Override
+    public MapColor getMapColor(BlockState state, BlockGetter level, BlockPos pos, MapColor defaultColor) {
+        return skyStoneVariant ? SKY_STONE_MAP_COLOR : defaultColor;
+    }
+
+    @Override
+    protected InteractionResult useItemOn(ItemStack heldItem, BlockState state, Level level, BlockPos pos,
+            Player player, InteractionHand hand, BlockHitResult hit) {
+        if (SkyStoneVariantConversion.tryConvertBlock(heldItem, state, level, pos, player)) {
+            return InteractionResult.SUCCESS;
+        }
+        return super.useItemOn(heldItem, state, level, pos, player, hand, hit);
     }
 
     @Override
