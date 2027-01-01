@@ -22,6 +22,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
+import com.google.common.math.LongMath;
+
 import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.network.chat.Component;
@@ -61,7 +63,6 @@ public class BasicCellInventory implements StorageCell {
     private final IPartitionList partitionList;
     private final IncludeExclude partitionListMode;
     private int maxItemTypes;
-    private int storedItems;
     private long storedItemCount;
     private Object2LongMap<AEKey> storedAmounts;
     private final ItemStack i;
@@ -83,9 +84,6 @@ public class BasicCellInventory implements StorageCell {
         }
 
         this.container = container;
-        var storedStacks = getStoredStacks();
-        this.storedItems = storedStacks.size();
-        this.storedItemCount = storedStacks.stream().mapToLong(GenericStack::amount).sum();
         this.storedAmounts = null;
         this.keyType = cellType.getKeyType();
 
@@ -176,8 +174,9 @@ public class BasicCellInventory implements StorageCell {
 
     protected Object2LongMap<AEKey> getCellItems() {
         if (this.storedAmounts == null) {
-            this.storedAmounts = new Object2LongOpenHashMap<>();
-            this.loadCellItems();
+            var stacks = getStoredStacks();
+            this.storedAmounts = new Object2LongOpenHashMap<>(stacks.size());
+            this.loadCellItems(stacks);
         }
 
         return this.storedAmounts;
@@ -195,9 +194,9 @@ public class BasicCellInventory implements StorageCell {
 
         for (var entry : this.storedAmounts.object2LongEntrySet()) {
             long amount = entry.getLongValue();
-            itemCount += amount;
 
             if (amount > 0) {
+                itemCount = LongMath.saturatedAdd(itemCount, amount);
                 stacks.add(new GenericStack(entry.getKey(), amount));
             }
         }
@@ -208,18 +207,15 @@ public class BasicCellInventory implements StorageCell {
             i.set(AEComponents.STORAGE_CELL_INV, stacks);
         }
 
-        this.storedItems = (short) this.storedAmounts.size();
-
         this.storedItemCount = itemCount;
         this.isPersisted = true;
     }
 
     protected void saveChanges() {
         // recalculate values
-        this.storedItems = (short) this.storedAmounts.size();
         this.storedItemCount = 0;
         for (var storedAmount : this.storedAmounts.values()) {
-            this.storedItemCount += storedAmount;
+            this.storedItemCount = LongMath.saturatedAdd(this.storedItemCount, storedAmount);
         }
 
         this.isPersisted = false;
@@ -231,10 +227,32 @@ public class BasicCellInventory implements StorageCell {
         }
     }
 
-    private void loadCellItems() {
-        var stacks = getStoredStacks();
+    private void loadCellItems(List<GenericStack> stacks) {
+        var itemCount = 0L;
+        var needsPersist = false;
         for (var stack : stacks) {
-            storedAmounts.put(stack.what(), stack.amount());
+            var amount = stack.amount();
+            if (amount <= 0) {
+                needsPersist = true;
+                continue;
+            }
+
+            var key = stack.what();
+            var existing = storedAmounts.getLong(key);
+            if (existing > 0) {
+                needsPersist = true;
+            }
+            var mergedAmount = LongMath.saturatedAdd(existing, amount);
+            storedAmounts.put(key, mergedAmount);
+            itemCount = LongMath.saturatedAdd(itemCount, mergedAmount - existing);
+        }
+
+        this.storedItemCount = itemCount;
+        if (needsPersist) {
+            this.isPersisted = false;
+            if (this.container != null) {
+                this.container.saveChanges();
+            }
         }
     }
 
@@ -291,11 +309,12 @@ public class BasicCellInventory implements StorageCell {
     }
 
     public long getStoredItemCount() {
+        this.getCellItems();
         return this.storedItemCount;
     }
 
     public long getStoredItemTypes() {
-        return this.storedItems;
+        return this.getCellItems().size();
     }
 
     public long getRemainingItemTypes() {
@@ -305,12 +324,18 @@ public class BasicCellInventory implements StorageCell {
     }
 
     public long getUsedBytes() {
-        var bytesForItemCount = (this.getStoredItemCount() + this.getUnusedItemCount()) / keyType.getAmountPerByte();
-        return this.getStoredItemTypes() * this.getBytesPerType() + bytesForItemCount;
+        var amountPerByte = keyType.getAmountPerByte();
+        var itemCount = this.getStoredItemCount();
+        var bytesForItemCount = itemCount / amountPerByte + (itemCount % amountPerByte > 0 ? 1 : 0);
+        return LongMath.saturatedAdd(this.getStoredItemTypes() * this.getBytesPerType(), bytesForItemCount);
     }
 
     public long getRemainingItemCount() {
-        final long remaining = this.getFreeBytes() * keyType.getAmountPerByte() + this.getUnusedItemCount();
+        final long freeBytes = this.getFreeBytes();
+        if (freeBytes < 0) {
+            return 0;
+        }
+        final long remaining = freeBytes * keyType.getAmountPerByte() + this.getUnusedItemCount();
         return remaining > 0 ? remaining : 0;
     }
 
