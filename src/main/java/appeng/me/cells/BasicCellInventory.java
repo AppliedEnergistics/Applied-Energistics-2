@@ -84,7 +84,8 @@ public class BasicCellInventory implements StorageCell {
 
         this.container = container;
         var storedStacks = getStoredStacks();
-        this.storedItems = storedStacks.size();
+        // Count keys, not stacks: stored stacks can become equal after a mod update.
+        this.storedItems = (int) storedStacks.stream().map(GenericStack::what).distinct().count();
         this.storedItemCount = storedStacks.stream().mapToLong(GenericStack::amount).sum();
         this.storedAmounts = null;
         this.keyType = cellType.getKeyType();
@@ -234,7 +235,8 @@ public class BasicCellInventory implements StorageCell {
     private void loadCellItems() {
         var stacks = getStoredStacks();
         for (var stack : stacks) {
-            storedAmounts.put(stack.what(), stack.amount());
+            // Add up stacks that became equal after a mod update, instead of keeping only the last one.
+            storedAmounts.mergeLong(stack.what(), stack.amount(), Long::sum);
         }
     }
 
