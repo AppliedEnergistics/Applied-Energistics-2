@@ -228,8 +228,8 @@ public abstract class AEBaseMenu extends AbstractContainerMenu {
 
     @Override
     public void clicked(int slotId, int button, ContainerInput clickType, Player player) {
-        // Do not allow swapping with off-hand if the off-hand slot is locked
-        if (clickType == ContainerInput.SWAP && isPlayerInventorySlotLocked(Inventory.SLOT_OFFHAND)) {
+        // SWAP uses the button as the inventory index of the hotbar or offhand slot.
+        if (clickType == ContainerInput.SWAP && isPlayerInventorySlotLocked(button)) {
             return;
         }
 
