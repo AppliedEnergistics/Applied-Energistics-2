@@ -678,20 +678,19 @@ public abstract class AEBaseScreen<T extends AEBaseMenu> extends AbstractContain
             return true;
         }
 
-        // Forward right-clicks as-if they were left-clicks
+        // Forward right-clicks to non-slot widgets as-if they were left-clicks
         if (event.button() == InputConstants.MOUSE_BUTTON_RIGHT) {
-            handlingRightClick = true;
-            try {
-                for (var widget : this.children()) {
-                    if (widget.isMouseOver(event.x(), event.y())) {
-                        return super.mouseClicked(new MouseButtonEvent(
-                                event.x(), event.y(),
-                                new MouseButtonInfo(InputConstants.MOUSE_BUTTON_LEFT, event.buttonInfo().modifiers())),
-                                doubleClick);
-                    }
+            var child = this.getChildAt(event.x(), event.y());
+            if (child.isPresent() && !(child.get() instanceof SlotGroup) && !(child.get() instanceof SlotWidget)) {
+                handlingRightClick = true;
+                try {
+                    return super.mouseClicked(new MouseButtonEvent(
+                            event.x(), event.y(),
+                            new MouseButtonInfo(InputConstants.MOUSE_BUTTON_LEFT, event.buttonInfo().modifiers())),
+                            doubleClick);
+                } finally {
+                    handlingRightClick = false;
                 }
-            } finally {
-                handlingRightClick = false;
             }
         }
 
